@@ -100,3 +100,12 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px; font-family: var(--mo
 .hobbies p { font-size: 15px; }
 .gallery.travel:not(:has(figure)) { display: none; }
 @media (max-width: 800px) { .hobbies { grid-template-columns: 1fr 1fr; } }
+
+.broken { list-style: none; counter-reset: b; border-top: 1px solid var(--white); }
+.broken li { counter-increment: b; display: grid; grid-template-columns: 64px 1fr; column-gap: 16px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.broken li::before { content: "0" counter(b); font-family: var(--mono); color: var(--accent); grid-row: span 2; }
+.broken h3 { font-size: 24px; font-weight: 800; margin-bottom: 16px; }
+.bf { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.bf p { color: #cfcfcf; display: flex; flex-direction: column; gap: 6px; }
+.bf p:first-child .meta { color: var(--accent); }
+@media (max-width: 800px) { .bf { grid-template-columns: 1fr; gap: 12px; } .broken li { grid-template-columns: 40px 1fr; } }
