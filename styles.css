@@ -24,10 +24,11 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 .label, .meta { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--grey); }
 
 .hero { display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: end; padding: 96px 0 64px; border-bottom: 1px solid var(--line); }
-.hero h1 { font-size: clamp(40px, 6vw, 76px); font-weight: 800; line-height: 1.02; letter-spacing: -.02em; margin: 16px 0 24px; }
+.hero h1 { font-size: clamp(38px, 5vw, 64px); font-weight: 800; line-height: 1.02; letter-spacing: -.02em; margin: 16px 0 24px; }
 .accent-block { display: inline; background: var(--white); color: var(--black); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 8px; }
 .sub { max-width: 560px; font-size: 18px; color: #cfcfcf; }
-.portrait { width: 100%; aspect-ratio: 3/4; object-fit: cover; filter: grayscale(1); border: 1px solid var(--white); box-shadow: 10px 10px 0 var(--accent); }
+.portrait-wrap { border: 1px solid var(--white); box-shadow: 10px 10px 0 var(--accent); }
+.portrait { width: 100%; aspect-ratio: 3/4; object-fit: cover; filter: grayscale(1); }
 
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
 .stat { padding: 32px 24px 32px 0; display: flex; flex-direction: column; gap: 8px; }
@@ -70,7 +71,7 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px; font-family: var(--mo
 @media (max-width: 800px) {
   .nav nav { display: none; }
   .hero { grid-template-columns: 1fr; padding-top: 48px; }
-  .portrait { max-width: 220px; }
+  .portrait-wrap { max-width: 220px; }
   .stats, .cases, .facts { grid-template-columns: 1fr; }
   .stat + .stat { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
