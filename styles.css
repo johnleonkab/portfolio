@@ -109,3 +109,11 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px; font-family: var(--mo
 .bf p { color: #cfcfcf; display: flex; flex-direction: column; gap: 6px; }
 .bf p:first-child .meta { color: var(--accent); }
 @media (max-width: 800px) { .bf { grid-template-columns: 1fr; gap: 12px; } .broken li { grid-template-columns: 40px 1fr; } }
+
+.stories { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--white); border-left: 1px solid var(--white); }
+.story { padding: 24px; border-right: 1px solid var(--white); border-bottom: 1px solid var(--white); display: flex; flex-direction: column; gap: 12px; min-height: 200px; }
+.story h3 { font-size: 20px; font-weight: 800; line-height: 1.25; }
+.story .soon { margin-top: auto; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+a.story { text-decoration: none; transition: background .15s, color .15s; }
+a.story:hover { background: var(--white); color: var(--black); }
+@media (max-width: 800px) { .stories { grid-template-columns: 1fr; } .story { min-height: 0; } }
