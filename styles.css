@@ -76,5 +76,26 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px; font-family: var(--mo
   .gallery { grid-template-columns: repeat(2, 1fr); }
   main { padding: 0 16px; }
 }
-.case.wide { grid-column: span 2; }
-@media (max-width: 800px) { .case.wide { grid-column: auto; } }
+
+.chapters { border-top: 1px solid var(--white); }
+.chapter { display: grid; grid-template-columns: 240px 1fr; gap: 32px; padding: 40px 0; border-bottom: 1px solid var(--line); }
+.when { display: flex; flex-direction: column; gap: 8px; }
+.cn { font-family: var(--mono); font-size: 40px; font-weight: 600; color: var(--accent); line-height: 1; }
+.what { display: flex; flex-direction: column; gap: 12px; }
+.what h3 { font-size: 28px; font-weight: 800; line-height: 1.15; }
+.what > p:not(.result) { color: #cfcfcf; max-width: 680px; }
+.what .result { margin-top: 0; }
+.what .cases { grid-template-columns: repeat(3, 1fr); margin-top: 16px; }
+.case h4 { font-size: 18px; font-weight: 800; }
+@media (max-width: 800px) {
+  .chapter { grid-template-columns: 1fr; gap: 16px; }
+  .what .cases { grid-template-columns: 1fr; }
+}
+.chapter:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.hobbies { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--white); border-left: 1px solid var(--white); margin-bottom: 40px; }
+.hobbies li { padding: 20px; border-right: 1px solid var(--white); border-bottom: 1px solid var(--white); display: flex; flex-direction: column; gap: 8px; }
+.hobbies li .meta { color: var(--accent); }
+.hobbies p { font-size: 15px; }
+.gallery.travel:not(:has(figure)) { display: none; }
+@media (max-width: 800px) { .hobbies { grid-template-columns: 1fr 1fr; } }
