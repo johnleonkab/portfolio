@@ -1,362 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Engineer & Entrepreneur</title>
-    <meta name="description" content="Portfolio of an Engineer and Entrepreneur specializing in technology, product, and business.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>John Leon</title>
+  <meta name="description" content="John Leon. I make businesses work, usually by building the thing myself.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="background-gradient"></div>
-    
-    <nav class="navbar glass">
-        <div class="container nav-container">
-            <a href="#" class="logo">JohnLeon<span class="dot">.</span></a>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#timeline">Journey</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#achievements">Achievements</a></li>
-                <li><a href="#highlights">Highlights</a></li>
-            </ul>
-            <button class="theme-toggle" aria-label="Toggle theme">
-                <i data-lucide="sun"></i>
-            </button>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
+  <header class="nav">
+    <a href="#top" class="logo">JOHN LEON<span class="accent">_</span></a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#how">How</a>
+      <a href="#off">Off the clock</a>
+      <a href="#contact">Contact</a>
     </nav>
+  </header>
 
-    <main>
-        <!-- Hero / Executive Summary -->
-        <section id="about" class="hero">
-            <div class="container hero-content">
-                <div class="hero-text">
-                    <span class="badge">Engineer & Entrepreneur</span>
-                    <h1>Building scalable technology to solve complex business problems.</h1>
-                    <p class="lead">
-                        Specialist at the intersection of technological development, product strategy, and business profitability (P&L).
-                        From founding EdTech startups to leading the financial turnaround of a ticketing subsidiary and deploying AI solutions for over 5,000 enterprise clients.
-                    </p>
-                    <div class="hero-stats glass">
-                        <div class="stat">
-                            <span class="number">1.4M€</span>
-                            <span class="label">Revenue Led</span>
-                        </div>
-                        <div class="stat">
-                            <span class="number">30k+</span>
-                            <span class="label">Enterprise Clients</span>
-                        </div>
-                        <div class="stat">
-                            <span class="number">x2</span>
-                            <span class="label">Revenue Growth</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="hero-profile-img">
-                    <!-- User Profile Photo -->
-                    <img src="pcut.png" alt="Profile Photo">
-                </div>
-            </div>
-        </section>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="label">Product · Operations · Code</p>
+        <h1>I make businesses work. <span class="accent-block">Usually by building the thing myself.</span></h1>
+        <p class="sub">Quit university twice to start companies. Co-founded Boom Tickets, merged it into CoverManager, and now lead product, data and AI there.</p>
+      </div>
+      <img class="portrait" src="pcut.png" alt="John Leon">
+    </section>
 
-        <!-- About Me / The Builder -->
-        <section id="builder-profile" class="builder-section">
-            <div class="container">
-                <div class="builder-content glass">
-                    <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;"><span class="accent">Who</span> am I?</h2>
-                    <div class="builder-text">
-                        <p>
-                            My journey has been shaped by the need to improve my environment with whatever I have at hand. I am driven by a desire to have a positive impact on those around me and the world.
-                        </p>
-                        <p>
-                            I thrive on <strong>mentoring and empowering</strong> the people I work with. I am a strong advocate for <strong>fair play</strong> in competitive environments—believing that true success comes when we all grow personally and professionally together.
-                        </p>
-                        <p>I enjoy challenging my belief system with fresh ideas and perspectives, because true progress comes from questioning your own beliefs and challenging your own assumptions.</p>
-                        <p>My open mindedness excels in culturally reach environments, where I can learn, understand and contrast different holistic perspectives.</p>
-                        <p>
-                            I am always actively looking for <strong>like-minded individuals</strong>: creators who want to build together, share knowledge, and generate a lasting impact on the world.
-                        </p>
-                        <p>
-                            Currently, I'm exploring the future of human-AI interactions an frameworks to streamline processes & product life cycle.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <section class="stats">
+      <div class="stat"><span class="num">€1.4M ARR</span><span class="cap">CoverExperiences, from -€100k/month to profitable</span></div>
+      <div class="stat"><span class="num">30,000+</span><span class="cap">restaurants on the data platform I lead</span></div>
+      <div class="stat"><span class="num">5,000+</span><span class="cap">restaurants using CoverAI</span></div>
+    </section>
 
-        <!-- History & Evolution -->
-        <section id="timeline" class="timeline-section">
-            <div class="container">
-                <h2 class="section-title">History & Evolution <span class="accent">From Curiosity to Impact</span></h2>
-                
-                <div class="timeline">
-                    <!-- Stage 1 -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot green"></div>
-                        <div class="timeline-content glass">
-                            <span class="date">2020 - 2021</span>
-                            <h3>Inception & Self-Taught</h3>
-                            <p class="context">COVID-19 Pandemic, High School, and an unmet need.</p>
-                            <p>
-                                At 17, I identified a critical need to digitize access to university entrance exam resources. 
-                                I learned Full Stack development from scratch to launch <strong>Neovinci</strong>, a collaborative platform that is still active today.
-                            </p>
-                            <div class="tags">
-                                <span>PHP</span>
-                                <span>JS</span>
-                                <span>Full Stack</span>
-                            </div>
-                        </div>
-                    </div>
+    <section id="work" class="block">
+      <h2><span class="idx">01</span>Things I've made work</h2>
+      <div class="cases">
+        <article class="case">
+          <p class="meta">2024 – now · CoverManager</p>
+          <h3>CoverExperiences turnaround</h3>
+          <p>After the merger the business was losing €100k a month. I audited billing, customer support, product and tech, then redesigned how each team worked and built the tooling each one runs on. Smaller structure, more output.</p>
+          <p class="result">→ EBITDA positive, €1.4M ARR</p>
+        </article>
+        <article class="case">
+          <p class="meta">2024 – now · CoverManager</p>
+          <h3>CoverAI</h3>
+          <p>An AI data assistant for restaurants. First users were on it within a month, then weekly cycles of data work and discovery with them.</p>
+          <p class="result">→ 5,000+ restaurants using it</p>
+        </article>
+        <article class="case">
+          <p class="meta">2024 – now · CoverManager</p>
+          <h3>Data platform</h3>
+          <p>Leading CoverManager's data infrastructure on BigQuery, the layer that powers reporting across the company.</p>
+          <p class="result">→ 30,000+ restaurants</p>
+        </article>
+        <article class="case">
+          <p class="meta">2022 – 2024 · Co-founder & CTO</p>
+          <h3>Boom Tickets</h3>
+          <p>Ticketing software for nightclubs. We validated it in southern Spain, took it to Portugal, where I sold it to clubs in Porto myself. It ended up merging into CoverManager.</p>
+          <p class="result">→ Merged into CoverManager</p>
+        </article>
+        <article class="case wide">
+          <p class="meta">2020 · Age 17</p>
+          <h3>Neovinci</h3>
+          <p>During COVID there was no decent place to find university entrance exam material. I taught myself full stack, built Neovinci and paid for it with ads.</p>
+          <p class="result">→ Still live</p>
+        </article>
+      </div>
+    </section>
 
-                    <!-- Stage 2 -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot yellow"></div>
-                        <div class="timeline-content glass">
-                            <span class="date">2022 - 2024</span>
-                            <h3>Entrepreneurship & Validation</h3>
-                            <p class="context">Mechanical Engineering, post-pandemic boom, and company creation.</p>
-                            <p>
-                                Co-founded <strong>BoomTickets</strong> as CTO. Validated the product in Southern Spain and expanded to Portugal.
-                                Achieved such traction that we attracted interest from <strong>CoverManager</strong>, leading to a strategic merger.
-                            </p>
-                            <div class="tags">
-                                <span>CTO</span>
-                                <span>Startup</span>
-                                <span>Strategy</span>
-                            </div>
-                        </div>
-                    </div>
+    <section id="how" class="block">
+      <h2><span class="idx">02</span>How I work</h2>
+      <ol class="principles">
+        <li><h3>I start where the money leaks.</h3><p>CoverExperiences didn't need a new feature. It needed billing and support fixed first.</p></li>
+        <li><h3>I build the first version myself.</h3><p>Neovinci and Boom Tickets were both built by me before anyone was hired. CoverAI had real users in a month.</p></li>
+        <li><h3>I sell what I build.</h3><p>I signed the clubs in Porto for Boom Tickets myself. Talking to customers is how I find out what to build next.</p></li>
+        <li><h3>Teams and tools ship together.</h3><p>In each department I redesigned the people structure and the tech it runs on at the same time. One without the other doesn't hold.</p></li>
+      </ol>
+    </section>
 
-                    <!-- Stage 3 -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot red"></div>
-                        <div class="timeline-content glass">
-                            <span class="date">2024 - Present</span>
-                            <h3>Scaling & Leadership</h3>
-                            <p class="context">Joining CoverManager, crisis management, and AI leadership.</p>
-                            <div class="sub-section">
-                                <h4>Financial Turnaround</h4>
-                                <p>Transformed a ticketing subsidiary from losses (-100k€/month) to +EBITDA, and  1.4M€ ARR.</p>
-                            </div>
-                            <div class="sub-section">
-                                <h4>Data & AI Leadership</h4>
-                                <p>Developed an AI product used by over 5,000 clients. Leading Reporting & Data Infrastructure and AI Product teams.</p>
-                            </div>
-                        </div>
-                    </div>
+    <section id="off" class="block">
+      <h2><span class="idx">03</span>Off the clock</h2>
+      <p class="lede">I keep chickens, digitized my garden, welded a camper van together and take it off grid. I like problems I can touch.</p>
+      <div class="gallery">
+        <figure><img src="work.jpeg" alt="Firepit built from scratch"><figcaption>Firepit, built from scratch</figcaption></figure>
+        <figure><img src="building.jpeg" alt="Coding at a library in Germany"><figcaption>3:22 AM, a library in Germany</figcaption></figure>
+        <figure><img src="winners.jpeg" alt="European Innovation Academy 2023"><figcaption>EIA 2023, winner among 100+ startups</figcaption></figure>
+        <figure><img src="linkedin.jpg" alt="Teaching at university"><figcaption>Teaching at my university</figcaption></figure>
+      </div>
+      <div class="facts">
+        <div><p class="meta">Recognition</p><p>European Innovation Academy winner (2023) · Santander Explorer Spain winner · Telefónica Hackathon finalist</p></div>
+        <div><p class="meta">Languages</p><p>Spanish, English (native) · French (professional) · German, Arabic (conversational). Lived in the US, Spain and Germany.</p></div>
+        <div><p class="meta">Toolbox</p><p>Python · JavaScript · PHP · SQL · R · BigQuery / GCP · Supabase · LLM integration · Linear</p></div>
+      </div>
+    </section>
 
-                    <!-- Stage 4 -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot blue"></div>
-                        <div class="timeline-content glass">
-                            <span class="date">Future</span>
-                            <h3>Serial Entrepreneurship</h3>
-                            <p class="context">Project HMN in development.</p>
-                            <p>
-                                Closed a deal with an enterprise client for over 100 licenses before writing the last line of code.
-                                Profitability secured from Day 1.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <section id="contact" class="block contact">
+      <h2><span class="idx">04</span>Say hi</h2>
+      <div class="links">
+        <a href="mailto:johnnicolasleon@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/">LinkedIn</a>
+        <a href="https://github.com/johnleonkab">GitHub</a>
+      </div>
+    </section>
+  </main>
 
-        <!-- Skills -->
-        <section id="skills" class="skills-section">
-            <div class="container">
-                <h2 class="section-title">Skills & <span class="accent">Tech Stack</span></h2>
-                <p class="section-subtitle">A rare hybrid between Tech, Product, and Business.</p>
-                
-                <div class="skills-grid">
-                    <div class="skill-card glass">
-                        <i data-lucide="code-2" class="skill-icon"></i>
-                        <h3>Technical Skills</h3>
-                        <ul class="skill-list">
-                            <li>Languages: PHP, JS, Python, R, HTML, CSS</li>
-                            <li>Software Architecture</li>
-                            <li>RESTful APIs & SQL</li>
-                            <li>Data Infrastructure</li>
-                            <li>AI Model Integration</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="skill-card glass">
-                        <i data-lucide="brain-circuit" class="skill-icon"></i>
-                        <h3>Business & Management</h3>
-                        <ul class="skill-list">
-                            <li>P&L Management & Turnaround</li>
-                            <li>Product Vision (MVP to Scale)</li>
-                            <li>Team Leadership</li>
-                            <li>B2B & Enterprise Strategy</li>
-                            <li>Resilience & Adaptability</li>
-                        </ul>
-                    </div>
-
-                    <div class="skill-card glass">
-                        <i data-lucide="wrench" class="skill-icon"></i>
-                        <h3>Tools</h3>
-                        <ul class="skill-list">
-                            <li>Google Cloud Console</li>
-                            <li>Supabase</li>
-                            <li>Server Management</li>
-                            <li>Jira & Linear</li>
-                        </ul>
-                    </div>
-
-                    <div class="skill-card glass">
-                        <i data-lucide="globe" class="skill-icon"></i>
-                        <h3>Global Mindset</h3>
-                        <ul class="skill-list">
-                            <li><strong>Native:</strong> Spanish & English</li>
-                            <li><strong>Professional:</strong> French</li>
-                            <li><strong>Spoken:</strong> German & Arabic</li>
-                            <li><strong>Lived in:</strong> USA, Spain, Germany</li>
-                            <li>Cross-cultural synergy enthusiast</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- GitHub Projects Section -->
-        <section id="projects" class="projects-section">
-            <div class="container">
-                <h2 class="section-title">GitHub <span class="accent">Projects</span></h2>
-                <div id="github-projects-grid" class="projects-grid">
-                    <!-- Projects will be loaded here via JS -->
-                    <div class="loading-spinner">Loading projects...</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Project Modal -->
-        <div id="project-modal" class="modal">
-            <div class="modal-content glass">
-                <span class="close-modal">&times;</span>
-                <div id="modal-body">
-                    <!-- README content will be loaded here -->
-                </div>
-            </div>
-        </div>
-
-        <!-- Achievements -->
-        <section id="achievements" class="achievements-section">
-            <div class="container">
-                <h2 class="section-title">Achievements & <span class="accent">Recognition</span></h2>
-                
-                <div class="achievements-grid">
-                    <!-- Professional Milestones (Priority) -->
-                    <div class="achievement-item glass">
-                        <div class="achievement-header">
-                            <i data-lucide="briefcase" class="briefcase-icon"></i>
-                            <h4>Professional Milestones</h4>
-                        </div>
-                        <ul>
-                            <li><strong>Neovinci</strong>: First venture at 17. EdTech Platform during Covid.</li>
-                            <li><strong>BoomTickets</strong>: Founder & CTO building a fully working SaaS for nightclubs.</li>
-                            <li><strong>CoverManager JV</strong>: Leading the CoverManager & CoverExperiences Joint Venture, leading product & operations after the fusion.</li>
-                            <li><strong>CoverExperiences</strong>: From monthly losses to break even (-100k€/mo to 1.4M€ ARR), and increasing synergies between companies.</li>
-                            <li><strong>Data Infrastructure</strong>: Leading CoverManager's data infrastructure project (30k+ restaurants using BigQuery).</li>
-                            <li><strong>CoverAI</strong>: Leading CoverAI, an AI data assistant (5k+ restaurants using it).</li>
-                        </ul>
-                    </div>
-
-                    <!-- Awards -->
-                    <div class="achievement-item glass">
-                        <div class="achievement-header">
-                            <i data-lucide="trophy" class="trophy-icon"></i>
-                            <h4>Awards</h4>
-                        </div>
-                        <ul>
-                            <li><strong>European Innovation Academy Winner (2023)</strong>: International recognition for entrepreneurial excellence.</li>
-                            <li><strong>Santander Explorer Spain Winner</strong>: Benchmark program in startup pre-incubation.</li>
-                            <li><strong>Telefónica Hackathon Finalist</strong>: Highlighted for rapid development capacity and innovation.</li>
-                            <li><strong>University of Seville Contests</strong>: Multiple awards in local entrepreneurship competitions.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Highlights Section -->
-        <section id="highlights" class="highlights-section">
-            <div class="container">
-                <h2 class="section-title">Highlights <span class="accent">Gallery</span></h2>
-                <div class="highlights-grid">
-                    <div class="highlight-card glass">
-                        <img src="linkedin.jpg" alt="Public Speaking">
-                        <div class="highlight-overlay">
-                            <h4>Public Speaking</h4>
-                            <p>Courses I give at my university</p>
-                        </div>
-                    </div>
-                    <div class="highlight-card glass">
-                        <img src="winners.jpeg" alt="EIA Award 2023">
-                        <div class="highlight-overlay">
-                            <h4>EIA Award 2023</h4>
-                            <p>Winner among 100+ startups</p>
-                        </div>
-                    </div>
-                    <div class="highlight-card glass">
-                        <img src="radio.jpeg" alt="Data Analysis">
-                        <div class="highlight-overlay">
-                            <h4>Radio interview</h4>
-                            <p>Interview about my entrepreneurial journey & Boom Tickets</p>
-                        </div>
-                    </div>
-                    <div class="highlight-card glass">
-                        <img src="building.jpeg" alt="Data Analysis">
-                        <div class="highlight-overlay">
-                            <h4>3:22 AM</h4>
-                            <p>Building at a local library in Germany</p>
-                        </div>
-                    </div>
-                    <div class="highlight-card glass">
-                        <img src="work.jpeg" alt="Data Analysis">
-                        <div class="highlight-overlay">
-                            <h4>My building skills</h4>
-                            <p>A firepit built from scratch</p>
-                        </div>
-                    </div>
-                    <div class="highlight-card glass">
-                        <img src="oktoberfest.png" alt="Data Analysis">
-                        <div class="highlight-overlay">
-                            <h4>Oktoberfest in Germany</h4>
-                            <p>My passion for German culture.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 My portfolio. Built with love and passion by me. Contact details here :)</p>
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
-                <a href="https://github.com/johnleonkab?tab=repositories" aria-label="GitHub"><i data-lucide="github"></i></a>
-                <a href="mailto:johnnicolasleon@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-    <script>
-        lucide.createIcons();
-    </script>
+  <footer><p>© 2026 John Leon</p></footer>
 </body>
 </html>
