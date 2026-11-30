@@ -51,6 +51,50 @@ const STOPS = [
     body: 'Hammer to welding torch, tipi to a homestead that runs itself. Each build bigger than the last. Got something that needs building?',
     links: true, icon: 'crane', look: ['clean', 'mid'] },
 ];
+
+// What you see when you click a build: John walks over and steps in, gets behind it or climbs it.
+const DETAILS = {
+  1: { verb: 'Step inside the tipi', at: [3, 0, -1.9], enter: true, focus: [3.8, 1.4, -3], dist: 0.9,
+    title: 'Inside Neovinci',
+    paras: ["At 18 there wasn't a decent place to find university entrance exam material, so I built one.", 'I taught myself full stack to do it. Once it worked, I left my physics degree to go all in. It runs on ads and still pays for itself today.'],
+    list: ['Started at 18, in 2020', 'Self-taught full stack', 'Monetized with ads, still live'] },
+  2: { verb: 'Get behind the bench', at: [3.6, 0, -4.3], focus: [3.6, 1.2, -3], dist: 0.8,
+    title: 'At the workbench',
+    paras: ['Two years at the top of my mechanical engineering class, with Boom Tickets growing on the side.', 'I also taught at my university. When Boom needed all of me, I left the degree.'],
+    photo: ['../linkedin.jpg', 'Teaching at my university'],
+    list: ['Top of the class, years one and two', 'Taught at the university', 'Left to build Boom Tickets full time'] },
+  3: { verb: 'Get behind the counter', at: [6.6, 0, -3.25], focus: [5.2, 1.2, -3], dist: 1,
+    title: 'Behind the Boom Tickets counter',
+    paras: ['Ticketing software for nightclubs. I built the first version myself and sold it to clubs in Porto in person.'],
+    lessons: [
+      ['I built for months before I sold anything.', 'Early on I polished features nobody had asked for, because building felt like progress.', 'With Boom Tickets I went to clubs in Porto myself and let their answers decide what got built.'],
+      ['I tried to be the whole team.', 'Product, code, sales and support all went through me. I became the bottleneck of my own company.', 'Now the first thing I build is the process, so the work runs without me in the middle.'],
+    ],
+    list: ['Validated in southern Spain and Portugal', 'A month in Porto with my co-founder', 'Impulse III accelerator, espacio_RES', 'Winner, EIA and Santander X Explorer', 'Merged into CoverManager'] },
+  6: { verb: 'Climb the podium', at: [3.55, 0.95, -3.0], path: [[3.55, 0, -2.0]], focus: [3.6, 1.3, -3], dist: 0.8,
+    title: 'On the podium',
+    paras: ['European Innovation Academy 2023: first place among 100+ startups.', 'The same year, winner of Santander X Explorer among entrepreneurs from 12 countries, and a Telefónica Hackathon finalist.'],
+    photo: ['../winners.jpeg', 'EIA 2023, winner among 100+ startups'] },
+  8: { verb: 'Go into the cabin', at: [2.1, 0, -2.5], enter: true, focus: [3.2, 1.6, -4], dist: 1,
+    title: 'A year in Germany',
+    paras: ['A new country, a new language and nobody I knew. I learned German and kept building, more than once until 3 AM in a local library.', 'It taught me to start from zero somewhere new.'],
+    photo: ['../building.jpeg', '3:22 AM, a library in Germany'],
+    list: ['Spanish and English, native', 'French, professional', 'German and Arabic, conversational'] },
+  9: { verb: 'Get in the van', at: [3.4, 0, -2.1], enter: true, focus: [3.4, 1.3, -3], dist: 1,
+    title: 'Under the hood at CoverManager',
+    paras: ['CoverExperiences was losing €100k a month after the merger. A lot of the value was in service work: setups, billing and support, done slightly differently for every client.', 'I audited billing, support, product and tech, found the work that repeated in each, and rebuilt every team around the process and tooling that absorbs it. EBITDA positive, €1.4M ARR.'],
+    list: ['Billing at PremiumGuest: 15 h/week to 2.5 h in 2 months', 'Plug-and-play module: one product, two parent platforms', 'Data platform on BigQuery behind 30,000+ restaurants', 'GTM for a restaurant data platform: 20% monthly retention, all organic'],
+    lessons: [['My first weld held for about a day.', 'I learned welding on the camper build. The first joints looked fine and cracked on the first bumpy road.', 'Ground it out, redid it, and learned to test things on the bumpy road before calling them done.']] },
+  10: { verb: 'Walk into the coop run', at: [1.9, 0, -2.4], focus: [3.9, 0.8, -3.6], dist: 1,
+    title: 'Systems that run without me',
+    paras: ['I kept chickens. They taught me more about routines than any productivity book. Then I automated my vegetable garden, because watering by hand doesn’t scale.', 'Work is the same: spot what repeats in custom client work and turn it into product and process, so the service scales without scaling the team.'],
+    lessons: [['I automated a mess.', 'I once wrote software around a broken workflow. It just made the broken part faster.', 'Process first, code second. That order is why billing at PremiumGuest went from 15 hours a week to 2.5.']],
+    list: ['CoverAI: first users within a month, then weekly discovery cycles', 'CoverAI: 5,000+ restaurants', '30,000 restaurants on products I’ve built'] },
+  11: { verb: 'Climb the frame', at: [4.4, 2.06, -5.0], path: [[4.4, 0, -3.6]], focus: [4.2, 2.6, -5], dist: 1.25,
+    title: 'The next build',
+    paras: ['Every tool on the belt, and a bigger build each time.', 'Got something that needs building? Say hi.'],
+    links: true },
+};
 const XS = STOPS.map(s => s.x);
 const N = STOPS.length - 1;
 const svg = k => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">${ICON[k]}</svg>`;
@@ -72,6 +116,7 @@ panelsEl.innerHTML = STOPS.map((s, i) => s.hero ? `
       <p>${s.body}</p>
       ${s.result ? `<p class="result">${s.result}</p>` : ''}
       ${s.tool ? `<p class="tool">+ Tool: <b>${s.toolName}</b> · ${s.toolWhy}</p>` : ''}
+      ${DETAILS[i] ? `<button class="enter" data-i="${i}">↳ ${DETAILS[i].verb}</button>` : ''}
       ${s.links ? `<div class="links"><a href="mailto:johnnicolasleon@gmail.com">Email</a><a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/">LinkedIn</a><a href="https://github.com/johnleonkab">GitHub</a></div>` : ''}
     </div>
   </article>`).join('');
@@ -214,6 +259,7 @@ function site(i, footprint) {
     ln(0.04, z1 - z0, x0, (z0 + z1) / 2); ln(0.04, z1 - z0, x1, (z0 + z1) / 2);
     for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) box(s.plot, 0.06, 0.3, 0.06, M.accent, x, 0.15, z);
   }
+  g.userData.site = i;
   STOPS[i].site = s;
   SITES.push(s);
   return s;
@@ -311,13 +357,14 @@ function pine(g, x, z, s = 1) {
 for (const [x, z, s] of [[-0.6, -6, 1.2], [0.4, -8.5, 1.4], [6.6, -6.4, 1.3], [7.8, -3.6, 1], [5.6, -8.8, 1.5], [9.4, -7.5, 1.2]]) cab.step(g => pine(g, x, z, s));
 
 // 09 CoverManager: camper van
+const vanWin = [];
 site(9, [0.6, -4.6, 7.4, -1.0])
   .step(g => { for (const x of [1.7, 4.8]) for (const z of [-4.15, -2.25]) add(g, new THREE.CylinderGeometry(0.42, 0.42, 0.3, 10), M.black, x, 0.42, z).rotation.x = Math.PI / 2; })
   .step(g => { box(g, 4.4, 1.9, 1.9, M.white, 3.1, 1.45, -3.2); box(g, 0.8, 0.9, 1.86, M.white, 5.7, 0.95, -3.2); })
   .step(g => {
-    box(g, 0.05, 0.75, 1.6, M.black, 5.31, 1.95, -3.2);
-    box(g, 0.9, 0.55, 0.02, M.black, 4.6, 1.9, -2.24);
-    box(g, 1.3, 0.5, 0.02, M.black, 2.0, 1.9, -2.24);
+    vanWin.push(box(g, 0.05, 0.75, 1.6, M.black, 5.31, 1.95, -3.2));
+    vanWin.push(box(g, 0.9, 0.55, 0.02, M.black, 4.6, 1.9, -2.24));
+    vanWin.push(box(g, 1.3, 0.5, 0.02, M.black, 2.0, 1.9, -2.24));
     box(g, 0.02, 1.5, 0.02, M.grey, 3.4, 1.25, -2.24);
   })
   .step(g => box(g, 4.4, 0.12, 0.02, M.accent, 3.1, 1.15, -2.235))
@@ -525,13 +572,82 @@ function finishStop(s) {
   jumpT = 0;
 }
 
+// ---------- step inside ----------
+const drawer = document.createElement('aside');
+drawer.className = 'drawer';
+document.body.appendChild(drawer);
+const LINKS = '<div class="links"><a href="mailto:johnnicolasleon@gmail.com">Email</a><a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/">LinkedIn</a><a href="https://github.com/johnleonkab">GitHub</a></div>';
+let detail = null, detF = 0, inside = 0;
+let jx = 0, jy = 0, jz = 1.2;
+const V = (i, v) => new THREE.Vector3(XS[i] + v[0], v[1], v[2]);
+
+function openDetail(i) {
+  const d = DETAILS[i];
+  if (hold && hold === STOPS[i] && hold.granted) { // tool already handed over: skip the rest of the pause
+    hold.done = true; hold = null;
+    if (STOPS[i].site && STOPS[i].site.plot) STOPS[i].site.plot.visible = false;
+  }
+  if (!d || detail || hold || !STOPS[i].done) return;
+  const path = [new THREE.Vector3(XS[i] + d.at[0], 0, 1.2), ...(d.path || []).map(v => V(i, v)), V(i, d.at)];
+  detail = { i, d, phase: 'in', path, done: [], seg: null };
+  document.documentElement.style.overflow = 'hidden';
+  drawer.innerHTML = `<button class="back">← Back to the road</button>
+    <p class="meta">${String(i).padStart(2, '0')} · ${STOPS[i].meta}</p><h2>${d.title}</h2>
+    ${d.photo ? `<figure><img src="${d.photo[0]}" alt="${d.photo[1]}"><figcaption>${d.photo[1]}</figcaption></figure>` : ''}
+    ${d.paras.map(p => `<p>${p}</p>`).join('')}
+    ${d.list ? `<ul>${d.list.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}
+    ${(d.lessons || []).map(([h, b, f]) => `<div class="lesson"><h3>${h}</h3><p><span>Broke</span>${b}</p><p><span>Fixed</span>${f}</p></div>`).join('')}
+    ${d.links ? LINKS : ''}`;
+  drawer.querySelector('.back').onclick = closeDetail;
+  drawer.scrollTop = 0;
+  drawer.classList.add('open');
+}
+function closeDetail() {
+  if (!detail || detail.phase === 'out') return;
+  detail.phase = 'out';
+  drawer.classList.remove('open');
+  detail.path = [...detail.done].reverse().concat([new THREE.Vector3(cx, 0, 1.2)]);
+  detail.seg = null;
+}
+// walks John along detail.path; returns movement direction or null once arrived
+function walkPath(dt) {
+  const p = detail.path;
+  if (!p.length) return null;
+  if (!detail.seg) detail.seg = { from: new THREE.Vector3(jx, jy, jz), to: p[0], len: Math.max(0.001, Math.hypot(p[0].x - jx, p[0].z - jz)), u: 0 };
+  const g = detail.seg;
+  g.u = Math.min(1, g.u + 3.2 * dt / g.len);
+  jx = g.from.x + (g.to.x - g.from.x) * g.u;
+  jz = g.from.z + (g.to.z - g.from.z) * g.u;
+  jy = g.from.y + (g.to.y - g.from.y) * g.u + (g.from.y !== g.to.y ? Math.sin(g.u * Math.PI) * 0.6 : 0);
+  const dir = [g.to.x - g.from.x, g.to.z - g.from.z];
+  if (g.u >= 1) { detail.done.push(g.from); p.shift(); detail.seg = null; }
+  return dir;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.enter');
+  if (b) openDetail(+b.dataset.i);
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+addEventListener('wheel', () => { if (detail && detail.phase === 'inside' && !drawer.matches(':hover')) closeDetail(); }, { passive: true });
+
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function siteUnder(e) {
+  if (detail || active < 0 || !DETAILS[active] || !STOPS[active].done) return -1;
+  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  return ray.intersectObject(STOPS[active].site.g, true).length ? active : -1;
+}
+canvas.addEventListener('click', e => { const i = siteUnder(e); if (i >= 0) openDetail(i); });
+canvas.addEventListener('mousemove', e => { canvas.style.cursor = siteUnder(e) >= 0 ? 'pointer' : ''; });
+const turn = (from, to) => from + ((((to - from) % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
+
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   const t = now / 1000;
   const prev = cx;
 
-  if (!hold) {
+  if (!hold && !detail) {
     const tx = targetX();
     cx += (tx - cx) * Math.min(1, dt * 3);
     if (Math.abs(tx - cx) < 0.001) cx = tx;
@@ -541,8 +657,6 @@ function frame(now) {
       if ((prev - s.x) * (cx - s.x) <= 0) { cx = s.x; hold = s; s.started = true; s.t = 0; break; }
     }
   }
-  const dx = cx - prev;
-  const speed = Math.abs(dx) / Math.max(dt, 1e-4);
 
   let building = false;
   if (hold) {
@@ -568,6 +682,32 @@ function frame(now) {
     }
   }
 
+  // John's position: on the road, or walking into a build
+  const px = jx, pz = jz;
+  let want;
+  if (detail) {
+    const d = detail.d;
+    if (detail.phase === 'out' && inside > 0) {
+      inside = Math.max(0, inside - dt * 3);
+    } else {
+      const dir = walkPath(dt);
+      if (dir) want = Math.atan2(dir[0], dir[1]);
+      else if (detail.phase === 'in') {
+        if (d.enter) { want = Math.PI; inside = Math.min(1, inside + dt * 2.5); if (inside >= 1) detail.phase = 'inside'; }
+        else { detail.phase = 'inside'; }
+      } else if (detail.phase === 'inside') want = d.enter ? Math.PI : 0.15;
+      else { detail = null; document.documentElement.style.overflow = ''; }
+    }
+    if (detail && detail.phase === 'inside' && !d.enter) want = 0.15;
+  } else { jx = cx; jy = 0; jz = 1.2; }
+  const dx = Math.hypot(jx - px, jz - pz) * Math.sign((jx - px) || 1);
+  const speed = Math.abs(dx) / Math.max(dt, 1e-4);
+  const sIn = 1 - inside;
+  john.scale.setScalar(Math.max(0.0001, sIn));
+  john.visible = sIn > 0.01;
+  const glowVan = detail && detail.i === 9 && inside > 0.5;
+  for (const w of vanWin) w.material = glowVan ? M.glow : M.black;
+
   // site assembly
   for (const s of SITES) s.steps.forEach((ms, k) => {
     const v = clamp(s.prog - k);
@@ -586,10 +726,10 @@ function frame(now) {
   armR.rotation.x = building ? -1.5 + Math.sin(t * 16) * 0.6 : Math.sin(phase) * amp * 0.8;
   jumpT = Math.min(1, jumpT + dt * 2.2);
   body.position.y = Math.abs(Math.sin(phase)) * 0.07 * clamp(speed / 2.5) + Math.sin(jumpT * Math.PI) * 0.35 * (jumpT < 1 ? 1 : 0);
-  const want = building ? Math.PI * 0.85 : hold && hold.lid && hold.t < 0.6 ? Math.PI * 0.8 : speed > 0.3 ? (dx > 0 ? Math.PI / 2 : -Math.PI / 2) : 0.4;
-  facing += (want - facing) * Math.min(1, dt * 7);
+  if (want === undefined) want = building ? Math.PI * 0.85 : hold && hold.lid && hold.t < 0.6 ? Math.PI * 0.8 : speed > 0.3 ? (dx > 0 ? Math.PI / 2 : -Math.PI / 2) : 0.4;
+  facing += turn(0, want - facing) * Math.min(1, dt * 7);
   john.rotation.y = facing;
-  john.position.x = cx;
+  john.position.set(jx, jy, jz);
 
   for (let i = dust.length - 1; i >= 0; i--) {
     const d = dust[i];
@@ -602,10 +742,25 @@ function frame(now) {
   // camera + light; at the last stop the camera pulls back to show the whole road
   const mobile = innerWidth <= 760;
   camF += ((STOPS[N].done ? smooth(XS[N] - 10, XS[N], cx) : 0) - camF) * Math.min(1, dt * 1.5);
+  detF += ((detail && detail.phase !== 'out' ? 1 : 0) - detF) * Math.min(1, dt * 2.5);
   const near = new THREE.Vector3(cx + 1.2, mobile ? 7 : 4.6, mobile ? 22 : 14);
   const far = mobile ? new THREE.Vector3(208, 105, 8) : new THREE.Vector3(170, 74, 128);
-  camera.position.copy(near.lerp(far, camF));
-  camera.lookAt(new THREE.Vector3(cx + (mobile ? 2.4 : 2.8), 1.3, -2.5).lerp(mobile ? new THREE.Vector3(118, 0, -4) : new THREE.Vector3(80, 0, -4), camF));
+  const camPos = near.lerp(far, camF);
+  const camLook = new THREE.Vector3(cx + (mobile ? 2.4 : 2.8), 1.3, -2.5).lerp(mobile ? new THREE.Vector3(118, 0, -4) : new THREE.Vector3(80, 0, -4), camF);
+  if (detF > 0.001 && (detail || lastDetail)) {
+    const di = detail ? detail.i : lastDetail;
+    const D = DETAILS[di], F = V(di, D.focus), k = D.dist;
+    const e = smooth(0, 1, detF);
+    camPos.lerp(F.clone().add(mobile ? new THREE.Vector3(1.5, 10 * k, 26 * k) : new THREE.Vector3(2.5, 4.4 * k, 13 * k)), e);
+    camLook.lerp(F, e);
+  }
+  if (detail) lastDetail = detail.i;
+  camera.position.copy(camPos);
+  camera.lookAt(camLook);
+  const W = innerWidth, H = innerHeight;
+  if (mobile) camera.setViewOffset(W, H, 0, H * (0.18 + 0.1 * detF), W, H);
+  else camera.setViewOffset(W, H, W * 0.17 * detF, -H * 0.1 * (1 - detF), W, H);
+  camera.updateProjectionMatrix();
   const sx = cx + 2 + (75 - cx - 2) * camF, ext = 22 + 75 * camF;
   sun.position.set(sx + 9, 16 + 30 * camF, 12);
   sun.target.position.set(sx, 0, -3);
@@ -615,13 +770,15 @@ function frame(now) {
   // card for the nearest stop
   let k = 0;
   XS.forEach((x, i) => { if (Math.abs(cx - x) < Math.abs(cx - XS[k])) k = i; });
-  const on = Math.abs(cx - XS[k]) < 3 ? k : -1;
-  if (on !== active) { cards.forEach(c => c.classList.toggle('on', +c.dataset.i === on)); active = on; }
+  const near3 = Math.abs(cx - XS[k]) < 3 ? k : -1;
+  const on = detail ? -1 : near3;
+  if (on !== shown) { cards.forEach(c => c.classList.toggle('on', +c.dataset.i === on)); shown = on; }
+  active = near3;
   countEl.textContent = String(k).padStart(2, '0') + ' / ' + N;
   placeEl.textContent = STOPS[k].place;
 
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-let camF = 0;
+let camF = 0, lastDetail = null, shown = -1;
 requestAnimationFrame(frame);
