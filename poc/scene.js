@@ -63,7 +63,7 @@ const DETAILS = {
     paras: ['Two years at the top of my mechanical engineering class, with Boom Tickets growing on the side.', 'I also taught at my university. When Boom needed all of me, I left the degree.'],
     photo: ['../linkedin.jpg', 'Teaching at my university'],
     list: ['Top of the class, years one and two', 'Taught at the university', 'Left to build Boom Tickets full time'] },
-  3: { verb: 'Get behind the counter', at: [6.6, 0, -3.3], path: [[8.6, 0, -1.6], [8.6, 0, -3.3]], photo: ['../radio.jpeg', 'On Canal Sur Radio with Boom Tickets'], focus: [5.2, 1.2, -3], dist: 1,
+  3: { verb: 'Get behind the counter', at: [6.6, 0, -3.25], path: [[8.6, 0, -1.6], [8.6, 0, -3.25]], photo: ['../radio.jpeg', 'On Canal Sur Radio with Boom Tickets'], focus: [5.2, 1.2, -3], dist: 1,
     title: 'Behind the Boom Tickets counter',
     paras: ['Ticketing software for nightclubs. I built the first version myself and sold it to clubs in Porto in person.'],
     lessons: [
@@ -71,7 +71,7 @@ const DETAILS = {
       ['I tried to be the whole team.', 'Product, code, sales and support all went through me. I became the bottleneck of my own company.', 'Now the first thing I build is the process, so the work runs without me in the middle.'],
     ],
     list: ['Validated in southern Spain and Portugal', 'A month in Porto with my co-founder', 'Impulse III accelerator, espacio_RES', 'Winner, EIA and Santander X Explorer', 'Merged into CoverManager'] },
-  6: { verb: 'Climb the podium', at: [3.55, 0.95, -3.0], path: [[1.4, 0, -1.6], [1.4, 0, -3.0], [2.5, 0.6, -3.0]], focus: [3.6, 1.3, -3], dist: 0.8,
+  6: { verb: 'Climb the podium', at: [3.3, 0.95, -2.85], path: [[1.4, 0, -1.6], [1.4, 0, -2.85], [2.5, 0.6, -2.85]], focus: [3.6, 1.3, -3], dist: 0.8,
     title: 'On the podium',
     paras: ['European Innovation Academy 2023: first place among 100+ startups.', 'The same year, winner of Santander X Explorer among entrepreneurs from 12 countries, and a Telefónica Hackathon finalist.'],
     photo: ['../winners.jpeg', 'EIA 2023, winner among 100+ startups'] },
@@ -90,7 +90,7 @@ const DETAILS = {
     paras: ['I kept chickens. They taught me more about routines than any productivity book. Then I automated my vegetable garden, because watering by hand doesn’t scale.', 'Work is the same: spot what repeats in custom client work and turn it into product and process, so the service scales without scaling the team.'],
     lessons: [['I automated a mess.', 'I once wrote software around a broken workflow. It just made the broken part faster.', 'Process first, code second. That order is why billing at PremiumGuest went from 15 hours a week to 2.5.']],
     list: ['CoverAI: first users within a month, then weekly discovery cycles', 'CoverAI: 5,000+ restaurants', '30,000 restaurants on products I’ve built'] },
-  11: { verb: 'Climb the frame', at: [4.4, 2.06, -5.0], path: [[4.4, 0, -3.6]], focus: [4.2, 2.6, -5], dist: 1.25,
+  11: { verb: 'Climb the frame', at: [4.4, 2.06, -5.0], path: [[5.4, 0, -3.4], [5.4, 0, -3.95], [5.4, 2.06, -3.95], [5.4, 2.06, -4.8]], focus: [4.2, 2.6, -5], dist: 1.25,
     title: 'The next build',
     paras: ['Every tool on the belt, and a bigger build each time.', 'Got something that needs building? Say hi.'],
     links: true },
@@ -286,16 +286,18 @@ site(1, [1.3, -5.2, 6.6, -0.8])
   .step(g => {
     const top = new THREE.Vector3(3, 4.0, -3.5);
     for (let k = 0; k < 5; k++) {
-      const a = k / 5 * Math.PI * 2 + 0.3;
+      const a = k / 5 * Math.PI * 2 + 0.9425;
       const base = new THREE.Vector3(3 + 1.55 * Math.cos(a), 0, -3.5 + 1.55 * Math.sin(a));
       rod(g, base.toArray(), top.clone().add(top.clone().sub(base).multiplyScalar(0.14)).toArray(), 0.05, M.black);
     }
   })
   .step(g => {
-    add(g, new THREE.CylinderGeometry(0.32, 1.45, 3.15, 5, 1, true), M.whiteDS, 3, 1.58, -3.5).rotation.y = 0.3;
-    prism(g, 0.95, 1.4, 0.03, M.black, 3, 0, -2.12);
-    const flap = new THREE.Group(); flap.position.set(2.52, 0, -2.08); g.add(flap);
-    prism(flap, 0.95, 1.4, 0.03, M.white, 0.475, 0, 0);
+    add(g, new THREE.CylinderGeometry(0.32, 1.45, 3.15, 5, 1, true), M.whiteDS, 3, 1.58, -3.5).rotation.y = -0.628;
+    // doorway sits flat on the front face of the cone, leaning with it
+    const dw = new THREE.Group(); dw.position.set(3, 0, -2.3); dw.rotation.x = -0.2826; g.add(dw);
+    prism(dw, 1.5, 2.5, 0.02, M.black, 0, 0, 0);
+    const flap = new THREE.Group(); flap.position.set(-0.75, 0, 0.03); dw.add(flap);
+    prism(flap, 1.5, 2.5, 0.03, M.white, 0.75, 0, 0);
     STOPS[1].door = v => { flap.rotation.y = -1.9 * v; };
   })
   .step(g => { for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2; add(g, new THREE.DodecahedronGeometry(0.17, 0), M.grey, 5.6 + 0.5 * Math.cos(a), 0.08, -1.5 + 0.5 * Math.sin(a)); } })
@@ -343,22 +345,22 @@ site(6, [1.6, -4.0, 5.6, -2.0])
   .step(g => box(g, 1.0, 0.95, 1.0, M.white, 3.55, 0.475, -3.0))
   .step(g => box(g, 1.0, 0.4, 1.0, M.white, 4.6, 0.2, -3.0))
   .step(g => { label(g, '2', 0.4, 0.4, 2.5, 0.3, -2.49); label(g, '1', 0.4, 0.4, 3.55, 0.5, -2.49); label(g, '3', 0.4, 0.4, 4.6, 0.2, -2.49); })
-  .step(g => { box(g, 0.3, 0.08, 0.3, M.black, 3.55, 0.99, -3.0); rod(g, [3.55, 1.0, -3.0], [3.55, 1.25, -3.0], 0.04, M.black); box(g, 0.36, 0.34, 0.36, M.accent, 3.55, 1.42, -3.0); })
+  .step(g => { box(g, 0.3, 0.08, 0.3, M.black, 3.85, 0.99, -3.25); rod(g, [3.85, 1.0, -3.25], [3.85, 1.25, -3.25], 0.04, M.black); box(g, 0.36, 0.34, 0.36, M.accent, 3.85, 1.42, -3.25); })
   .step(g => { rod(g, [5.3, 0, -3.4], [5.3, 2.6, -3.4], 0.03, M.black); box(g, 0.7, 0.42, 0.03, M.accent, 5.66, 2.36, -3.4); });
 crate(7, '12 COUNTRIES');
 
 // 08 Germany: cabin in the pines
 const cab = site(8, [1.2, -5.5, 4.8, -2.4])
-  .step(g => box(g, 3.2, 2.0, 2.6, M.white, 3, 1.0, -4))
-  .step(g => prism(g, 3.8, 1.4, 3.0, M.black, 3, 2.0, -4))
+  .step(g => box(g, 3.2, 2.4, 2.6, M.white, 3, 1.2, -4))
+  .step(g => prism(g, 3.8, 1.4, 3.0, M.black, 3, 2.4, -4))
   .step(g => {
-    box(g, 0.7, 1.4, 0.02, M.black, 2.1, 0.7, -2.69);
-    const door = new THREE.Group(); door.position.set(1.75, 0, -2.66); g.add(door);
-    box(door, 0.7, 1.4, 0.05, M.grey, 0.35, 0.7, 0);
+    box(g, 0.95, 2.0, 0.02, M.black, 2.1, 1.0, -2.69);
+    const door = new THREE.Group(); door.position.set(1.625, 0, -2.66); g.add(door);
+    box(door, 0.95, 2.0, 0.05, M.grey, 0.475, 1.0, 0);
     STOPS[8].door = v => { door.rotation.y = -1.7 * v; };
-    box(g, 0.35, 0.9, 0.35, M.grey, 4.0, 2.9, -4.4);
+    box(g, 0.35, 0.9, 0.35, M.grey, 4.0, 3.3, -4.4);
   })
-  .step(g => box(g, 0.66, 0.6, 0.04, M.glow, 3.9, 1.2, -2.69))
+  .step(g => box(g, 0.66, 0.6, 0.04, M.glow, 3.9, 1.4, -2.69))
   .step(g => { box(g, 1.2, 0.12, 0.5, M.black, 3.9, 0.45, -2.2); box(g, 0.08, 0.45, 0.4, M.black, 3.4, 0.22, -2.2); box(g, 0.08, 0.45, 0.4, M.black, 4.4, 0.22, -2.2); });
 function pine(g, x, z, s = 1) {
   rod(g, [x, 0, z], [x, 0.7 * s, z], 0.08 * s, M.black);
@@ -377,14 +379,14 @@ site(9, [0.6, -4.6, 7.4, -1.0])
     vanWin.push(box(g, 0.05, 0.75, 1.6, M.black, 5.31, 1.95, -3.2));
     vanWin.push(box(g, 0.9, 0.55, 0.02, M.black, 4.6, 1.9, -2.24));
     vanWin.push(box(g, 1.3, 0.5, 0.02, M.black, 2.0, 1.9, -2.24));
-    box(g, 1.15, 1.55, 0.02, M.black, 3.35, 1.3, -2.245);
-    const door = new THREE.Group(); door.position.set(3.35, 1.3, -2.2); g.add(door);
-    box(door, 1.15, 1.55, 0.04, M.white, 0, 0, 0);
-    box(door, 1.15, 0.12, 0.01, M.accent, 0, -0.15, 0.025);
-    STOPS[9].door = v => { door.position.x = 3.35 + 1.2 * v; door.position.z = -2.2 + 0.08 * Math.min(1, v * 4); };
-    box(g, 0.02, 1.5, 0.02, M.grey, 3.4, 1.25, -2.24);
+    box(g, 1.3, 1.82, 0.02, M.black, 3.35, 1.435, -2.245);
+    const door = new THREE.Group(); door.position.set(3.35, 1.435, -2.2); g.add(door);
+    box(door, 1.3, 1.82, 0.04, M.white, 0, 0, 0);
+    box(door, 1.3, 0.12, 0.01, M.accent, 0, -0.25, 0.025);
+    box(door, 0.04, 0.3, 0.03, M.grey, -0.55, 0.05, 0.03);
+    STOPS[9].door = v => { door.position.x = 3.35 + 1.3 * v; door.position.z = -2.2 + 0.08 * Math.min(1, v * 4); };
   })
-  .step(g => box(g, 4.4, 0.12, 0.02, M.accent, 3.1, 1.15, -2.235))
+  .step(g => { box(g, 1.8, 0.12, 0.02, M.accent, 1.8, 1.15, -2.235); box(g, 1.3, 0.12, 0.02, M.accent, 4.65, 1.15, -2.235); })
   .step(g => {
     for (const x of [1.7, 3.9]) box(g, 0.06, 0.12, 1.5, M.black, x, 2.46, -3.2);
     box(g, 2.6, 0.05, 1.5, M.black, 2.8, 2.55, -3.2);
@@ -400,12 +402,17 @@ site(10, [0, -6.6, 7.8, -1.2])
   .step(g => { for (const x of [1.0, 2.6]) for (const z of [-5.0, -4.0]) rod(g, [x, 0, z], [x, 0.55, z], 0.05, M.black); box(g, 1.8, 1.1, 1.4, M.black, 1.8, 1.05, -4.5); })
   .step(g => { prism(g, 2.1, 0.8, 1.6, M.white, 1.8, 1.6, -4.5); box(g, 0.4, 0.5, 0.02, M.white, 1.8, 0.9, -3.79); rod(g, [1.8, 0.62, -3.8], [1.8, 0, -2.9], 0.1, M.white, 4); })
   .step(g => {
-    const xs = [0.2, 1.05, 1.9, 2.75, 3.6], zs = [-3.5, -1.4];
-    for (const x of xs) for (const z of zs) rod(g, [x, 0, z], [x, 0.7, z], 0.03, M.white);
+    for (const x of [0.2, 1.05, 1.9, 2.75, 3.6]) rod(g, [x, 0, -3.5], [x, 0.7, -3.5], 0.03, M.white);
+    for (const x of [0.2, 1.05, 1.45, 2.35, 2.75, 3.6]) rod(g, [x, 0, -1.4], [x, 0.7, -1.4], 0.03, M.white);
     for (const y of [0.35, 0.7]) {
-      for (const z of zs) rod(g, [0.2, y, z], [3.6, y, z], 0.018, M.white);
+      rod(g, [0.2, y, -3.5], [3.6, y, -3.5], 0.018, M.white);
+      rod(g, [0.2, y, -1.4], [1.45, y, -1.4], 0.018, M.white); rod(g, [2.35, y, -1.4], [3.6, y, -1.4], 0.018, M.white);
       for (const x of [0.2, 3.6]) rod(g, [x, y, -3.5], [x, y, -1.4], 0.018, M.white);
     }
+    const gate = new THREE.Group(); gate.position.set(1.45, 0, -1.4); g.add(gate);
+    for (const y of [0.35, 0.7]) rod(gate, [0, y, 0], [0.9, y, 0], 0.018, M.white);
+    rod(gate, [0.9, 0.05, 0], [0.9, 0.7, 0], 0.025, M.white); rod(gate, [0, 0.35, 0], [0.9, 0.7, 0], 0.015, M.white);
+    STOPS[10].door = v => { gate.rotation.y = 1.6 * v; };
   })
   .step(g => {
     for (let i = 0; i < 4; i++) {
@@ -441,6 +448,8 @@ TICK.push(t => {
     const a = t * 0.35 + ph;
     c.rotation.y = Math.atan2(-(Math.cos(a * 1.3) * 1.3 * r * 0.75), -Math.sin(a) * r * 1.6);
     c.position.set(1.9 + Math.cos(a) * r * 1.6, Math.max(0, Math.sin(t * 3 + ph)) * 0.03, -2.45 + Math.sin(a * 1.3) * r * 0.75);
+    const wx = c.position.x + XS[10] - john.position.x, wz = c.position.z - john.position.z, wd = Math.hypot(wx, wz);
+    if (wd < 0.5) { c.position.x += wx / (wd || 1) * (0.5 - wd); c.position.z += wz / (wd || 1) * (0.5 - wd); }
   }
   if (led && led.scale.x > 0.5) led.visible = Math.sin(t * 4) > -0.3;
 });
@@ -459,6 +468,10 @@ for (let lvl = 0; lvl < 3; lvl++) {
     if (lvl < 2) box(g, 4.2, 0.12, 2.0, M.white, 4.4, y1, -5.3);
   });
 }
+s11.step(g => {
+  for (const x of [4.98, 5.82]) rod(g, [x, 0, -4.25], [x, 2.9, -4.25], 0.03, M.white, 4);
+  for (let y = 0.3; y < 2.0; y += 0.32) rod(g, [4.98, y, -4.25], [5.82, y, -4.25], 0.02, M.white, 4);
+});
 s11.step(g => box(g, 0.35, 8.5, 0.35, M.white, 0.6, 4.25, -6.6))
   .step(g => {
     jib = new THREE.Group();
@@ -473,6 +486,7 @@ TICK.push(t => { if (jib) jib.rotation.y = Math.sin(t * 0.25) * 0.5 - 0.15; });
 
 // ---------- John ----------
 const john = new THREE.Group();
+const JS = 0.8; // John's size against the builds
 const body = new THREE.Group();
 john.add(body);
 const limb = (x, y) => { const p = new THREE.Group(); p.position.set(x, y, 0); body.add(p); return p; };
@@ -589,6 +603,8 @@ function finishStop(s) {
   }
   setLook(s.look);
   jumpT = 0;
+  const card = cards.find(c => +c.dataset.i === STOPS.indexOf(s));
+  if (card) card.classList.add('built');
 }
 
 // ---------- step inside ----------
@@ -687,7 +703,7 @@ function makeRoom(key, x, cfg, build) {
   ROOMS[key] = { g, frames, ...cfg, x };
 }
 const ROOMS = {};
-window.__poc = { ROOMS, camera };
+window.__poc = { ROOMS, camera, scene, STOPS, DETAILS, V };
 // tipi: canvas cone seen from inside, poles, rug, small fire
 makeRoom('tipi', 0, { wallZ: -2.5, fy: 1.75, john: [-0.9, 0, 1.4], cam: [0.6, 3.1, 7.6], look: [0.3, 1.5, -2.5] }, g => {
   const f = add(g, new THREE.CircleGeometry(30, 6), M.ground); f.rotation.x = -Math.PI / 2; f.castShadow = false;
@@ -797,12 +813,15 @@ function startWalkOut() {
 function walkPath(dt) {
   const p = detail.path;
   if (!p.length) return null;
-  if (!detail.seg) detail.seg = { from: new THREE.Vector3(jx, jy, jz), to: p[0], len: Math.max(0.001, Math.hypot(p[0].x - jx, p[0].z - jz)), u: 0 };
+  if (!detail.seg) {
+    const hz = Math.hypot(p[0].x - jx, p[0].z - jz), dy = Math.abs(p[0].y - jy), climb = hz < 0.3 && dy > 0.3;
+    detail.seg = { from: new THREE.Vector3(jx, jy, jz), to: p[0], len: Math.max(0.001, climb ? dy * 1.6 : hz), arc: climb || !dy ? 0 : Math.min(0.5, 0.05 + 0.6 * dy), u: 0 };
+  }
   const g = detail.seg;
   g.u = Math.min(1, g.u + 2.8 * dt / g.len);
   jx = g.from.x + (g.to.x - g.from.x) * g.u;
   jz = g.from.z + (g.to.z - g.from.z) * g.u;
-  jy = g.from.y + (g.to.y - g.from.y) * g.u + (g.from.y !== g.to.y ? Math.sin(g.u * Math.PI) * 0.5 : 0);
+  jy = g.from.y + (g.to.y - g.from.y) * g.u + Math.sin(g.u * Math.PI) * g.arc;
   const dir = [g.to.x - g.from.x, g.to.z - g.from.z];
   if (g.u >= 1) { detail.done.push(g.from); p.shift(); detail.seg = null; }
   return Math.hypot(dir[0], dir[1]) > 0.01 ? dir : [0, -1];
@@ -894,7 +913,7 @@ function frame(now) {
   }
 
   // John: on the road, walking into a build, or inside one
-  const px = jx, pz = jz;
+  const px = jx, py = jy, pz = jz;
   let want, moving = false;
   if (detail) {
     const d = detail.d, ph = detail.phase;
@@ -929,14 +948,16 @@ function frame(now) {
       }
     }
   } else { jx = cx; jy = 0; jz = 1.2; }
-  const stepLen = moving ? Math.hypot(jx - px, jz - pz) : 0;
+  const stepLen = moving ? Math.hypot(jx - px, jz - pz, jy - py) : 0;
   const dx = detail ? stepLen : cx - prev;
   const speed = Math.abs(dx) / Math.max(dt, 1e-4);
-  john.scale.setScalar(1);
+  john.scale.setScalar(JS);
+  const duck = detail && detail.i === 1 && (detail.phase === 'in' || detail.phase === 'out') ? clamp(1 - Math.abs(jz - V(1, [3, 0, -2.6]).z) / 0.7) : 0;
+  body.rotation.x += (0.3 * duck - body.rotation.x) * Math.min(1, dt * 8);
   john.visible = true;
 
   // doors open while John goes in and out
-  for (const i of [1, 8, 9]) {
+  for (const i of [1, 8, 9, 10]) {
     const target = detail && detail.i === i ? 1 : 0;
     doorT[i] = (doorT[i] || 0) + (target - (doorT[i] || 0)) * Math.min(1, dt * 4);
     if (STOPS[i].door) STOPS[i].door(doorT[i]);

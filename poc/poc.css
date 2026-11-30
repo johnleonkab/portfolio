@@ -68,6 +68,8 @@ a { color: inherit; }
 
 /* step inside a build */
 .card .enter { margin-top: 12px; background: none; border: 1px solid var(--white); color: var(--white); font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; cursor: pointer; }
+.card .enter { display: none; }
+.card.built .enter, .nogl .card .enter { display: inline-block; }
 .card .enter:hover { background: var(--white); color: var(--black); }
 .drawer { position: fixed; z-index: 4; top: 47px; right: 0; bottom: 0; width: min(460px, 100vw); padding: 24px 28px 40px; background: var(--black); border-left: 1px solid var(--white); overflow: auto; transform: translateX(105%); transition: transform .45s; }
 .drawer.open { transform: none; }
