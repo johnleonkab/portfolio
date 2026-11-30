@@ -54,16 +54,16 @@ const STOPS = [
 
 // What you see when you click a build: John walks over and steps in, gets behind it or climbs it.
 const DETAILS = {
-  1: { verb: 'Step inside the tipi', at: [3, 0, -1.9], enter: true, focus: [3.8, 1.4, -3], dist: 0.9,
+  1: { verb: 'Step inside the tipi', at: [3, 0, -3.0], path: [[3, 0, -1.3], [3, 0, -2.0]], room: 'tipi', focus: [3.8, 1.4, -3], dist: 0.9,
     title: 'Inside Neovinci',
     paras: ["At 18 there wasn't a decent place to find university entrance exam material, so I built one.", 'I taught myself full stack to do it. Once it worked, I left my physics degree to go all in. It runs on ads and still pays for itself today.'],
     list: ['Started at 18, in 2020', 'Self-taught full stack', 'Monetized with ads, still live'] },
-  2: { verb: 'Get behind the bench', at: [3.6, 0, -4.3], focus: [3.6, 1.2, -3], dist: 0.8,
+  2: { verb: 'Get behind the bench', at: [3.6, 0, -4.3], path: [[6.2, 0, -1.6], [6.2, 0, -4.3]], focus: [3.6, 1.2, -3], dist: 0.8,
     title: 'At the workbench',
     paras: ['Two years at the top of my mechanical engineering class, with Boom Tickets growing on the side.', 'I also taught at my university. When Boom needed all of me, I left the degree.'],
     photo: ['../linkedin.jpg', 'Teaching at my university'],
     list: ['Top of the class, years one and two', 'Taught at the university', 'Left to build Boom Tickets full time'] },
-  3: { verb: 'Get behind the counter', at: [6.6, 0, -3.25], focus: [5.2, 1.2, -3], dist: 1,
+  3: { verb: 'Get behind the counter', at: [6.6, 0, -3.3], path: [[8.6, 0, -1.6], [8.6, 0, -3.3]], photo: ['../radio.jpeg', 'On Canal Sur Radio with Boom Tickets'], focus: [5.2, 1.2, -3], dist: 1,
     title: 'Behind the Boom Tickets counter',
     paras: ['Ticketing software for nightclubs. I built the first version myself and sold it to clubs in Porto in person.'],
     lessons: [
@@ -71,16 +71,16 @@ const DETAILS = {
       ['I tried to be the whole team.', 'Product, code, sales and support all went through me. I became the bottleneck of my own company.', 'Now the first thing I build is the process, so the work runs without me in the middle.'],
     ],
     list: ['Validated in southern Spain and Portugal', 'A month in Porto with my co-founder', 'Impulse III accelerator, espacio_RES', 'Winner, EIA and Santander X Explorer', 'Merged into CoverManager'] },
-  6: { verb: 'Climb the podium', at: [3.55, 0.95, -3.0], path: [[3.55, 0, -2.0]], focus: [3.6, 1.3, -3], dist: 0.8,
+  6: { verb: 'Climb the podium', at: [3.55, 0.95, -3.0], path: [[1.4, 0, -1.6], [1.4, 0, -3.0], [2.5, 0.6, -3.0]], focus: [3.6, 1.3, -3], dist: 0.8,
     title: 'On the podium',
     paras: ['European Innovation Academy 2023: first place among 100+ startups.', 'The same year, winner of Santander X Explorer among entrepreneurs from 12 countries, and a Telefónica Hackathon finalist.'],
     photo: ['../winners.jpeg', 'EIA 2023, winner among 100+ startups'] },
-  8: { verb: 'Go into the cabin', at: [2.1, 0, -2.5], enter: true, focus: [3.2, 1.6, -4], dist: 1,
+  8: { verb: 'Go into the cabin', at: [2.1, 0, -3.6], path: [[2.1, 0, -1.4], [2.1, 0, -2.2]], room: 'cabin', focus: [3.2, 1.6, -4], dist: 1,
     title: 'A year in Germany',
     paras: ['A new country, a new language and nobody I knew. I learned German and kept building, more than once until 3 AM in a local library.', 'It taught me to start from zero somewhere new.'],
     photo: ['../building.jpeg', '3:22 AM, a library in Germany'],
     list: ['Spanish and English, native', 'French, professional', 'German and Arabic, conversational'] },
-  9: { verb: 'Get in the van', at: [3.4, 0, -2.1], enter: true, focus: [3.4, 1.3, -3], dist: 1,
+  9: { verb: 'Get in the van', at: [3.35, 0.5, -3.0], path: [[3.35, 0, -1.2], [3.35, 0, -1.9]], room: 'van', focus: [3.4, 1.3, -3], dist: 1,
     title: 'Under the hood at CoverManager',
     paras: ['CoverExperiences was losing €100k a month after the merger. A lot of the value was in service work: setups, billing and support, done slightly differently for every client.', 'I audited billing, support, product and tech, found the work that repeated in each, and rebuilt every team around the process and tooling that absorbs it. EBITDA positive, €1.4M ARR.'],
     list: ['Billing at PremiumGuest: 15 h/week to 2.5 h in 2 months', 'Plug-and-play module: one product, two parent platforms', 'Data platform on BigQuery behind 30,000+ restaurants', 'GTM for a restaurant data platform: 20% monthly retention, all organic'],
@@ -291,7 +291,13 @@ site(1, [1.3, -5.2, 6.6, -0.8])
       rod(g, base.toArray(), top.clone().add(top.clone().sub(base).multiplyScalar(0.14)).toArray(), 0.05, M.black);
     }
   })
-  .step(g => { add(g, new THREE.CylinderGeometry(0.32, 1.45, 3.15, 5, 1, true), M.whiteDS, 3, 1.58, -3.5).rotation.y = 0.3; })
+  .step(g => {
+    add(g, new THREE.CylinderGeometry(0.32, 1.45, 3.15, 5, 1, true), M.whiteDS, 3, 1.58, -3.5).rotation.y = 0.3;
+    prism(g, 0.95, 1.4, 0.03, M.black, 3, 0, -2.12);
+    const flap = new THREE.Group(); flap.position.set(2.52, 0, -2.08); g.add(flap);
+    prism(flap, 0.95, 1.4, 0.03, M.white, 0.475, 0, 0);
+    STOPS[1].door = v => { flap.rotation.y = -1.9 * v; };
+  })
   .step(g => { for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2; add(g, new THREE.DodecahedronGeometry(0.17, 0), M.grey, 5.6 + 0.5 * Math.cos(a), 0.08, -1.5 + 0.5 * Math.sin(a)); } })
   .step(g => { for (let k = 0; k < 3; k++) { const a = k / 3 * Math.PI * 2; rod(g, [5.6 + 0.4 * Math.cos(a), 0, -1.5 + 0.4 * Math.sin(a)], [5.6, 0.55, -1.5], 0.04, M.black); } })
   .step(g => {
@@ -345,7 +351,13 @@ crate(7, '12 COUNTRIES');
 const cab = site(8, [1.2, -5.5, 4.8, -2.4])
   .step(g => box(g, 3.2, 2.0, 2.6, M.white, 3, 1.0, -4))
   .step(g => prism(g, 3.8, 1.4, 3.0, M.black, 3, 2.0, -4))
-  .step(g => { box(g, 0.7, 1.4, 0.04, M.black, 2.1, 0.7, -2.69); box(g, 0.35, 0.9, 0.35, M.grey, 4.0, 2.9, -4.4); })
+  .step(g => {
+    box(g, 0.7, 1.4, 0.02, M.black, 2.1, 0.7, -2.69);
+    const door = new THREE.Group(); door.position.set(1.75, 0, -2.66); g.add(door);
+    box(door, 0.7, 1.4, 0.05, M.grey, 0.35, 0.7, 0);
+    STOPS[8].door = v => { door.rotation.y = -1.7 * v; };
+    box(g, 0.35, 0.9, 0.35, M.grey, 4.0, 2.9, -4.4);
+  })
   .step(g => box(g, 0.66, 0.6, 0.04, M.glow, 3.9, 1.2, -2.69))
   .step(g => { box(g, 1.2, 0.12, 0.5, M.black, 3.9, 0.45, -2.2); box(g, 0.08, 0.45, 0.4, M.black, 3.4, 0.22, -2.2); box(g, 0.08, 0.45, 0.4, M.black, 4.4, 0.22, -2.2); });
 function pine(g, x, z, s = 1) {
@@ -365,6 +377,11 @@ site(9, [0.6, -4.6, 7.4, -1.0])
     vanWin.push(box(g, 0.05, 0.75, 1.6, M.black, 5.31, 1.95, -3.2));
     vanWin.push(box(g, 0.9, 0.55, 0.02, M.black, 4.6, 1.9, -2.24));
     vanWin.push(box(g, 1.3, 0.5, 0.02, M.black, 2.0, 1.9, -2.24));
+    box(g, 1.15, 1.55, 0.02, M.black, 3.35, 1.3, -2.245);
+    const door = new THREE.Group(); door.position.set(3.35, 1.3, -2.2); g.add(door);
+    box(door, 1.15, 1.55, 0.04, M.white, 0, 0, 0);
+    box(door, 1.15, 0.12, 0.01, M.accent, 0, -0.15, 0.025);
+    STOPS[9].door = v => { door.position.x = 3.35 + 1.2 * v; door.position.z = -2.2 + 0.08 * Math.min(1, v * 4); };
     box(g, 0.02, 1.5, 0.02, M.grey, 3.4, 1.25, -2.24);
   })
   .step(g => box(g, 4.4, 0.12, 0.02, M.accent, 3.1, 1.15, -2.235))
@@ -550,8 +567,10 @@ function targetX() {
   return XS[i] + (XS[i + 1] - XS[i]) * e;
 }
 
+let canvasH = innerHeight;
 function resize() {
   const w = innerWidth, h = innerHeight;
+  canvasH = h; canvas.style.height = '';
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   if (w <= 760) camera.setViewOffset(w, h, 0, h * 0.18, w, h);
@@ -576,10 +595,177 @@ function finishStop(s) {
 const drawer = document.createElement('aside');
 drawer.className = 'drawer';
 document.body.appendChild(drawer);
+const fadeEl = document.createElement('div');
+fadeEl.className = 'fade';
+document.body.appendChild(fadeEl);
 const LINKS = '<div class="links"><a href="mailto:johnnicolasleon@gmail.com">Email</a><a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/">LinkedIn</a><a href="https://github.com/johnleonkab">GitHub</a></div>';
-let detail = null, detF = 0, inside = 0;
-let jx = 0, jy = 0, jz = 1.2;
 const V = (i, v) => new THREE.Vector3(XS[i] + v[0], v[1], v[2]);
+
+// ----- interiors: John in third person, facing a wall of pictures -----
+const ROOM_Z = 700;
+const ITEMS = {
+  tipi: [
+    { big: '18', title: 'Started at 18', body: "There wasn't a decent place to find university entrance exam material, so at 18 I built one." },
+    { big: '</>', title: 'Self-taught full stack', body: 'I taught myself full stack to build Neovinci. No course, just the problem in front of me.' },
+    { big: 'PHYSICS', title: 'Left physics to go all in', body: 'Once it worked, I left my physics degree to give it everything.' },
+    { img: '../work.jpeg', title: 'Firepit, built from scratch', body: 'Off the clock I build too. Same instinct, different materials.' },
+    { big: 'ADS', title: 'Still live, still monetized', body: 'Neovinci runs on ads and still pays for itself today.' },
+  ],
+  cabin: [
+    { img: '../building.jpeg', title: '3:22 AM, a library in Germany', body: 'More than once I kept building until 3 AM in a local library.' },
+    { big: 'DE', title: 'Learned German', body: 'Spanish and English native, French professional, German and Arabic conversational. Lived in the US, Spain and Germany.' },
+    { img: '../oktoberfest.png', title: 'Germany', body: 'A new country, a new language and nobody I knew when I arrived.' },
+    { big: '0', title: 'Start from zero', body: 'Germany taught me to start from zero somewhere new.' },
+  ],
+  van: [
+    { big: '€1.4M', title: 'CoverExperiences turnaround', body: 'Losing €100k a month after the merger. I audited billing, support, product and tech and rebuilt every team around the process and tooling that absorbs the repeated work. EBITDA positive, €1.4M ARR.' },
+    { big: '2.5h', title: 'Billing at PremiumGuest', body: 'Billing was a manual job every week. I turned it into a defined process and then automated it: 15 h/week down to 2.5 h, in 2 months.' },
+    { big: '1→2', title: 'Plug-and-play module', body: "A company's software needed custom integration work for each platform. I refactored it into one module that plugs into two parent platforms." },
+    { big: '30K', title: 'Data platform', body: "CoverManager's data infrastructure on BigQuery, the layer behind reporting for 30,000+ restaurants." },
+    { big: '20%', title: 'GTM for a data platform', body: 'Led go-to-market for a restaurant data platform. Every user came in organically: 20% monthly user retention.' },
+    { big: 'WELD', title: 'My first weld held for about a day', body: 'I learned welding on the camper build. The first joints cracked on the first bumpy road. Ground it out, redid it, and learned to test things on the bumpy road before calling them done.' },
+  ],
+};
+function greyCanvas(src, w, h, grey, cb) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const img = new Image();
+  img.onload = () => {
+    const g = c.getContext('2d');
+    const r = Math.max(w / img.width, h / img.height);
+    g.drawImage(img, (w - img.width * r) / 2, (h - img.height * r) / 2, img.width * r, img.height * r);
+    if (grey) {
+      const d = g.getImageData(0, 0, w, h), a = d.data;
+      for (let i = 0; i < a.length; i += 4) { const y = a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11; a[i] = a[i + 1] = a[i + 2] = y; }
+      g.putImageData(d, 0, 0);
+    }
+    cb();
+  };
+  img.src = src;
+  return c;
+}
+function cardCanvas(big, title, inverted) {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = inverted ? '#fafafa' : '#0a0a0a'; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = inverted ? '#0a0a0a' : '#fafafa'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  let size = 190;
+  g.font = `800 ${size}px Archivo, system-ui, sans-serif`;
+  while (g.measureText(big).width > 430) { size *= 0.92; g.font = `800 ${size}px Archivo, system-ui, sans-serif`; }
+  g.fillText(big, 256, 230);
+  g.fillStyle = '#ff3b1f'; g.fillRect(56, 360, 80, 10);
+  g.fillStyle = inverted ? '#333' : '#8a8a8a'; g.textAlign = 'left';
+  g.font = '600 26px "JetBrains Mono", ui-monospace, monospace';
+  const words = title.toUpperCase().split(' '); let line = '', y = 410;
+  for (const w of words) { if (g.measureText(line + w).width > 400) { g.fillText(line, 56, y); line = ''; y += 34; } line += w + ' '; }
+  g.fillText(line, 56, y);
+  return c;
+}
+function makeFrame(g, item, x, y, z) {
+  const w = item.img ? 1.05 : 0.8, h = item.img ? 0.8 : 0.8;
+  const fg = new THREE.Group(); fg.position.set(x, y, z); g.add(fg);
+  const border = new THREE.Mesh(new THREE.BoxGeometry(w + 0.1, h + 0.1, 0.04), M.black); fg.add(border);
+  let grey, color;
+  if (item.img) {
+    const tg = new THREE.CanvasTexture(greyCanvas(item.img, 512, 390, true, () => { tg.needsUpdate = true; }));
+    const tc = new THREE.CanvasTexture(greyCanvas(item.img, 512, 390, false, () => { tc.needsUpdate = true; }));
+    grey = tg; color = tc;
+  } else { grey = new THREE.CanvasTexture(cardCanvas(item.big, item.title, false)); color = new THREE.CanvasTexture(cardCanvas(item.big, item.title, true)); }
+  for (const t of [grey, color]) t.colorSpace = THREE.SRGBColorSpace;
+  const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: grey }));
+  pic.position.z = 0.025; fg.add(pic);
+  rod(g, [x, y + h / 2 + 0.35, z - 0.02], [x - w * 0.32, y + h / 2 + 0.05, z], 0.006, M.black, 4);
+  rod(g, [x, y + h / 2 + 0.35, z - 0.02], [x + w * 0.32, y + h / 2 + 0.05, z], 0.006, M.black, 4);
+  box(g, 0.05, 0.05, 0.05, M.black, x, y + h / 2 + 0.35, z - 0.02);
+  return { fg, border, pic, grey, color, item, y };
+}
+function makeRoom(key, x, cfg, build) {
+  const g = new THREE.Group(); g.position.set(x, 0, ROOM_Z); scene.add(g);
+  build(g);
+  g.traverse(o => { if (o.isMesh) o.castShadow = false; });
+  const items = ITEMS[key], n = items.length, gap = cfg.gap || 1.3;
+  const frames = items.map((it, k) => makeFrame(g, it, (k - (n - 1) / 2) * gap, cfg.fy + (k % 2 ? -0.12 : 0.12), cfg.wallZ));
+  ROOMS[key] = { g, frames, ...cfg, x };
+}
+const ROOMS = {};
+window.__poc = { ROOMS, camera };
+// tipi: canvas cone seen from inside, poles, rug, small fire
+makeRoom('tipi', 0, { wallZ: -2.5, fy: 1.75, john: [-0.9, 0, 1.4], cam: [0.6, 3.1, 7.6], look: [0.3, 1.5, -2.5] }, g => {
+  const f = add(g, new THREE.CircleGeometry(30, 6), M.ground); f.rotation.x = -Math.PI / 2; f.castShadow = false;
+  add(g, new THREE.CylinderGeometry(0.5, 5.2, 6.5, 7, 1, true), toon(0xf4f4f4, { side: THREE.BackSide }), 0, 3.25, -0.6);
+  for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2 + 0.2; if (Math.cos(a) > 0.2) continue; rod(g, [Math.sin(a) * 5.1, 0, -0.6 + Math.cos(a) * 5.1], [0, 7.2, -0.6], 0.07, M.black); }
+  add(g, new THREE.CylinderGeometry(2.6, 2.6, 0.02, 6), M.black, 0, 0.01, -0.4);
+  for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; add(g, new THREE.DodecahedronGeometry(0.15, 0), M.grey, -2.6 + 0.4 * Math.cos(a), 0.08, 0.8 + 0.4 * Math.sin(a)); }
+  add(g, new THREE.ConeGeometry(0.2, 0.6, 5), M.glow, -2.6, 0.3, 0.8);
+  rod(g, [-3.6, 2.6, -2.45], [3.6, 2.6, -2.45], 0.01, M.black, 4);
+});
+// cabin: plank wall, desk with lamp, a lit window
+makeRoom('cabin', 40, { wallZ: -2.85, fy: 1.8, john: [-0.9, 0, 1.3], cam: [0.6, 3.0, 7.2], look: [0.3, 1.5, -2.85] }, g => {
+  const f = box(g, 12, 0.1, 12, M.grey, 0, -0.05, 0); f.castShadow = false;
+  box(g, 9, 4.2, 0.2, M.white, 0, 2.1, -3.0);
+  for (let y = 0.4; y < 4.2; y += 0.42) box(g, 9, 0.02, 0.01, M.light, 0, y, -2.89);
+  box(g, 0.2, 4.2, 5, M.white, -4.5, 2.1, -0.5); box(g, 0.2, 4.2, 5, M.white, 4.5, 2.1, -0.5);
+  box(g, 0.02, 1.0, 1.2, M.glow, 4.39, 2.0, -0.8);
+  box(g, 1.6, 0.08, 0.7, M.black, -3.2, 0.85, -2.4); for (const x of [-3.9, -2.5]) box(g, 0.06, 0.85, 0.6, M.black, x, 0.42, -2.4);
+  box(g, 0.25, 0.14, 0.2, M.glow, -2.7, 1.2, -2.5); rod(g, [-2.7, 0.89, -2.5], [-2.7, 1.15, -2.5], 0.02, M.black);
+  for (let k = 0; k < 4; k++) box(g, 0.4, 0.06, 0.3, k % 2 ? M.white : M.light, -3.5, 0.92 + k * 0.06, -2.35);
+});
+// van: low ceiling, wall with a window, bed
+makeRoom('van', 80, { wallZ: -1.55, fy: 1.45, gap: 1.05, john: [-1.0, 0, 1.0], cam: [0.5, 2.4, 8.0], look: [0.4, 1.35, -1.55] }, g => {
+  const f = box(g, 10, 0.1, 6, M.grey, 0, -0.05, 0); f.castShadow = false;
+  box(g, 8, 2.6, 0.15, M.white, 0, 1.3, -1.7);
+  box(g, 8, 0.15, 1.6, M.white, 0, 2.6, -1.0);
+  box(g, 0.15, 2.6, 3, M.white, -3.6, 1.3, -0.3); box(g, 0.15, 2.6, 3, M.white, 3.6, 1.3, -0.3);
+  box(g, 1.4, 0.55, 0.02, M.black, -2.6, 1.7, -1.6);
+  box(g, 2.2, 0.5, 1.2, M.black, 2.4, 0.25, -1.0); box(g, 2.1, 0.12, 1.1, M.white, 2.4, 0.56, -1.0);
+  box(g, 8, 0.1, 0.02, M.accent, 0, 0.6, -1.6);
+});
+
+// ----- detail state -----
+let pendingDetail = null;
+let detail = null, detF = 0, followF = 0, selected = -1, hovered = -1;
+let jx = 0, jy = 0, jz = 1.2;
+const armTarget = new THREE.Vector3();
+let armHas = false;
+
+function greyify() {
+  drawer.querySelectorAll('img').forEach(img => {
+    const c = greyCanvas(img.getAttribute('src'), 800, 600, true, () => {});
+    c.className = 'photo'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', img.alt);
+    img.replaceWith(c);
+  });
+}
+function drawerGeneral(i) {
+  const d = DETAILS[i];
+  drawer.innerHTML = `<button class="back">← Back to the road</button>
+    <p class="meta">${String(i).padStart(2, '0')} · ${STOPS[i].meta}</p><h2>${d.title}</h2>
+    ${d.room ? '<p class="hint">Point at a picture on the wall and click it.</p>' : ''}
+    ${d.photo ? `<figure><img src="${d.photo[0]}" alt="${d.photo[1]}"><figcaption>${d.photo[1]}</figcaption></figure>` : ''}
+    ${d.paras.map(p => `<p>${p}</p>`).join('')}
+    ${d.list ? `<ul>${d.list.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}
+    ${(d.lessons || []).map(([h, b, f]) => `<div class="lesson"><h3>${h}</h3><p><span>Broke</span>${b}</p><p><span>Fixed</span>${f}</p></div>`).join('')}
+    ${d.links ? LINKS : ''}`;
+  drawer.querySelector('.back').onclick = closeDetail;
+  greyify();
+  drawer.scrollTop = 0;
+}
+function drawerItem(i, k) {
+  const it = ITEMS[DETAILS[i].room][k];
+  drawer.innerHTML = `<button class="back">← Back to the road</button>
+    <button class="all">↑ All of ${STOPS[i].place}</button>
+    <p class="meta">${String(i).padStart(2, '0')} · ${STOPS[i].meta}</p><h2>${it.title}</h2>
+    ${it.img ? `<figure><img src="${it.img}" alt="${it.title}"><figcaption>${it.title}</figcaption></figure>` : `<p class="big">${it.big}</p>`}
+    <p>${it.body}</p>`;
+  drawer.querySelector('.back').onclick = closeDetail;
+  drawer.querySelector('.all').onclick = () => select(-1);
+  greyify();
+  drawer.scrollTop = 0;
+}
+function select(k) {
+  selected = k;
+  const room = ROOMS[DETAILS[detail.i].room];
+  room.frames.forEach((f, j) => { f.border.material = j === k ? M.accent : M.black; f.fg.position.z = j === k ? 0.08 : 0; });
+  if (k < 0) drawerGeneral(detail.i); else drawerItem(detail.i, k);
+}
 
 function openDetail(i) {
   const d = DETAILS[i];
@@ -587,59 +773,83 @@ function openDetail(i) {
     hold.done = true; hold = null;
     if (STOPS[i].site && STOPS[i].site.plot) STOPS[i].site.plot.visible = false;
   }
+  if (d && hold === STOPS[i]) { pendingDetail = i; return; } // still building: go in as soon as it's done
   if (!d || detail || hold || !STOPS[i].done) return;
-  const path = [new THREE.Vector3(XS[i] + d.at[0], 0, 1.2), ...(d.path || []).map(v => V(i, v)), V(i, d.at)];
-  detail = { i, d, phase: 'in', path, done: [], seg: null };
+  const pts = (d.path || []).map(v => V(i, v)).concat([V(i, d.at)]);
+  const path = [new THREE.Vector3(pts[0].x, 0, 1.2), ...pts];
+  detail = { i, d, phase: 'in', path, done: [], seg: null, ft: 0 };
   document.documentElement.style.overflow = 'hidden';
-  drawer.innerHTML = `<button class="back">← Back to the road</button>
-    <p class="meta">${String(i).padStart(2, '0')} · ${STOPS[i].meta}</p><h2>${d.title}</h2>
-    ${d.photo ? `<figure><img src="${d.photo[0]}" alt="${d.photo[1]}"><figcaption>${d.photo[1]}</figcaption></figure>` : ''}
-    ${d.paras.map(p => `<p>${p}</p>`).join('')}
-    ${d.list ? `<ul>${d.list.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}
-    ${(d.lessons || []).map(([h, b, f]) => `<div class="lesson"><h3>${h}</h3><p><span>Broke</span>${b}</p><p><span>Fixed</span>${f}</p></div>`).join('')}
-    ${d.links ? LINKS : ''}`;
-  drawer.querySelector('.back').onclick = closeDetail;
-  drawer.scrollTop = 0;
+  drawerGeneral(i);
   drawer.classList.add('open');
 }
 function closeDetail() {
-  if (!detail || detail.phase === 'out') return;
-  detail.phase = 'out';
+  if (!detail || detail.phase === 'out' || detail.phase === 'fade-out') return;
   drawer.classList.remove('open');
+  if (detail.phase === 'room' || detail.phase === 'fade-in') { detail.phase = 'fade-out'; detail.ft = 0; fadeEl.classList.add('on'); return; }
+  startWalkOut();
+}
+function startWalkOut() {
+  detail.phase = 'out';
   detail.path = [...detail.done].reverse().concat([new THREE.Vector3(cx, 0, 1.2)]);
+  detail.outLen = detail.path.length;
   detail.seg = null;
 }
-// walks John along detail.path; returns movement direction or null once arrived
 function walkPath(dt) {
   const p = detail.path;
   if (!p.length) return null;
   if (!detail.seg) detail.seg = { from: new THREE.Vector3(jx, jy, jz), to: p[0], len: Math.max(0.001, Math.hypot(p[0].x - jx, p[0].z - jz)), u: 0 };
   const g = detail.seg;
-  g.u = Math.min(1, g.u + 3.2 * dt / g.len);
+  g.u = Math.min(1, g.u + 2.8 * dt / g.len);
   jx = g.from.x + (g.to.x - g.from.x) * g.u;
   jz = g.from.z + (g.to.z - g.from.z) * g.u;
-  jy = g.from.y + (g.to.y - g.from.y) * g.u + (g.from.y !== g.to.y ? Math.sin(g.u * Math.PI) * 0.6 : 0);
+  jy = g.from.y + (g.to.y - g.from.y) * g.u + (g.from.y !== g.to.y ? Math.sin(g.u * Math.PI) * 0.5 : 0);
   const dir = [g.to.x - g.from.x, g.to.z - g.from.z];
   if (g.u >= 1) { detail.done.push(g.from); p.shift(); detail.seg = null; }
-  return dir;
+  return Math.hypot(dir[0], dir[1]) > 0.01 ? dir : [0, -1];
 }
+const inRoom = () => detail && (detail.phase === 'room');
+
 document.addEventListener('click', e => {
   const b = e.target.closest('.enter');
   if (b) openDetail(+b.dataset.i);
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
-addEventListener('wheel', () => { if (detail && detail.phase === 'inside' && !drawer.matches(':hover')) closeDetail(); }, { passive: true });
+addEventListener('wheel', () => { if (detail && (detail.phase === 'inside' || detail.phase === 'room') && !drawer.matches(':hover')) closeDetail(); }, { passive: true });
 
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function setRay(e) { const r = canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); }
 function siteUnder(e) {
   if (detail || active < 0 || !DETAILS[active] || !STOPS[active].done) return -1;
-  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-  ray.setFromCamera(ndc, camera);
+  setRay(e);
   return ray.intersectObject(STOPS[active].site.g, true).length ? active : -1;
 }
-canvas.addEventListener('click', e => { const i = siteUnder(e); if (i >= 0) openDetail(i); });
-canvas.addEventListener('mousemove', e => { canvas.style.cursor = siteUnder(e) >= 0 ? 'pointer' : ''; });
+function frameUnder(e) {
+  setRay(e);
+  const room = ROOMS[DETAILS[detail.i].room];
+  const hits = ray.intersectObjects(room.frames.map(f => f.pic), false);
+  // arm follows the pointer on the wall
+  const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -(ROOM_Z + room.wallZ));
+  if (ray.ray.intersectPlane(plane, armTarget)) armHas = true;
+  return hits.length ? room.frames.findIndex(f => f.pic === hits[0].object) : -1;
+}
+function setHover(k) {
+  if (k === hovered) return;
+  const room = ROOMS[DETAILS[detail.i].room];
+  if (hovered >= 0) room.frames[hovered].pic.material.map = room.frames[hovered].grey;
+  hovered = k;
+  if (k >= 0) room.frames[k].pic.material.map = room.frames[k].color;
+}
+canvas.addEventListener('click', e => {
+  if (inRoom()) { const k = frameUnder(e); select(k); return; }
+  const i = siteUnder(e); if (i >= 0) openDetail(i);
+});
+canvas.addEventListener('pointermove', e => {
+  if (inRoom()) { const k = frameUnder(e); setHover(k); canvas.style.cursor = k >= 0 ? 'pointer' : ''; return; }
+  canvas.style.cursor = siteUnder(e) >= 0 ? 'pointer' : '';
+});
 const turn = (from, to) => from + ((((to - from) % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
+const doorT = {};
+const qArm = new THREE.Quaternion(), down = new THREE.Vector3(0, -1, 0);
 
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
@@ -679,33 +889,59 @@ function frame(now) {
     if (s.t >= workDur + 0.9) {
       s.done = true; hold = null;
       if (s.site && s.site.plot) s.site.plot.visible = false;
+      if (pendingDetail != null) { const i = pendingDetail; pendingDetail = null; openDetail(i); }
     }
   }
 
-  // John's position: on the road, or walking into a build
+  // John: on the road, walking into a build, or inside one
   const px = jx, pz = jz;
-  let want;
+  let want, moving = false;
   if (detail) {
-    const d = detail.d;
-    if (detail.phase === 'out' && inside > 0) {
-      inside = Math.max(0, inside - dt * 3);
-    } else {
+    const d = detail.d, ph = detail.phase;
+    if (ph === 'in' || ph === 'out') {
       const dir = walkPath(dt);
-      if (dir) want = Math.atan2(dir[0], dir[1]);
-      else if (detail.phase === 'in') {
-        if (d.enter) { want = Math.PI; inside = Math.min(1, inside + dt * 2.5); if (inside >= 1) detail.phase = 'inside'; }
-        else { detail.phase = 'inside'; }
-      } else if (detail.phase === 'inside') want = d.enter ? Math.PI : 0.15;
-      else { detail = null; document.documentElement.style.overflow = ''; }
+      if (dir) { want = Math.atan2(dir[0], dir[1]); moving = true; }
+      else if (ph === 'in') {
+        if (d.room) { detail.phase = 'fade-in'; detail.ft = 0; fadeEl.classList.add('on'); }
+        else detail.phase = 'inside';
+      } else { detail = null; document.documentElement.style.overflow = ''; }
+    } else if (ph === 'inside') want = 0.15;
+    else if (ph === 'fade-in') {
+      want = Math.PI; detail.ft += dt;
+      if (detail.ft > 0.45) {
+        const room = ROOMS[d.room];
+        detail.phase = 'room'; selected = -1; hovered = -1; armHas = false;
+        jx = room.x + room.john[0]; jy = 0; jz = ROOM_Z + room.john[2];
+        fadeEl.classList.remove('on');
+      }
+    } else if (ph === 'room') {
+      want = Math.PI;
+      const room = ROOMS[d.room]; jx = room.x + room.john[0]; jy = 0; jz = ROOM_Z + room.john[2];
+    } else if (ph === 'fade-out') {
+      want = Math.PI; detail.ft += dt;
+      if (detail.ft > 0.45) {
+        const room = ROOMS[d.room];
+        room.frames.forEach(f => { f.border.material = M.black; f.fg.position.z = 0; f.pic.material.map = f.grey; });
+        const last = V(detail.i, d.at); jx = last.x; jy = last.y; jz = last.z;
+        armR.rotation.set(0, 0, 0);
+        startWalkOut();
+        fadeEl.classList.remove('on');
+      }
     }
-    if (detail && detail.phase === 'inside' && !d.enter) want = 0.15;
   } else { jx = cx; jy = 0; jz = 1.2; }
-  const dx = Math.hypot(jx - px, jz - pz) * Math.sign((jx - px) || 1);
+  const stepLen = moving ? Math.hypot(jx - px, jz - pz) : 0;
+  const dx = detail ? stepLen : cx - prev;
   const speed = Math.abs(dx) / Math.max(dt, 1e-4);
-  const sIn = 1 - inside;
-  john.scale.setScalar(Math.max(0.0001, sIn));
-  john.visible = sIn > 0.01;
-  const glowVan = detail && detail.i === 9 && inside > 0.5;
+  john.scale.setScalar(1);
+  john.visible = true;
+
+  // doors open while John goes in and out
+  for (const i of [1, 8, 9]) {
+    const target = detail && detail.i === i ? 1 : 0;
+    doorT[i] = (doorT[i] || 0) + (target - (doorT[i] || 0)) * Math.min(1, dt * 4);
+    if (STOPS[i].door) STOPS[i].door(doorT[i]);
+  }
+  const glowVan = detail && detail.i === 9 && detail.phase !== 'in';
   for (const w of vanWin) w.material = glowVan ? M.glow : M.black;
 
   // site assembly
@@ -717,16 +953,24 @@ function frame(now) {
   for (const k in toolT) if (toolT[k] >= 0 && toolT[k] < 1) { toolT[k] = Math.min(1, toolT[k] + dt * 2); setPop(TOOLS[k], backOut(toolT[k])); }
   if (lookT < 1) { lookT = Math.min(1, lookT + dt * 2.5); for (const k of look) setPop(LOOK[k], backOut(lookT)); }
 
-  // walk cycle / hammering / jump
+  // walk cycle / hammering / jump / pointing
   phase += Math.abs(dx) * 2.4;
   const amp = clamp(speed / 2.5) * 0.75;
   legL.rotation.x = Math.sin(phase) * amp;
   legR.rotation.x = -Math.sin(phase) * amp;
   armL.rotation.x = -Math.sin(phase) * amp * 0.8;
-  armR.rotation.x = building ? -1.5 + Math.sin(t * 16) * 0.6 : Math.sin(phase) * amp * 0.8;
+  if (inRoom()) {
+    const room = ROOMS[detail.d.room];
+    const tgt = armHas ? armTarget.clone() : new THREE.Vector3(room.x, room.fy + ROOM_Z * 0 + 0, ROOM_Z + room.wallZ).setY(room.fy);
+    john.updateMatrixWorld();
+    const local = body.worldToLocal(tgt).sub(armR.position).normalize();
+    qArm.setFromUnitVectors(down, local);
+    armR.quaternion.slerp(qArm, Math.min(1, dt * 10));
+  } else armR.rotation.x = building ? -1.5 + Math.sin(t * 16) * 0.6 : Math.sin(phase) * amp * 0.8;
   jumpT = Math.min(1, jumpT + dt * 2.2);
   body.position.y = Math.abs(Math.sin(phase)) * 0.07 * clamp(speed / 2.5) + Math.sin(jumpT * Math.PI) * 0.35 * (jumpT < 1 ? 1 : 0);
   if (want === undefined) want = building ? Math.PI * 0.85 : hold && hold.lid && hold.t < 0.6 ? Math.PI * 0.8 : speed > 0.3 ? (dx > 0 ? Math.PI / 2 : -Math.PI / 2) : 0.4;
+  if (detail && (detail.phase === 'room' && Math.abs(turn(0, want - facing)) > 0.01 && detail.ft > 0.4)) facing = want;
   facing += turn(0, want - facing) * Math.min(1, dt * 7);
   john.rotation.y = facing;
   john.position.set(jx, jy, jz);
@@ -739,7 +983,7 @@ function frame(now) {
   }
   TICK.forEach(f => f(t));
 
-  // camera + light; at the last stop the camera pulls back to show the whole road
+  // ----- camera -----
   const mobile = innerWidth <= 760;
   camF += ((STOPS[N].done ? smooth(XS[N] - 10, XS[N], cx) : 0) - camF) * Math.min(1, dt * 1.5);
   detF += ((detail && detail.phase !== 'out' ? 1 : 0) - detF) * Math.min(1, dt * 2.5);
@@ -747,23 +991,40 @@ function frame(now) {
   const far = mobile ? new THREE.Vector3(208, 105, 8) : new THREE.Vector3(170, 74, 128);
   const camPos = near.lerp(far, camF);
   const camLook = new THREE.Vector3(cx + (mobile ? 2.4 : 2.8), 1.3, -2.5).lerp(mobile ? new THREE.Vector3(118, 0, -4) : new THREE.Vector3(80, 0, -4), camF);
-  if (detF > 0.001 && (detail || lastDetail)) {
+  if (detF > 0.001 && (detail || lastDetail != null)) {
     const di = detail ? detail.i : lastDetail;
     const D = DETAILS[di], F = V(di, D.focus), k = D.dist;
     const e = smooth(0, 1, detF);
     camPos.lerp(F.clone().add(mobile ? new THREE.Vector3(1.5, 10 * k, 26 * k) : new THREE.Vector3(2.5, 4.4 * k, 13 * k)), e);
     camLook.lerp(F, e);
   }
+  // follow John through the door
+  const followWant = detail && detail.d.room && ((detail.phase === 'in' && detail.path.length <= 2) || detail.phase === 'fade-in' || (detail.phase === 'out' && detail.path.length > detail.outLen - 2)) ? 1 : 0;
+  followF += (followWant - followF) * Math.min(1, dt * 2.2);
+  if (followF > 0.001) {
+    const J = new THREE.Vector3(jx, jy, jz);
+    camPos.lerp(J.clone().add(mobile ? new THREE.Vector3(0.8, 3.2, 6.5) : new THREE.Vector3(0.9, 2.3, 4.6)), smooth(0, 1, followF));
+    camLook.lerp(J.clone().add(new THREE.Vector3(0, 1.1, -2.5)), smooth(0, 1, followF));
+  }
+  if (inRoom() || (detail && detail.phase === 'fade-out')) {
+    const room = ROOMS[detail.d.room];
+    const sway = armHas ? clamp((armTarget.x - room.x) / 6, -0.5, 0.5) : 0;
+    camPos.set(room.x + room.cam[0] + sway * 0.6, room.cam[1] + (mobile ? 0.6 : 0), ROOM_Z + room.cam[2] + (mobile ? 2.5 : 0));
+    camLook.set(room.x + room.look[0] + sway * 0.4, room.look[1], ROOM_Z + room.look[2]);
+  }
   if (detail) lastDetail = detail.i;
   camera.position.copy(camPos);
   camera.lookAt(camLook);
-  const W = innerWidth, H = innerHeight;
-  if (mobile) camera.setViewOffset(W, H, 0, H * (0.18 + 0.1 * detF), W, H);
+  // phones: while a drawer is open the canvas shrinks to the space above it, so nothing overlaps the scene
+  const W = innerWidth, H = mobile && detail && detail.phase !== 'out' ? Math.round(innerHeight * 0.4) : innerHeight;
+  if (H !== canvasH) { canvasH = H; canvas.style.height = H + 'px'; renderer.setSize(W, H, false); camera.aspect = W / H; }
+  if (mobile) camera.setViewOffset(W, H, 0, H === innerHeight ? H * 0.18 : -H * 0.08, W, H);
   else camera.setViewOffset(W, H, W * 0.17 * detF, -H * 0.1 * (1 - detF), W, H);
   camera.updateProjectionMatrix();
-  const sx = cx + 2 + (75 - cx - 2) * camF, ext = 22 + 75 * camF;
-  sun.position.set(sx + 9, 16 + 30 * camF, 12);
-  sun.target.position.set(sx, 0, -3);
+  const lx = inRoom() ? jx : cx;
+  const sx = lx + 2 + (75 - lx - 2) * camF, ext = 22 + 75 * camF;
+  sun.position.set(sx + 9, 16 + 30 * camF, (inRoom() ? ROOM_Z : 0) + 12);
+  sun.target.position.set(sx, 0, (inRoom() ? ROOM_Z : 0) - 3);
   const sc = sun.shadow.camera;
   if (Math.abs(sc.right - ext) > 0.01) { sc.left = sc.bottom = -ext; sc.right = sc.top = ext; sc.far = 80 + 80 * camF; sc.updateProjectionMatrix(); }
 
