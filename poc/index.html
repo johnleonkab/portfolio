@@ -17,73 +17,12 @@
 
   <header class="hud">
     <a href="../" class="logo">JOHN LEON<span class="accent">_</span></a>
-    <span class="where"><span id="count">00 / 06</span> <span id="place" class="grey">Start</span></span>
+    <span class="where"><span id="count">00 / 11</span> <span id="place" class="grey">Start</span></span>
   </header>
+  <div class="belt" id="belt" aria-label="Tools collected"></div>
   <div class="progress" id="progress"></div>
 
-  <div class="panels">
-    <article class="panel hero" data-i="0">
-      <p class="meta">Builder · 2020 → now</p>
-      <h1>I make products that take companies <span class="hl">from zero to a hundred.</span></h1>
-      <p>Companies, systems, a camper van, a garden that waters itself. Walk the road with me, from a tipi to builds that run without me.</p>
-      <p class="hint">Scroll to walk ↓</p>
-    </article>
-
-    <article class="panel" data-i="1">
-      <p class="meta"><span class="accent">01</span> · 2020 · Neovinci</p>
-      <h2>Dropped out of physics for a tipi.</h2>
-      <p>At 18 I started a platform for university entrance exam material, because there wasn't a decent one. I taught myself full stack and left physics to go all in. The most basic shelter there is, but it keeps the rain out: it runs on ads and still pays for itself.</p>
-      <p class="result">→ Still live, still monetized</p>
-      <p class="build">Build 01 · Tipi: five poles, one sheet, a fire</p>
-    </article>
-
-    <article class="panel" data-i="2">
-      <p class="meta"><span class="accent">02</span> · 2022 – 2024 · Boom Tickets</p>
-      <h2>A real tent, and a stall to sell from.</h2>
-      <p>Two years at the top of my mechanical engineering class. Meanwhile I co-founded Boom Tickets, ticketing software for nightclubs, built it from zero and sold it to clubs in Porto myself. When it needed all of me, I left the degree.</p>
-      <p class="result">→ Merged into CoverManager</p>
-      <p class="build">Build 02 · Tent + stall: guy lines, stakes, a counter</p>
-    </article>
-
-    <article class="panel" data-i="3">
-      <p class="meta"><span class="accent">03</span> · Germany</p>
-      <h2>A cabin where I knew nobody.</h2>
-      <p>New country, new language, nobody I knew. I learned German and kept building, more than once until 3 AM in a local library.</p>
-      <p class="result">→ Starting from zero, somewhere new</p>
-      <p class="build">Build 03 · Cabin: one window lit at 3 AM</p>
-    </article>
-
-    <article class="panel" data-i="4">
-      <p class="meta"><span class="accent">04</span> · 2024 – now · CoverManager</p>
-      <h2>Strip it, weld it, wire it.</h2>
-      <p>Boom Tickets came in through CoverExperiences, which was losing €100k a month. I audited billing, support, product and tech, found the work that repeated in each, and rebuilt every team around the process and tooling that absorbs it.</p>
-      <p class="result">→ EBITDA positive, €1.4M ARR</p>
-      <p class="build">Build 04 · Camper van: welded, wired, solar on the roof</p>
-    </article>
-
-    <article class="panel" data-i="5">
-      <p class="meta"><span class="accent">05</span> · Turning services into products</p>
-      <h2>Systems that run without me.</h2>
-      <p>Chickens taught me routines. The garden taught me that watering by hand doesn't scale. Work is the same: spot what repeats in custom client work and turn it into product and process, so the service scales without scaling the team.</p>
-      <p class="result">→ Billing: 15 h/week to 2.5 h, in 2 months</p>
-      <p class="result">→ CoverAI: 5,000+ restaurants</p>
-      <p class="result">→ 30,000 restaurants on products I've built</p>
-      <p class="build">Build 05 · Homestead: coop, beds, automated drip irrigation</p>
-    </article>
-
-    <article class="panel" data-i="6">
-      <p class="meta"><span class="accent">06</span> · Next build</p>
-      <h2>Zero to a hundred.</h2>
-      <p>Tipi, tent, cabin, van, a homestead that runs itself. Each build bigger than the last, made with what the previous one taught me. Got something that needs building?</p>
-      <div class="links">
-        <a href="mailto:johnnicolasleon@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/">LinkedIn</a>
-        <a href="https://github.com/johnleonkab">GitHub</a>
-      </div>
-      <p class="build">Build 06 · Under construction</p>
-    </article>
-  </div>
-
+  <div class="panels" id="panels"></div>
   <div class="track" aria-hidden="true"></div>
 
   <script type="module" src="scene.js"></script>
