@@ -20,34 +20,34 @@ const STOPS = [
   { x: 16, place: 'Neovinci', meta: '2020 · Neovinci', title: 'Dropped out of physics for Neovinci',
     body: "At 18 I started a platform for university entrance exam material, because there wasn't a decent one. I taught myself full stack and left physics to go all in. The simplest shelter there is, and it still keeps the rain out.",
     result: '→ Still live, still monetized by ads', tool: 'hammer', toolName: 'Hammer', toolWhy: 'the first thing you need to build anything', look: ['stubble', 'short'] },
-  { x: 30, place: 'Mechanical engineering', meta: '2022 · Mechanical engineering', title: 'Top of the class',
+  { x: 32, place: 'Mechanical engineering', meta: '2022 · Mechanical engineering', title: 'Top of the class',
     body: 'Two years at the top of my mechanical engineering class, building on the side the whole time. A workbench, some theory, and things that have to hold weight.',
     result: '→ Top of the class, first two years', tool: 'square', toolName: 'Square', toolWhy: 'measure twice, cut once', look: ['goatee', 'long'] },
-  { x: 44, place: 'Boom Tickets', meta: '2022 – 2024 · Boom Tickets', title: 'Ticketing software for nightclubs',
+  { x: 50, place: 'Boom Tickets', meta: '2022 – 2024 · Boom Tickets', title: 'Ticketing software for nightclubs',
     body: 'I co-founded Boom Tickets and built the first version myself. Then I went club by club, sold it in person and let their answers decide what got built next. When it needed all of me, I left the degree.',
     result: '→ Validated in southern Spain and Portugal', tool: 'headlamp', toolName: 'Headlamp', toolWhy: 'for the nights spent inside clubs', look: ['beard', 'long'] },
-  { x: 54, place: 'Porto', meta: 'Milestone · Boom Tickets', title: 'A month in Porto',
+  { x: 64, place: 'Porto', meta: 'Milestone · Boom Tickets', title: 'A month in Porto',
     body: 'Moved to Porto for a month with my co-founder to open the Portuguese market, door by door.',
     tool: 'map', toolName: 'Map', toolWhy: 'a new market, on foot', sign: 'PORTO', look: ['beard', 'long'] },
-  { x: 63, place: 'Impulse III', meta: 'Program · Boom Tickets', title: 'Impulse III accelerator',
+  { x: 74, place: 'Impulse III', meta: 'Program · Boom Tickets', title: 'Impulse III accelerator',
     body: 'Boom Tickets was accelerated by espacio_RES in its Impulse III program.',
     tool: 'drill', toolName: 'Power drill', toolWhy: 'same job, faster', sign: 'IMPULSE III', look: ['beard', 'long'] },
-  { x: 72, place: 'EIA', meta: 'Award · 2023', title: 'Winner, European Innovation Academy',
+  { x: 84, place: 'EIA', meta: 'Award · 2023', title: 'Winner, European Innovation Academy',
     body: 'First place among 100+ startups.',
     tool: 'hardhat', toolName: 'Hard hat', toolWhy: 'bigger builds ahead', look: ['beard', 'long'] },
-  { x: 82, place: 'Santander X', meta: 'Award · 2023', title: 'Winner, Santander X Explorer',
+  { x: 98, place: 'Santander X', meta: 'Award · 2023', title: 'Winner, Santander X Explorer',
     body: 'Among entrepreneurs from 12 countries.',
     tool: 'toolbox', toolName: 'Toolbox', toolWhy: 'everything so far, in one hand', sign: '12 COUNTRIES', look: ['beard', 'long'] },
-  { x: 96, place: 'Germany', meta: 'Germany', title: 'A cabin where I knew nobody',
+  { x: 112, place: 'Germany', meta: 'Germany', title: 'A cabin where I knew nobody',
     body: 'New country, new language, nobody I knew. I learned German and kept building, more than once until 3 AM in a local library.',
     result: '→ Starting from zero, somewhere new', tool: 'lantern', toolName: 'Lantern', toolWhy: 'for 3 AM in the library', look: ['beard', 'long'] },
-  { x: 112, place: 'CoverManager', meta: '2024 – now · CoverManager', title: 'Strip it, weld it, wire it',
+  { x: 132, place: 'CoverManager', meta: '2024 – now · CoverManager', title: 'Strip it, weld it, wire it',
     body: 'Boom Tickets came in through CoverExperiences, which was losing €100k a month. I audited billing, support, product and tech, found the work that repeated in each, and rebuilt every team around the process and tooling that absorbs it.',
     result: '→ EBITDA positive, €1.4M ARR', tool: 'torch', toolName: 'Welding torch', toolWhy: 'for rebuilding what already runs', look: ['goatee', 'long'] },
-  { x: 128, place: 'Services → products', meta: 'Turning services into products', title: 'Systems that run without me',
+  { x: 150, place: 'Services → products', meta: 'Turning services into products', title: 'Systems that run without me',
     body: "Chickens taught me routines. The garden taught me that watering by hand doesn't scale. Same at work: spot what repeats in custom client work and turn it into product and process.",
     result: '→ Billing 15 h/week to 2.5 h · CoverAI 5,000+ restaurants · 30,000 restaurants on my products', tool: 'wrench', toolName: 'Wrench', toolWhy: 'fix what repeats once, for good', look: ['clean', 'long'] },
-  { x: 144, place: 'Next build', meta: 'Next build', title: 'Zero to a hundred',
+  { x: 168, place: 'Next build', meta: 'Next build', title: 'Zero to a hundred',
     body: 'Hammer to welding torch, tipi to a homestead that runs itself. Each build bigger than the last. Got something that needs building?',
     links: true, icon: 'crane', look: ['clean', 'mid'] },
 ];
@@ -90,12 +90,14 @@ const DETAILS = {
     paras: ['I kept chickens. They taught me more about routines than any productivity book. Then I automated my vegetable garden, because watering by hand doesn’t scale.', 'Work is the same: spot what repeats in custom client work and turn it into product and process, so the service scales without scaling the team.'],
     lessons: [['I automated a mess.', 'I once wrote software around a broken workflow. It just made the broken part faster.', 'Process first, code second. That order is why billing at PremiumGuest went from 15 hours a week to 2.5.']],
     list: ['CoverAI: first users within a month, then weekly discovery cycles', 'CoverAI: 5,000+ restaurants', '30,000 restaurants on products I’ve built'] },
-  11: { verb: 'Climb the frame', at: [4.4, 2.06, -5.0], path: [[5.4, 0, -3.4], [5.4, 0, -3.95], [5.4, 2.06, -3.95], [5.4, 2.06, -4.8]], focus: [4.2, 2.6, -5], dist: 1.25,
+  11: { verb: 'Climb the frame', at: [4.4, 2.06, -5.0], path: [[5.4, 0, -3.4], [5.4, 0, -3.95], [5.4, 2.06, -3.95], [5.4, 2.06, -4.8]], focus: [4.4, 2.2, -4.6], dist: 0.95,
     title: 'The next build',
     paras: ['Every tool on the belt, and a bigger build each time.', 'Got something that needs building? Say hi.'],
     links: true },
 };
 const XS = STOPS.map(s => s.x);
+const K = 1.6;  // builds are this much bigger than they were drawn
+const KR = 1.4; // and the rooms inside them
 const N = STOPS.length - 1;
 const svg = k => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">${ICON[k]}</svg>`;
 
@@ -228,11 +230,11 @@ function setPop(meshes, v) {
 const ground = add(scene, new THREE.PlaneGeometry(800, 340), M.ground, 70, 0, 70);
 ground.rotation.x = -Math.PI / 2;
 ground.castShadow = false;
-box(scene, 175, 0.02, 0.06, M.black, 72, 0.01, 0.15).castShadow = false;
-for (let x = -14; x < 160; x += 2.4) box(scene, 1.1, 0.02, 0.12, M.black, x, 0.01, 2.6).castShadow = false;
+box(scene, 215, 0.02, 0.06, M.black, 92, 0.01, 0.15).castShadow = false;
+for (let x = -14; x < 200; x += 2.4) box(scene, 1.1, 0.02, 0.12, M.black, x, 0.01, 2.6).castShadow = false;
 for (let i = 0; i < 170; i++) {
-  const x = -20 + rand() * 195;
-  const z = rand() < 0.5 ? -9 - rand() * 18 : 3.6 + rand() * 2.5;
+  const x = -20 + rand() * 235;
+  const z = rand() < 0.5 ? -16 - rand() * 18 : 3.6 + rand() * 2.5;
   const r = 0.08 + rand() * 0.22;
   const m = add(scene, new THREE.DodecahedronGeometry(r, 0), rand() < 0.5 ? M.grey : M.black, x, r * 0.5, z);
   m.rotation.set(rand() * 3, rand() * 3, 0);
@@ -248,6 +250,7 @@ const SITES = [];
 function site(i, footprint) {
   const g = new THREE.Group();
   g.position.x = XS[i];
+  g.scale.setScalar(K);
   scene.add(g);
   const s = { g, steps: [], prog: 0 };
   s.step = fn => { const ms = collect(() => fn(g)); setPop(ms, 0); s.steps.push(ms); return s; };
@@ -448,8 +451,8 @@ TICK.push(t => {
     const a = t * 0.35 + ph;
     c.rotation.y = Math.atan2(-(Math.cos(a * 1.3) * 1.3 * r * 0.75), -Math.sin(a) * r * 1.6);
     c.position.set(1.9 + Math.cos(a) * r * 1.6, Math.max(0, Math.sin(t * 3 + ph)) * 0.03, -2.45 + Math.sin(a * 1.3) * r * 0.75);
-    const wx = c.position.x + XS[10] - john.position.x, wz = c.position.z - john.position.z, wd = Math.hypot(wx, wz);
-    if (wd < 0.5) { c.position.x += wx / (wd || 1) * (0.5 - wd); c.position.z += wz / (wd || 1) * (0.5 - wd); }
+    const wx = c.position.x - (john.position.x - XS[10]) / K, wz = c.position.z - john.position.z / K, wd = Math.hypot(wx, wz), r0 = 0.45 / K;
+    if (wd < r0) { c.position.x += wx / (wd || 1) * (r0 - wd); c.position.z += wz / (wd || 1) * (r0 - wd); }
   }
   if (led && led.scale.x > 0.5) led.visible = Math.sin(t * 4) > -0.3;
 });
@@ -615,7 +618,7 @@ const fadeEl = document.createElement('div');
 fadeEl.className = 'fade';
 document.body.appendChild(fadeEl);
 const LINKS = '<div class="links"><a href="mailto:johnnicolasleon@gmail.com">Email</a><a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/">LinkedIn</a><a href="https://github.com/johnleonkab">GitHub</a></div>';
-const V = (i, v) => new THREE.Vector3(XS[i] + v[0], v[1], v[2]);
+const V = (i, v) => new THREE.Vector3(XS[i] + v[0] * K, v[1] * K, v[2] * K);
 
 // ----- interiors: John in third person, facing a wall of pictures -----
 const ROOM_Z = 700;
@@ -692,15 +695,17 @@ function makeFrame(g, item, x, y, z) {
   rod(g, [x, y + h / 2 + 0.35, z - 0.02], [x - w * 0.32, y + h / 2 + 0.05, z], 0.006, M.black, 4);
   rod(g, [x, y + h / 2 + 0.35, z - 0.02], [x + w * 0.32, y + h / 2 + 0.05, z], 0.006, M.black, 4);
   box(g, 0.05, 0.05, 0.05, M.black, x, y + h / 2 + 0.35, z - 0.02);
-  return { fg, border, pic, grey, color, item, y };
+  return { fg, border, pic, grey, color, item, y, z0: z };
 }
 function makeRoom(key, x, cfg, build) {
   const g = new THREE.Group(); g.position.set(x, 0, ROOM_Z); scene.add(g);
   build(g);
+  g.scale.setScalar(KR);
+  for (const k of ['john', 'cam', 'look']) cfg[k] = cfg[k].map(v => v * KR);
   g.traverse(o => { if (o.isMesh) o.castShadow = false; });
   const items = ITEMS[key], n = items.length, gap = cfg.gap || 1.3;
   const frames = items.map((it, k) => makeFrame(g, it, (k - (n - 1) / 2) * gap, cfg.fy + (k % 2 ? -0.12 : 0.12), cfg.wallZ));
-  ROOMS[key] = { g, frames, ...cfg, x };
+  ROOMS[key] = { g, frames, ...cfg, wallZ: cfg.wallZ * KR, fy: cfg.fy * KR, x };
 }
 const ROOMS = {};
 window.__poc = { ROOMS, camera, scene, STOPS, DETAILS, V };
@@ -779,7 +784,7 @@ function drawerItem(i, k) {
 function select(k) {
   selected = k;
   const room = ROOMS[DETAILS[detail.i].room];
-  room.frames.forEach((f, j) => { f.border.material = j === k ? M.accent : M.black; f.fg.position.z = j === k ? 0.08 : 0; });
+  room.frames.forEach((f, j) => { f.border.material = j === k ? M.accent : M.black; f.fg.position.z = f.z0 + (j === k ? 0.08 : 0); });
   if (k < 0) drawerGeneral(detail.i); else drawerItem(detail.i, k);
 }
 
@@ -815,10 +820,10 @@ function walkPath(dt) {
   if (!p.length) return null;
   if (!detail.seg) {
     const hz = Math.hypot(p[0].x - jx, p[0].z - jz), dy = Math.abs(p[0].y - jy), climb = hz < 0.3 && dy > 0.3;
-    detail.seg = { from: new THREE.Vector3(jx, jy, jz), to: p[0], len: Math.max(0.001, climb ? dy * 1.6 : hz), arc: climb || !dy ? 0 : Math.min(0.5, 0.05 + 0.6 * dy), u: 0 };
+    detail.seg = { from: new THREE.Vector3(jx, jy, jz), to: p[0], len: Math.max(0.001, climb ? dy * 1.6 : hz), arc: climb || !dy ? 0 : Math.min(0.6, 0.1 + 0.6 * dy), u: 0 };
   }
   const g = detail.seg;
-  g.u = Math.min(1, g.u + 2.8 * dt / g.len);
+  g.u = Math.min(1, g.u + 3.4 * dt / g.len);
   jx = g.from.x + (g.to.x - g.from.x) * g.u;
   jz = g.from.z + (g.to.z - g.from.z) * g.u;
   jy = g.from.y + (g.to.y - g.from.y) * g.u + Math.sin(g.u * Math.PI) * g.arc;
@@ -940,7 +945,7 @@ function frame(now) {
       want = Math.PI; detail.ft += dt;
       if (detail.ft > 0.45) {
         const room = ROOMS[d.room];
-        room.frames.forEach(f => { f.border.material = M.black; f.fg.position.z = 0; f.pic.material.map = f.grey; });
+        room.frames.forEach(f => { f.border.material = M.black; f.fg.position.z = f.z0; f.pic.material.map = f.grey; });
         const last = V(detail.i, d.at); jx = last.x; jy = last.y; jz = last.z;
         armR.rotation.set(0, 0, 0);
         startWalkOut();
@@ -952,8 +957,6 @@ function frame(now) {
   const dx = detail ? stepLen : cx - prev;
   const speed = Math.abs(dx) / Math.max(dt, 1e-4);
   john.scale.setScalar(JS);
-  const duck = detail && detail.i === 1 && (detail.phase === 'in' || detail.phase === 'out') ? clamp(1 - Math.abs(jz - V(1, [3, 0, -2.6]).z) / 0.7) : 0;
-  body.rotation.x += (0.3 * duck - body.rotation.x) * Math.min(1, dt * 8);
   john.visible = true;
 
   // doors open while John goes in and out
@@ -1008,15 +1011,15 @@ function frame(now) {
   const mobile = innerWidth <= 760;
   camF += ((STOPS[N].done ? smooth(XS[N] - 10, XS[N], cx) : 0) - camF) * Math.min(1, dt * 1.5);
   detF += ((detail && detail.phase !== 'out' ? 1 : 0) - detF) * Math.min(1, dt * 2.5);
-  const near = new THREE.Vector3(cx + 1.2, mobile ? 7 : 4.6, mobile ? 22 : 14);
-  const far = mobile ? new THREE.Vector3(208, 105, 8) : new THREE.Vector3(170, 74, 128);
+  const near = new THREE.Vector3(cx + 2.2, mobile ? 9.5 : 6.2, mobile ? 30 : 19.5);
+  const far = mobile ? new THREE.Vector3(250, 125, 10) : new THREE.Vector3(205, 90, 155);
   const camPos = near.lerp(far, camF);
-  const camLook = new THREE.Vector3(cx + (mobile ? 2.4 : 2.8), 1.3, -2.5).lerp(mobile ? new THREE.Vector3(118, 0, -4) : new THREE.Vector3(80, 0, -4), camF);
+  const camLook = new THREE.Vector3(cx + (mobile ? 4.0 : 4.6), mobile ? 2.2 : 2.7, -3.8).lerp(mobile ? new THREE.Vector3(140, 0, -5) : new THREE.Vector3(96, 0, -5), camF);
   if (detF > 0.001 && (detail || lastDetail != null)) {
     const di = detail ? detail.i : lastDetail;
     const D = DETAILS[di], F = V(di, D.focus), k = D.dist;
     const e = smooth(0, 1, detF);
-    camPos.lerp(F.clone().add(mobile ? new THREE.Vector3(1.5, 10 * k, 26 * k) : new THREE.Vector3(2.5, 4.4 * k, 13 * k)), e);
+    camPos.lerp(F.clone().add(mobile ? new THREE.Vector3(1.5, 10 * k * K, 26 * k * K) : new THREE.Vector3(2.5, 4.4 * k * K, 13 * k * K)), e);
     camLook.lerp(F, e);
   }
   // follow John through the door
@@ -1043,11 +1046,11 @@ function frame(now) {
   else camera.setViewOffset(W, H, W * 0.17 * detF, -H * 0.1 * (1 - detF), W, H);
   camera.updateProjectionMatrix();
   const lx = inRoom() ? jx : cx;
-  const sx = lx + 2 + (75 - lx - 2) * camF, ext = 22 + 75 * camF;
+  const sx = lx + 4 + (90 - lx - 4) * camF, ext = 30 + 90 * camF;
   sun.position.set(sx + 9, 16 + 30 * camF, (inRoom() ? ROOM_Z : 0) + 12);
   sun.target.position.set(sx, 0, (inRoom() ? ROOM_Z : 0) - 3);
   const sc = sun.shadow.camera;
-  if (Math.abs(sc.right - ext) > 0.01) { sc.left = sc.bottom = -ext; sc.right = sc.top = ext; sc.far = 80 + 80 * camF; sc.updateProjectionMatrix(); }
+  if (Math.abs(sc.right - ext) > 0.01) { sc.left = sc.bottom = -ext; sc.right = sc.top = ext; sc.far = 90 + 90 * camF; sc.updateProjectionMatrix(); }
 
   // card for the nearest stop
   let k = 0;
