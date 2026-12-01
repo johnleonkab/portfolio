@@ -48,6 +48,10 @@ a { color: inherit; }
 .links a { flex: 1; text-align: center; padding: 10px; border-right: 1px solid var(--white); border-bottom: 1px solid var(--white); font-family: var(--mono); font-size: 13px; text-decoration: none; text-transform: uppercase; }
 .links a:hover { background: var(--white); color: var(--black); }
 
+/* last stop: card on the left so the tower stands free on the right */
+.card[data-i="11"] { left: 24px; width: min(560px, calc(100vw - 48px)); transform: translate(0, -10px); }
+.card[data-i="11"].on { transform: none; }
+
 @media (max-width: 760px) {
   .hud { padding: 12px 16px; font-size: 11px; }
   .belt { top: 50px; bottom: auto; left: 16px; right: 16px; justify-content: space-between; padding: 6px; gap: 4px; }
@@ -57,6 +61,8 @@ a { color: inherit; }
   .card, .card.hero { top: auto; bottom: 20px; left: 16px; width: auto; right: 16px; grid-template-columns: 56px 1fr; gap: 14px; align-items: start; padding: 16px; max-height: 50vh; overflow: auto; box-shadow: 6px 6px 0 var(--accent); transform: translateY(12px); }
   .card.hero { grid-template-columns: 1fr; }
   .card.on { transform: none; }
+  .card[data-i="11"] { left: 16px; width: auto; transform: translateY(12px); }
+  .card[data-i="11"].on { transform: none; }
   .icon { width: 56px; height: 56px; }
   .icon svg { width: 30px; height: 30px; }
   .card h1 { font-size: 28px; }

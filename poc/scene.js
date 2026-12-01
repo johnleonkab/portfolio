@@ -90,7 +90,7 @@ const DETAILS = {
     paras: ['I kept chickens. They taught me more about routines than any productivity book. Then I automated my vegetable garden, because watering by hand doesn’t scale.', 'Work is the same: spot what repeats in custom client work and turn it into product and process, so the service scales without scaling the team.'],
     lessons: [['I automated a mess.', 'I once wrote software around a broken workflow. It just made the broken part faster.', 'Process first, code second. That order is why billing at PremiumGuest went from 15 hours a week to 2.5.']],
     list: ['CoverAI: first users within a month, then weekly discovery cycles', 'CoverAI: 5,000+ restaurants', '30,000 restaurants on products I’ve built'] },
-  11: { verb: 'Climb the frame', at: [4.4, 2.06, -5.0], path: [[5.4, 0, -3.4], [5.4, 0, -3.95], [5.4, 2.06, -3.95], [5.4, 2.06, -4.8]], focus: [4.4, 2.2, -4.6], dist: 0.95,
+  11: { verb: 'Walk up to the tower', at: [4.4, 0, -3.15], focus: [4.4, 4.5, -4.5], dist: 1.25,
     title: 'The next build',
     paras: ['Every tool on the belt, and a bigger build each time.', 'Got something that needs building? Say hi.'],
     links: true },
@@ -472,21 +472,44 @@ for (let lvl = 0; lvl < 3; lvl++) {
     if (lvl < 2) box(g, 4.2, 0.12, 2.0, M.white, 4.4, y1, -5.3);
   });
 }
-s11.step(g => {
-  for (const x of [4.98, 5.82]) rod(g, [x, 0, -4.25], [x, 2.9, -4.25], 0.03, M.white, 4);
-  for (let y = 0.3; y < 2.0; y += 0.32) rod(g, [4.98, y, -4.25], [5.82, y, -4.25], 0.02, M.white, 4);
-});
-s11.step(g => box(g, 0.35, 8.5, 0.35, M.white, 0.6, 4.25, -6.6))
+const scaffold = s11.steps.slice(1).flat();
+s11.step(g => box(g, 0.35, 15.5, 0.35, M.white, 0.6, 7.75, -6.6))
   .step(g => {
     jib = new THREE.Group();
-    jib.position.set(0.6, 8.5, -6.6);
+    jib.position.set(0.6, 15.5, -6.6);
     g.add(jib);
     box(jib, 7.4, 0.28, 0.28, M.accent, 1.6, 0, 0);
     box(jib, 0.9, 0.6, 0.5, M.black, -1.8, -0.15, 0);
     rod(jib, [4.2, 0, 0], [4.2, -3.6, 0], 0.012, M.black);
     box(jib, 0.25, 0.25, 0.25, M.accent, 4.2, -3.7, 0);
   });
-TICK.push(t => { if (jib) jib.rotation.y = Math.sin(t * 0.25) * 0.5 - 0.15; });
+// the tower: tapered, rounded, with an open crown on top
+const TW = [4.4, -5.3], towerR = y => y <= 12 ? 1.75 - 0.25 * y / 12 : 1.5 * Math.sqrt(Math.max(0, 1 - ((y - 12) / 2.3) ** 2));
+function towerBand(g, y0, y1) {
+  add(g, new THREE.CylinderGeometry(towerR(y1), towerR(y0), y1 - y0, 20), M.white, TW[0], (y0 + y1) / 2, TW[1]).receiveShadow = false;
+  for (let y = Math.ceil(y0 / 0.7) * 0.7; y < y1 - 0.05; y += 0.7) { const r = add(g, new THREE.CylinderGeometry(towerR(y) + 0.012, towerR(y) + 0.012, 0.035, 20, 1, true), M.light, TW[0], y, TW[1]); r.castShadow = false; }
+}
+for (const [a, b] of [[0, 3], [3, 6], [6, 9], [9, 12]]) s11.step(g => { towerBand(g, a, b); if (!a) box(g, 0.9, 1.6, 0.06, M.black, TW[0], 0.8, TW[1] + 1.74); });
+s11.step(g => {
+  add(g, new THREE.CylinderGeometry(1.0, 1.45, 0.9, 20), M.white, TW[0], 12.45, TW[1]);
+  const ys = [12, 12.6, 13.2, 13.7, 14.05, 14.3];
+  for (let k = 0; k < 16; k++) {
+    const a = k / 16 * Math.PI * 2;
+    for (let j = 0; j < ys.length - 1; j++) {
+      const r0 = towerR(ys[j]) + 0.02, r1 = j === ys.length - 2 ? 0 : towerR(ys[j + 1]) + 0.02;
+      rod(g, [TW[0] + Math.cos(a) * r0, ys[j], TW[1] + Math.sin(a) * r0], [TW[0] + Math.cos(a) * r1, ys[j + 1], TW[1] + Math.sin(a) * r1], 0.025, M.black, 4);
+    }
+  }
+  for (const y of [12.6, 13.4]) { const r = add(g, new THREE.TorusGeometry(towerR(y) + 0.02, 0.02, 4, 24), M.black, TW[0], y, TW[1]); r.rotation.x = Math.PI / 2; }
+});
+const morphStep = s11.steps.length;
+s11.step(() => {}); // the scaffold folds away once the tower stands
+let scaffoldGone = false;
+TICK.push(t => {
+  if (jib) jib.rotation.y = Math.sin(t * 0.25) * 0.5 - 0.15;
+  const f = clamp(s11.prog - morphStep);
+  if (f > 0 && !scaffoldGone) { for (let k = 1; k <= 3; k++) s11.steps[k] = []; setPop(scaffold, 1 - f); if (f >= 1) scaffoldGone = true; }
+});
 
 // ---------- John ----------
 const john = new THREE.Group();
@@ -510,7 +533,7 @@ box(body, 0.05, 0.05, 0.02, M.black, -0.07, 1.88, 0.165);
 
 // Looks: hair and beard change with each phase of his life
 const LOOK = {
-  short: collect(() => { box(body, 0.34, 0.1, 0.34, M.black, 0, 2.05, -0.01); box(body, 0.34, 0.24, 0.06, M.black, 0, 1.92, -0.15); }),
+  short: collect(() => { box(body, 0.35, 0.12, 0.35, M.black, 0, 2.05, -0.01); box(body, 0.33, 0.05, 0.05, M.black, 0, 1.98, 0.15); }),
   long: collect(() => {
     box(body, 0.35, 0.11, 0.35, M.black, 0, 2.05, -0.01);
     box(body, 0.36, 0.56, 0.08, M.black, 0, 1.78, -0.17);
@@ -531,9 +554,11 @@ const LOOK = {
     box(body, 0.13, 0.04, 0.03, M.black, 0, 1.7, 0.168);
     box(body, 0.08, 0.03, 0.03, M.black, 0, 1.675, 0.162);
   }),
-  beard: collect(() => { box(body, 0.335, 0.16, 0.335, M.beard, 0, 1.74, 0.0); box(body, 0.2, 0.05, 0.25, M.beard, 0, 1.655, 0.03); }),
+  beard: collect(() => { box(body, 0.335, 0.16, 0.335, M.beard, 0, 1.74, 0.0); box(body, 0.2, 0.05, 0.25, M.beard, 0, 1.655, 0.03); for (const x of [-0.17, 0.17]) box(body, 0.03, 0.2, 0.1, M.beard, x, 1.88, 0.02); }),
 };
 for (const k in LOOK) setPop(LOOK[k], 0);
+const smile = [box(body, 0.08, 0.022, 0.02, M.black, 0, 1.745, 0.168), box(body, 0.022, 0.03, 0.02, M.black, 0.05, 1.765, 0.168), box(body, 0.022, 0.03, 0.02, M.black, -0.05, 1.765, 0.168)];
+smile.forEach(m => { m.visible = false; });
 let look = [], lookT = 1;
 function setLook(l) {
   if (l.join() === look.join()) return;
@@ -1059,7 +1084,11 @@ function frame(now) {
     const local = body.worldToLocal(tgt).sub(armR.position).normalize();
     qArm.setFromUnitVectors(down, local);
     armR.quaternion.slerp(qArm, Math.min(1, dt * 10));
-  } else armR.rotation.x = building ? -1.5 + Math.sin(t * 16) * 0.6 : Math.sin(phase) * amp * 0.8;
+  } else armR.rotation.set(building ? -1.5 + Math.sin(t * 16) * 0.6 : Math.sin(phase) * amp * 0.8, 0, 0);
+  // the end: he turns to the camera, smiles and waves
+  const waving = STOPS[N].done && !detail && !hold && !flyers.length && Math.abs(cx - XS[N]) < 0.6;
+  smile.forEach(m => { m.visible = waving; });
+  if (waving) { armR.rotation.set(0, 0, -2.6 + Math.sin(t * 9) * 0.35); want = Math.atan2(camera.position.x - jx, camera.position.z - jz); }
   jumpT = Math.min(1, jumpT + dt * 2.2);
   body.position.y = Math.abs(Math.sin(phase)) * 0.07 * clamp(speed / 2.5) + Math.sin(jumpT * Math.PI) * 0.35 * (jumpT < 1 ? 1 : 0);
   if (want === undefined) want = building ? Math.PI * 0.85 : hold && hold.lid && hold.t < 0.6 ? Math.PI * 0.8 : speed > 0.3 ? (dx > 0 ? Math.PI / 2 : -Math.PI / 2) : 0.4;
@@ -1084,9 +1113,9 @@ function frame(now) {
   let si = 0; while (si < N - 1 && XS[si + 1] <= cx) si++;
   const sf = clamp((cx - XS[si]) / (XS[si + 1] - XS[si])), kc = (KS[si] * (1 - smooth(0.2, 0.8, sf)) + KS[si + 1] * smooth(0.2, 0.8, sf)) / 1;
   const near = new THREE.Vector3(cx + 1.2 * kc, (mobile ? 7 : 4.6) * kc, (mobile ? 22 : 14) * kc);
-  const far = mobile ? new THREE.Vector3(208, 105, 8) : new THREE.Vector3(170, 74, 128);
+  const far = mobile ? new THREE.Vector3(XS[N] + 2.6, 4.5, 37) : new THREE.Vector3(XS[N] - 3.0, 4.5, 25);
   const camPos = near.lerp(far, camF);
-  const camLook = new THREE.Vector3(cx + (mobile ? 2.4 : 2.8) * kc, 1.3 * kc * kc, -2.5 * kc).lerp(mobile ? new THREE.Vector3(118, 0, -4) : new THREE.Vector3(80, 0, -4), camF);
+  const camLook = new THREE.Vector3(cx + (mobile ? 2.4 : 2.8) * kc, 1.3 * kc * kc, -2.5 * kc).lerp(mobile ? new THREE.Vector3(XS[N] + 2.6, 8.6, -5.3) : new THREE.Vector3(XS[N] - 1.2, 5.6, -5.3), camF);
   if (detF > 0.001 && (detail || lastDetail != null)) {
     const di = detail ? detail.i : lastDetail;
     const D = DETAILS[di], F = V(di, D.focus), k = D.dist;
@@ -1118,7 +1147,7 @@ function frame(now) {
   else camera.setViewOffset(W, H, W * 0.17 * detF, -H * 0.1 * (1 - detF), W, H);
   camera.updateProjectionMatrix();
   const lx = inRoom() ? jx : cx;
-  const sx = lx + 2 + (75 - lx - 2) * camF, ext = 24 + 75 * camF;
+  const sx = lx + 2, ext = 24;
   sun.position.set(sx + 9, 16 + 30 * camF, (inRoom() ? ROOM_Z : 0) + 12);
   sun.target.position.set(sx, 0, (inRoom() ? ROOM_Z : 0) - 3);
   const sc = sun.shadow.camera;
