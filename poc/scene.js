@@ -20,34 +20,34 @@ const STOPS = [
   { x: 16, place: 'Neovinci', meta: '2020 · Neovinci', title: 'Dropped out of physics for Neovinci',
     body: "At 18 I started a platform for university entrance exam material, because there wasn't a decent one. I taught myself full stack and left physics to go all in. The simplest shelter there is, and it still keeps the rain out.",
     result: '→ Still live, still monetized by ads', tool: 'hammer', toolName: 'Hammer', toolWhy: 'the first thing you need to build anything', look: ['stubble', 'short'] },
-  { x: 32, place: 'Mechanical engineering', meta: '2022 · Mechanical engineering', title: 'Top of the class',
+  { x: 30, place: 'Mechanical engineering', meta: '2022 · Mechanical engineering', title: 'Top of the class',
     body: 'Two years at the top of my mechanical engineering class, building on the side the whole time. A workbench, some theory, and things that have to hold weight.',
     result: '→ Top of the class, first two years', tool: 'square', toolName: 'Square', toolWhy: 'measure twice, cut once', look: ['goatee', 'long'] },
-  { x: 50, place: 'Boom Tickets', meta: '2022 – 2024 · Boom Tickets', title: 'Ticketing software for nightclubs',
+  { x: 44, place: 'Boom Tickets', meta: '2022 – 2024 · Boom Tickets', title: 'Ticketing software for nightclubs',
     body: 'I co-founded Boom Tickets and built the first version myself. Then I went club by club, sold it in person and let their answers decide what got built next. When it needed all of me, I left the degree.',
     result: '→ Validated in southern Spain and Portugal', tool: 'headlamp', toolName: 'Headlamp', toolWhy: 'for the nights spent inside clubs', look: ['beard', 'long'] },
-  { x: 64, place: 'Porto', meta: 'Milestone · Boom Tickets', title: 'A month in Porto',
+  { x: 54, place: 'Porto', meta: 'Milestone · Boom Tickets', title: 'A month in Porto',
     body: 'Moved to Porto for a month with my co-founder to open the Portuguese market, door by door.',
     tool: 'map', toolName: 'Map', toolWhy: 'a new market, on foot', sign: 'PORTO', look: ['beard', 'long'] },
-  { x: 74, place: 'Impulse III', meta: 'Program · Boom Tickets', title: 'Impulse III accelerator',
+  { x: 63, place: 'Impulse III', meta: 'Program · Boom Tickets', title: 'Impulse III accelerator',
     body: 'Boom Tickets was accelerated by espacio_RES in its Impulse III program.',
     tool: 'drill', toolName: 'Power drill', toolWhy: 'same job, faster', sign: 'IMPULSE III', look: ['beard', 'long'] },
-  { x: 84, place: 'EIA', meta: 'Award · 2023', title: 'Winner, European Innovation Academy',
+  { x: 72, place: 'EIA', meta: 'Award · 2023', title: 'Winner, European Innovation Academy',
     body: 'First place among 100+ startups.',
     tool: 'hardhat', toolName: 'Hard hat', toolWhy: 'bigger builds ahead', look: ['beard', 'long'] },
-  { x: 98, place: 'Santander X', meta: 'Award · 2023', title: 'Winner, Santander X Explorer',
+  { x: 82, place: 'Santander X', meta: 'Award · 2023', title: 'Winner, Santander X Explorer',
     body: 'Among entrepreneurs from 12 countries.',
     tool: 'toolbox', toolName: 'Toolbox', toolWhy: 'everything so far, in one hand', sign: '12 COUNTRIES', look: ['beard', 'long'] },
-  { x: 112, place: 'Germany', meta: 'Germany', title: 'A cabin where I knew nobody',
+  { x: 96, place: 'Germany', meta: 'Germany', title: 'A cabin where I knew nobody',
     body: 'New country, new language, nobody I knew. I learned German and kept building, more than once until 3 AM in a local library.',
     result: '→ Starting from zero, somewhere new', tool: 'lantern', toolName: 'Lantern', toolWhy: 'for 3 AM in the library', look: ['beard', 'long'] },
-  { x: 132, place: 'CoverManager', meta: '2024 – now · CoverManager', title: 'Strip it, weld it, wire it',
+  { x: 112, place: 'CoverManager', meta: '2024 – now · CoverManager', title: 'Strip it, weld it, wire it',
     body: 'Boom Tickets came in through CoverExperiences, which was losing €100k a month. I audited billing, support, product and tech, found the work that repeated in each, and rebuilt every team around the process and tooling that absorbs it.',
     result: '→ EBITDA positive, €1.4M ARR', tool: 'torch', toolName: 'Welding torch', toolWhy: 'for rebuilding what already runs', look: ['goatee', 'long'] },
-  { x: 150, place: 'Services → products', meta: 'Turning services into products', title: 'Systems that run without me',
+  { x: 128, place: 'Services → products', meta: 'Turning services into products', title: 'Systems that run without me',
     body: "Chickens taught me routines. The garden taught me that watering by hand doesn't scale. Same at work: spot what repeats in custom client work and turn it into product and process.",
     result: '→ Billing 15 h/week to 2.5 h · CoverAI 5,000+ restaurants · 30,000 restaurants on my products', tool: 'wrench', toolName: 'Wrench', toolWhy: 'fix what repeats once, for good', look: ['clean', 'long'] },
-  { x: 168, place: 'Next build', meta: 'Next build', title: 'Zero to a hundred',
+  { x: 144, place: 'Next build', meta: 'Next build', title: 'Zero to a hundred',
     body: 'Hammer to welding torch, tipi to a homestead that runs itself. Each build bigger than the last. Got something that needs building?',
     links: true, icon: 'crane', look: ['clean', 'mid'] },
 ];
@@ -96,7 +96,7 @@ const DETAILS = {
     links: true },
 };
 const XS = STOPS.map(s => s.x);
-const KS = STOPS.map((s, i) => i === 1 ? 2.2 : 1.6); // builds are this much bigger than they were drawn
+const KS = STOPS.map((s, i) => i === 1 ? 1.4 : 1); // the tipi is drawn a bit bigger than the rest
 const KR = 1.4; // and the rooms inside them
 const N = STOPS.length - 1;
 const svg = k => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">${ICON[k]}</svg>`;
@@ -235,7 +235,7 @@ box(scene, 215, 0.02, 0.06, M.black, 92, 0.01, 0.15).castShadow = false;
 for (let x = -14; x < 200; x += 2.4) box(scene, 1.1, 0.02, 0.12, M.black, x, 0.01, 2.6).castShadow = false;
 for (let i = 0; i < 170; i++) {
   const x = -20 + rand() * 235;
-  const z = rand() < 0.5 ? -16 - rand() * 18 : 3.6 + rand() * 2.5;
+  const z = rand() < 0.5 ? -9 - rand() * 18 : 3.6 + rand() * 2.5;
   const r = 0.08 + rand() * 0.22;
   const m = add(scene, new THREE.DodecahedronGeometry(r, 0), rand() < 0.5 ? M.grey : M.black, x, r * 0.5, z);
   m.rotation.set(rand() * 3, rand() * 3, 0);
@@ -491,6 +491,7 @@ TICK.push(t => { if (jib) jib.rotation.y = Math.sin(t * 0.25) * 0.5 - 0.15; });
 // ---------- John ----------
 const john = new THREE.Group();
 const JS = 0.8; // John's size against the builds
+const JS_IN = 0.5; // and inside the tipi, cabin and van, so the room feels big
 const body = new THREE.Group();
 john.add(body);
 const limb = (x, y) => { const p = new THREE.Group(); p.position.set(x, y, 0); body.add(p); return p; };
@@ -776,7 +777,7 @@ function makeRoom(key, x, cfg, build) {
 const ROOMS = {};
 window.__poc = { ROOMS, camera, scene, STOPS, DETAILS, V };
 // tipi: canvas cone seen from inside, poles, rug, small fire
-makeRoom('tipi', 0, { wallZ: -2.5, fy: 1.75, john: [-0.9, 0, 1.4], cam: [0.6, 3.1, 7.6], look: [0.3, 1.5, -2.5] }, g => {
+makeRoom('tipi', 0, { wallZ: -2.5, fy: 1.75, john: [-0.8, 0, 0.5], cam: [0.6, 3.1, 7.6], look: [0.3, 1.5, -2.5] }, g => {
   const f = add(g, new THREE.CircleGeometry(30, 6), M.ground); f.rotation.x = -Math.PI / 2; f.castShadow = false;
   add(g, new THREE.CylinderGeometry(0.5, 5.2, 6.5, 7, 1, true), toon(0xf4f4f4, { side: THREE.BackSide }), 0, 3.25, -0.6);
   for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2 + 0.2; if (Math.cos(a) > 0.2) continue; rod(g, [Math.sin(a) * 5.1, 0, -0.6 + Math.cos(a) * 5.1], [0, 7.2, -0.6], 0.07, M.black); }
@@ -786,7 +787,7 @@ makeRoom('tipi', 0, { wallZ: -2.5, fy: 1.75, john: [-0.9, 0, 1.4], cam: [0.6, 3.
   rod(g, [-3.6, 2.6, -2.45], [3.6, 2.6, -2.45], 0.01, M.black, 4);
 });
 // cabin: plank wall, desk with lamp, a lit window
-makeRoom('cabin', 40, { wallZ: -2.85, fy: 1.8, john: [-0.9, 0, 1.3], cam: [0.6, 3.0, 7.2], look: [0.3, 1.5, -2.85] }, g => {
+makeRoom('cabin', 40, { wallZ: -2.85, fy: 1.8, john: [-0.8, 0, 0.4], cam: [0.6, 3.0, 7.2], look: [0.3, 1.5, -2.85] }, g => {
   const f = box(g, 12, 0.1, 12, M.grey, 0, -0.05, 0); f.castShadow = false;
   box(g, 9, 4.2, 0.2, M.white, 0, 2.1, -3.0);
   for (let y = 0.4; y < 4.2; y += 0.42) box(g, 9, 0.02, 0.01, M.light, 0, y, -2.89);
@@ -797,7 +798,7 @@ makeRoom('cabin', 40, { wallZ: -2.85, fy: 1.8, john: [-0.9, 0, 1.3], cam: [0.6, 
   for (let k = 0; k < 4; k++) box(g, 0.4, 0.06, 0.3, k % 2 ? M.white : M.light, -3.5, 0.92 + k * 0.06, -2.35);
 });
 // van: low ceiling, wall with a window, bed
-makeRoom('van', 80, { wallZ: -1.55, fy: 1.45, gap: 0.2, john: [-1.0, 0, 1.0], cam: [-0.15, 2.6, 9.8], look: [-0.25, 1.4, -1.55] }, g => {
+makeRoom('van', 80, { wallZ: -1.55, fy: 1.45, gap: 0.2, john: [-0.9, 0, 0.3], cam: [-0.15, 2.6, 9.8], look: [-0.25, 1.4, -1.55] }, g => {
   const f = box(g, 10, 0.1, 6, M.grey, 0, -0.05, 0); f.castShadow = false;
   box(g, 8, 2.6, 0.15, M.white, 0, 1.3, -1.7);
   box(g, 8, 0.15, 1.6, M.white, 0, 2.6, -1.0);
@@ -1024,7 +1025,7 @@ function frame(now) {
   const stepLen = moving ? Math.hypot(jx - px, jz - pz, jy - py) : 0;
   const dx = detail ? stepLen : cx - prev;
   const speed = Math.abs(dx) / Math.max(dt, 1e-4);
-  john.scale.setScalar(JS);
+  john.scale.setScalar(detail && (detail.phase === 'room' || detail.phase === 'fade-out') ? JS_IN : JS);
   john.visible = true;
 
   // doors open while John goes in and out
@@ -1081,11 +1082,11 @@ function frame(now) {
   detF += ((detail && detail.phase !== 'out' ? 1 : 0) - detF) * Math.min(1, dt * 2.5);
   // pull back a bit more around the bigger builds
   let si = 0; while (si < N - 1 && XS[si + 1] <= cx) si++;
-  const sf = clamp((cx - XS[si]) / (XS[si + 1] - XS[si])), kc = (KS[si] * (1 - smooth(0.2, 0.8, sf)) + KS[si + 1] * smooth(0.2, 0.8, sf)) / 1.6;
-  const near = new THREE.Vector3(cx + 2.2 * kc, (mobile ? 9.5 : 6.2) * kc, (mobile ? 30 : 19.5) * kc);
-  const far = mobile ? new THREE.Vector3(250, 125, 10) : new THREE.Vector3(205, 90, 155);
+  const sf = clamp((cx - XS[si]) / (XS[si + 1] - XS[si])), kc = (KS[si] * (1 - smooth(0.2, 0.8, sf)) + KS[si + 1] * smooth(0.2, 0.8, sf)) / 1;
+  const near = new THREE.Vector3(cx + 1.2 * kc, (mobile ? 7 : 4.6) * kc, (mobile ? 22 : 14) * kc);
+  const far = mobile ? new THREE.Vector3(208, 105, 8) : new THREE.Vector3(170, 74, 128);
   const camPos = near.lerp(far, camF);
-  const camLook = new THREE.Vector3(cx + (mobile ? 4.0 : 4.6) * kc, (mobile ? 2.2 : 2.7) * kc * kc, -3.8 * kc).lerp(mobile ? new THREE.Vector3(140, 0, -5) : new THREE.Vector3(96, 0, -5), camF);
+  const camLook = new THREE.Vector3(cx + (mobile ? 2.4 : 2.8) * kc, 1.3 * kc * kc, -2.5 * kc).lerp(mobile ? new THREE.Vector3(118, 0, -4) : new THREE.Vector3(80, 0, -4), camF);
   if (detF > 0.001 && (detail || lastDetail != null)) {
     const di = detail ? detail.i : lastDetail;
     const D = DETAILS[di], F = V(di, D.focus), k = D.dist;
@@ -1117,7 +1118,7 @@ function frame(now) {
   else camera.setViewOffset(W, H, W * 0.17 * detF, -H * 0.1 * (1 - detF), W, H);
   camera.updateProjectionMatrix();
   const lx = inRoom() ? jx : cx;
-  const sx = lx + 4 + (90 - lx - 4) * camF, ext = 30 + 90 * camF;
+  const sx = lx + 2 + (75 - lx - 2) * camF, ext = 24 + 75 * camF;
   sun.position.set(sx + 9, 16 + 30 * camF, (inRoom() ? ROOM_Z : 0) + 12);
   sun.target.position.set(sx, 0, (inRoom() ? ROOM_Z : 0) - 3);
   const sc = sun.shadow.camera;
