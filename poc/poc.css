@@ -68,8 +68,9 @@ a { color: inherit; }
 
 /* step inside a build */
 .card .enter { margin-top: 12px; background: none; border: 1px solid var(--white); color: var(--white); font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; cursor: pointer; }
-.card .enter { display: none; }
-.card.built .enter, .nogl .card .enter { display: inline-block; }
+/* the "go in" button grows in once the stop is built */
+.card .enter { max-height: 0; opacity: 0; margin-top: 0; padding-top: 0; padding-bottom: 0; border-width: 0; overflow: hidden; transition: max-height .45s, opacity .35s .15s, margin-top .45s, padding .45s, border-width .45s, background .2s, color .2s; }
+.card.built .enter, .nogl .card .enter { max-height: 48px; opacity: 1; margin-top: 12px; padding-top: 8px; padding-bottom: 8px; border-width: 1px; }
 .card .enter:hover { background: var(--white); color: var(--black); }
 .drawer { position: fixed; z-index: 4; top: 47px; right: 0; bottom: 0; width: min(460px, 100vw); padding: 24px 28px 40px; background: var(--black); border-left: 1px solid var(--white); overflow: auto; transform: translateX(105%); transition: transform .45s; }
 .drawer.open { transform: none; }
@@ -91,7 +92,8 @@ a { color: inherit; }
 @media (max-width: 760px) {
   .drawer { top: auto; height: 60vh; width: 100%; border-left: 0; border-top: 1px solid var(--white); padding: 18px 16px 32px; transform: translateY(105%); }
   .drawer h2 { font-size: 24px; }
-  .card .enter { font-size: 11px; padding: 7px 10px; }
+  .card .enter { font-size: 11px; padding-left: 10px; padding-right: 10px; }
+  .card.built .enter { padding-top: 7px; padding-bottom: 7px; }
 }
 
 /* No WebGL: show the story as a plain list */
@@ -106,3 +108,21 @@ a { color: inherit; }
 .drawer .all:hover { color: var(--white); }
 .drawer .hint { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
 .drawer .big { font-size: 72px; font-weight: 800; line-height: 1; color: var(--white); margin: 6px 0 18px; padding: 24px; border: 1px solid var(--white); }
+
+/* tool unlocked toast */
+.toast { position: fixed; z-index: 5; left: 24px; bottom: 24px; display: flex; gap: 14px; align-items: center; width: min(340px, calc(100vw - 32px)); padding: 12px 14px 16px; background: var(--black); border: 1px solid var(--white); box-shadow: 6px 6px 0 var(--accent); transform: translateY(160%); transition: transform .45s cubic-bezier(.2, 1.5, .4, 1); pointer-events: none; overflow: hidden; }
+.toast.on { transform: none; }
+.toast .ticon { flex: none; width: 48px; height: 48px; display: grid; place-items: center; background: var(--accent); color: var(--black); animation: none; }
+.toast.on .ticon { animation: tpop .5s .25s steps(4) both; }
+.toast .ticon svg { width: 30px; height: 30px; }
+.toast .tk { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.toast .tn { font-size: 20px; font-weight: 800; line-height: 1.1; }
+.toast .tw { font-family: var(--mono); font-size: 11px; color: var(--grey); text-transform: uppercase; letter-spacing: .06em; }
+.toast i { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.toast.on i { animation: tbar 3.2s linear forwards; }
+@keyframes tpop { 0% { transform: scale(0); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes tbar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (max-width: 760px) {
+  .toast { left: 16px; right: 16px; width: auto; top: 98px; bottom: auto; transform: translateY(-260%); }
+  .toast.on { transform: none; }
+}

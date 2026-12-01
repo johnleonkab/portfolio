@@ -96,7 +96,7 @@ const DETAILS = {
     links: true },
 };
 const XS = STOPS.map(s => s.x);
-const K = 1.6;  // builds are this much bigger than they were drawn
+const KS = STOPS.map((s, i) => i === 1 ? 2.2 : 1.6); // builds are this much bigger than they were drawn
 const KR = 1.4; // and the rooms inside them
 const N = STOPS.length - 1;
 const svg = k => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">${ICON[k]}</svg>`;
@@ -153,6 +153,7 @@ const M = {
   light: toon(0xd2d2d2),
   grey: toon(0x7a7a7a),
   stubble: toon(0x9a9a9a),
+  beard: toon(0x333333),
   black: toon(0x1c1c1c),
   accent: toon(0xff3b1f),
   glow: new THREE.MeshBasicMaterial({ color: 0xff3b1f }),
@@ -250,7 +251,7 @@ const SITES = [];
 function site(i, footprint) {
   const g = new THREE.Group();
   g.position.x = XS[i];
-  g.scale.setScalar(K);
+  g.scale.setScalar(KS[i]);
   scene.add(g);
   const s = { g, steps: [], prog: 0 };
   s.step = fn => { const ms = collect(() => fn(g)); setPop(ms, 0); s.steps.push(ms); return s; };
@@ -451,7 +452,7 @@ TICK.push(t => {
     const a = t * 0.35 + ph;
     c.rotation.y = Math.atan2(-(Math.cos(a * 1.3) * 1.3 * r * 0.75), -Math.sin(a) * r * 1.6);
     c.position.set(1.9 + Math.cos(a) * r * 1.6, Math.max(0, Math.sin(t * 3 + ph)) * 0.03, -2.45 + Math.sin(a * 1.3) * r * 0.75);
-    const wx = c.position.x - (john.position.x - XS[10]) / K, wz = c.position.z - john.position.z / K, wd = Math.hypot(wx, wz), r0 = 0.45 / K;
+    const wx = c.position.x - (john.position.x - XS[10]) / KS[10], wz = c.position.z - john.position.z / KS[10], wd = Math.hypot(wx, wz), r0 = 0.45 / KS[10];
     if (wd < r0) { c.position.x += wx / (wd || 1) * (r0 - wd); c.position.z += wz / (wd || 1) * (r0 - wd); }
   }
   if (led && led.scale.x > 0.5) led.visible = Math.sin(t * 4) > -0.3;
@@ -523,8 +524,13 @@ const LOOK = {
   }),
   clean: [],
   stubble: collect(() => { box(body, 0.33, 0.14, 0.33, M.stubble, 0, 1.73, 0.0); }),
-  goatee: collect(() => { box(body, 0.1, 0.12, 0.04, M.black, 0, 1.7, 0.165); box(body, 0.16, 0.03, 0.03, M.black, 0, 1.78, 0.165); }),
-  beard: collect(() => { box(body, 0.34, 0.15, 0.34, M.grey, 0, 1.73, 0.0); box(body, 0.12, 0.14, 0.05, M.black, 0, 1.69, 0.165); box(body, 0.16, 0.03, 0.03, M.black, 0, 1.78, 0.165); }),
+  goatee: collect(() => {
+    box(body, 0.15, 0.03, 0.03, M.black, 0, 1.775, 0.168); // moustache
+    for (const x of [-0.075, 0.075]) box(body, 0.03, 0.08, 0.03, M.black, x, 1.735, 0.168);
+    box(body, 0.13, 0.04, 0.03, M.black, 0, 1.7, 0.168);
+    box(body, 0.08, 0.03, 0.03, M.black, 0, 1.675, 0.162);
+  }),
+  beard: collect(() => { box(body, 0.335, 0.16, 0.335, M.beard, 0, 1.74, 0.0); box(body, 0.2, 0.05, 0.25, M.beard, 0, 1.655, 0.03); }),
 };
 for (const k in LOOK) setPop(LOOK[k], 0);
 let look = [], lookT = 1;
@@ -597,17 +603,75 @@ function resize() {
 addEventListener('resize', resize);
 resize();
 
+// the tool rises out of the crate or the finished build and flies onto John
+const toolTex = {};
+for (const k in ICON) {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; toolTex[k] = t;
+  const img = new Image();
+  img.onload = () => { const g = c.getContext('2d'); g.fillStyle = '#0a0a0a'; g.fillRect(0, 0, 128, 128); g.strokeStyle = '#fafafa'; g.lineWidth = 6; g.strokeRect(3, 3, 122, 122); g.drawImage(img, 20, 20, 88, 88); t.needsUpdate = true; };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(k).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" ').replace('currentColor', '#ff3b1f'));
+}
+const flyers = [];
+const toastEl = document.createElement('div');
+toastEl.className = 'toast'; toastEl.setAttribute('role', 'status');
+document.body.appendChild(toastEl);
+let toastTimer;
+function toast(s) {
+  toastEl.innerHTML = `<div class="ticon">${svg(s.tool)}</div><div><p class="tk">Tool unlocked</p><p class="tn">${s.toolName}</p><p class="tw">${s.toolWhy}</p></div><i></i>`;
+  toastEl.classList.remove('on'); void toastEl.offsetWidth; toastEl.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('on'), 3200);
+}
 function finishStop(s) {
+  const i = STOPS.indexOf(s);
+  if (!s.tool) return grant(s);
+  let from;
+  if (s.lid) from = new THREE.Vector3(XS[i] + 1.3, 0.7, -0.7);
+  else { const bb = new THREE.Box3().setFromObject(s.site.g); from = new THREE.Vector3((bb.min.x + bb.max.x) / 2, Math.min(bb.max.y, 4), Math.max(bb.max.z - 1.5, (bb.min.z + bb.max.z) / 2)); }
+  const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: toolTex[s.tool], depthTest: false }));
+  m.renderOrder = 10; m.scale.setScalar(0.01); m.position.copy(from); scene.add(m);
+  flyers.push({ s, m, from, t: 0 });
+}
+function grant(s) {
   if (s.tool) {
     toolT[s.tool] = 0;
     const el = slots[s.tool];
     el.classList.add('got', 'new');
     setTimeout(() => el.classList.remove('new'), 1400);
+    toast(s);
   }
   setLook(s.look);
   jumpT = 0;
   const card = cards.find(c => +c.dataset.i === STOPS.indexOf(s));
   if (card) card.classList.add('built');
+}
+function updateFlyers(dt) {
+  for (let k = flyers.length - 1; k >= 0; k--) {
+    const f = flyers[k]; f.t += dt;
+    const up = f.from.clone().add(new THREE.Vector3(0, 1.4, 0));
+    if (f.t < 0.55) { const e = backOut(clamp(f.t / 0.55)); f.m.position.lerpVectors(f.from, up, e); f.m.scale.setScalar(0.9 * e); }
+    else {
+      const e = smooth(0, 1, (f.t - 0.55) / 0.6), to = john.position.clone().add(new THREE.Vector3(0, 1.3, 0));
+      f.m.position.lerpVectors(up, to, e); f.m.position.y += Math.sin(e * Math.PI) * 0.8; f.m.scale.setScalar(0.9 - 0.6 * e);
+      if (e >= 1) { scene.remove(f.m); flyers.splice(k, 1); grant(f.s); }
+    }
+  }
+}
+
+// scroll doesn't pile up while John is busy building or going in and out
+let lockY = null;
+const busyScroll = () => lockY != null;
+addEventListener('scroll', () => { if (lockY != null && Math.abs(scrollY - lockY) > 1) scrollTo(0, lockY); }, { passive: true });
+addEventListener('wheel', e => { if (busyScroll() && !e.target.closest('.drawer')) e.preventDefault(); }, { passive: false });
+addEventListener('touchmove', e => { if (busyScroll() && !e.target.closest('.drawer')) e.preventDefault(); }, { passive: false });
+function updateLock() {
+  const busy = hold || detail || flyers.length;
+  if (busy && lockY == null) {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const i = hold ? STOPS.indexOf(hold) : -1;
+    lockY = i >= 0 ? Math.min(scrollY, Math.round(max * (i + 0.15) / N)) : scrollY;
+    scrollTo(0, lockY);
+  } else if (!busy && lockY != null) lockY = null;
 }
 
 // ---------- step inside ----------
@@ -618,7 +682,7 @@ const fadeEl = document.createElement('div');
 fadeEl.className = 'fade';
 document.body.appendChild(fadeEl);
 const LINKS = '<div class="links"><a href="mailto:johnnicolasleon@gmail.com">Email</a><a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/">LinkedIn</a><a href="https://github.com/johnleonkab">GitHub</a></div>';
-const V = (i, v) => new THREE.Vector3(XS[i] + v[0] * K, v[1] * K, v[2] * K);
+const V = (i, v) => new THREE.Vector3(XS[i] + v[0] * KS[i], v[1] * KS[i], v[2] * KS[i]);
 
 // ----- interiors: John in third person, facing a wall of pictures -----
 const ROOM_Z = 700;
@@ -703,8 +767,10 @@ function makeRoom(key, x, cfg, build) {
   g.scale.setScalar(KR);
   for (const k of ['john', 'cam', 'look']) cfg[k] = cfg[k].map(v => v * KR);
   g.traverse(o => { if (o.isMesh) o.castShadow = false; });
-  const items = ITEMS[key], n = items.length, gap = cfg.gap || 1.3;
-  const frames = items.map((it, k) => makeFrame(g, it, (k - (n - 1) / 2) * gap, cfg.fy + (k % 2 ? -0.12 : 0.12), cfg.wallZ));
+  const items = ITEMS[key], wid = items.map(it => (it.img ? 1.05 : 0.8) + 0.1), xs = [0];
+  for (let k = 1; k < items.length; k++) xs.push(xs[k - 1] + (wid[k - 1] + wid[k]) / 2 + (cfg.gap || 0.3));
+  const mid = (xs[xs.length - 1]) / 2;
+  const frames = items.map((it, k) => makeFrame(g, it, xs[k] - mid, cfg.fy + (k % 2 ? -0.12 : 0.12), cfg.wallZ));
   ROOMS[key] = { g, frames, ...cfg, wallZ: cfg.wallZ * KR, fy: cfg.fy * KR, x };
 }
 const ROOMS = {};
@@ -731,12 +797,11 @@ makeRoom('cabin', 40, { wallZ: -2.85, fy: 1.8, john: [-0.9, 0, 1.3], cam: [0.6, 
   for (let k = 0; k < 4; k++) box(g, 0.4, 0.06, 0.3, k % 2 ? M.white : M.light, -3.5, 0.92 + k * 0.06, -2.35);
 });
 // van: low ceiling, wall with a window, bed
-makeRoom('van', 80, { wallZ: -1.55, fy: 1.45, gap: 1.05, john: [-1.0, 0, 1.0], cam: [0.5, 2.4, 8.0], look: [0.4, 1.35, -1.55] }, g => {
+makeRoom('van', 80, { wallZ: -1.55, fy: 1.45, gap: 0.2, john: [-1.0, 0, 1.0], cam: [-0.15, 2.6, 9.8], look: [-0.25, 1.4, -1.55] }, g => {
   const f = box(g, 10, 0.1, 6, M.grey, 0, -0.05, 0); f.castShadow = false;
   box(g, 8, 2.6, 0.15, M.white, 0, 1.3, -1.7);
   box(g, 8, 0.15, 1.6, M.white, 0, 2.6, -1.0);
   box(g, 0.15, 2.6, 3, M.white, -3.6, 1.3, -0.3); box(g, 0.15, 2.6, 3, M.white, 3.6, 1.3, -0.3);
-  box(g, 1.4, 0.55, 0.02, M.black, -2.6, 1.7, -1.6);
   box(g, 2.2, 0.5, 1.2, M.black, 2.4, 0.25, -1.0); box(g, 2.1, 0.12, 1.1, M.white, 2.4, 0.56, -1.0);
   box(g, 8, 0.1, 0.02, M.accent, 0, 0.6, -1.6);
 });
@@ -910,12 +975,15 @@ function frame(now) {
     }
     if (s.lid) s.lid.rotation.x = -backOut(clamp(s.t / 0.5)) * 1.9;
     if (s.t >= workDur && !s.granted) { s.granted = true; finishStop(s); }
-    if (s.t >= workDur + 0.9) {
+    if (s.t >= workDur + 1.6) {
       s.done = true; hold = null;
       if (s.site && s.site.plot) s.site.plot.visible = false;
       if (pendingDetail != null) { const i = pendingDetail; pendingDetail = null; openDetail(i); }
     }
   }
+
+  updateFlyers(dt);
+  updateLock();
 
   // John: on the road, walking into a build, or inside one
   const px = jx, py = jy, pz = jz;
@@ -1011,15 +1079,18 @@ function frame(now) {
   const mobile = innerWidth <= 760;
   camF += ((STOPS[N].done ? smooth(XS[N] - 10, XS[N], cx) : 0) - camF) * Math.min(1, dt * 1.5);
   detF += ((detail && detail.phase !== 'out' ? 1 : 0) - detF) * Math.min(1, dt * 2.5);
-  const near = new THREE.Vector3(cx + 2.2, mobile ? 9.5 : 6.2, mobile ? 30 : 19.5);
+  // pull back a bit more around the bigger builds
+  let si = 0; while (si < N - 1 && XS[si + 1] <= cx) si++;
+  const sf = clamp((cx - XS[si]) / (XS[si + 1] - XS[si])), kc = (KS[si] * (1 - smooth(0.2, 0.8, sf)) + KS[si + 1] * smooth(0.2, 0.8, sf)) / 1.6;
+  const near = new THREE.Vector3(cx + 2.2 * kc, (mobile ? 9.5 : 6.2) * kc, (mobile ? 30 : 19.5) * kc);
   const far = mobile ? new THREE.Vector3(250, 125, 10) : new THREE.Vector3(205, 90, 155);
   const camPos = near.lerp(far, camF);
-  const camLook = new THREE.Vector3(cx + (mobile ? 4.0 : 4.6), mobile ? 2.2 : 2.7, -3.8).lerp(mobile ? new THREE.Vector3(140, 0, -5) : new THREE.Vector3(96, 0, -5), camF);
+  const camLook = new THREE.Vector3(cx + (mobile ? 4.0 : 4.6) * kc, (mobile ? 2.2 : 2.7) * kc, -3.8 * kc).lerp(mobile ? new THREE.Vector3(140, 0, -5) : new THREE.Vector3(96, 0, -5), camF);
   if (detF > 0.001 && (detail || lastDetail != null)) {
     const di = detail ? detail.i : lastDetail;
     const D = DETAILS[di], F = V(di, D.focus), k = D.dist;
     const e = smooth(0, 1, detF);
-    camPos.lerp(F.clone().add(mobile ? new THREE.Vector3(1.5, 10 * k * K, 26 * k * K) : new THREE.Vector3(2.5, 4.4 * k * K, 13 * k * K)), e);
+    camPos.lerp(F.clone().add(mobile ? new THREE.Vector3(1.5, 10 * k * KS[di], 26 * k * KS[di]) : new THREE.Vector3(2.5, 4.4 * k * KS[di], 13 * k * KS[di])), e);
     camLook.lerp(F, e);
   }
   // follow John through the door
