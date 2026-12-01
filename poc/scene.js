@@ -540,12 +540,7 @@ const LOOK = {
     box(body, 0.04, 0.4, 0.26, M.black, 0.175, 1.84, -0.04);
     box(body, 0.04, 0.4, 0.26, M.black, -0.175, 1.84, -0.04);
   }),
-  mid: collect(() => {
-    box(body, 0.35, 0.11, 0.35, M.black, 0, 2.05, -0.01);
-    box(body, 0.36, 0.44, 0.08, M.black, 0, 1.84, -0.17);
-    box(body, 0.04, 0.28, 0.24, M.black, 0.175, 1.9, -0.04);
-    box(body, 0.04, 0.28, 0.24, M.black, -0.175, 1.9, -0.04);
-  }),
+  mid: collect(() => { box(body, 0.36, 0.15, 0.36, M.black, 0, 2.06, -0.01); box(body, 0.34, 0.06, 0.05, M.black, 0, 1.98, 0.155); }), // top only, a bit fuller
   clean: [],
   stubble: collect(() => { box(body, 0.33, 0.14, 0.33, M.stubble, 0, 1.73, 0.0); }),
   goatee: collect(() => {
