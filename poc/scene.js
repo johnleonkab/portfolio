@@ -90,7 +90,7 @@ const DETAILS = {
     paras: ['I kept chickens. They taught me more about routines than any productivity book. Then I automated my vegetable garden, because watering by hand doesn’t scale.', 'Work is the same: spot what repeats in custom client work and turn it into product and process, so the service scales without scaling the team.'],
     lessons: [['I automated a mess.', 'I once wrote software around a broken workflow. It just made the broken part faster.', 'Process first, code second. That order is why billing at PremiumGuest went from 15 hours a week to 2.5.']],
     list: ['CoverAI: first users within a month, then weekly discovery cycles', 'CoverAI: 5,000+ restaurants', '30,000 restaurants on products I’ve built'] },
-  11: { verb: 'Walk up to the tower', at: [4.4, 0, -3.15], focus: [4.4, 4.5, -4.5], dist: 1.25,
+  11: { verb: 'Walk up to the tower', at: [4.4, 0, -3.15], focus: [4.4, 3.4, -3.4], dist: 1.25,
     title: 'The next build',
     paras: ['Every tool on the belt, and a bigger build each time.', 'Got something that needs building? Say hi.'],
     links: true },
@@ -473,34 +473,66 @@ for (let lvl = 0; lvl < 3; lvl++) {
   });
 }
 const scaffold = s11.steps.slice(1).flat();
-s11.step(g => box(g, 0.35, 15.5, 0.35, M.white, 0.6, 7.75, -6.6))
+s11.step(g => box(g, 0.35, 21, 0.35, M.white, 0.6, 10.5, -6.6))
   .step(g => {
     jib = new THREE.Group();
-    jib.position.set(0.6, 15.5, -6.6);
+    jib.position.set(0.6, 21, -6.6);
     g.add(jib);
     box(jib, 7.4, 0.28, 0.28, M.accent, 1.6, 0, 0);
     box(jib, 0.9, 0.6, 0.5, M.black, -1.8, -0.15, 0);
     rod(jib, [4.2, 0, 0], [4.2, -3.6, 0], 0.012, M.black);
     box(jib, 0.25, 0.25, 0.25, M.accent, 4.2, -3.7, 0);
   });
-// the tower: tapered, rounded, with an open crown on top
-const TW = [4.4, -5.3], towerR = y => y <= 12 ? 1.75 - 0.25 * y / 12 : 1.5 * Math.sqrt(Math.max(0, 1 - ((y - 12) / 2.3) ** 2));
-function towerBand(g, y0, y1) {
-  add(g, new THREE.CylinderGeometry(towerR(y1), towerR(y0), y1 - y0, 20), M.white, TW[0], (y0 + y1) / 2, TW[1]).receiveShadow = false;
-  for (let y = Math.ceil(y0 / 0.7) * 0.7; y < y1 - 0.05; y += 0.7) { const r = add(g, new THREE.CylinderGeometry(towerR(y) + 0.012, towerR(y) + 0.012, 0.035, 20, 1, true), M.light, TW[0], y, TW[1]); r.castShadow = false; }
+// the tower: squircle plan that tapers and rounds off, facade of vertical fins, open lattice crown
+const TW = [4.4, -5.3], TOP = 15, CROWN = 18.2;
+const towerW = y => y <= TOP ? 1.7 - 0.35 * Math.pow(y / TOP, 1.5) : 1.35 * Math.sqrt(Math.max(0, 1 - ((y - TOP) / 3.7) ** 2));
+const towerN = y => 5 - 2 * clamp(y / CROWN); // corners get rounder toward the top
+function towerPt(t, y, grow = 0) {
+  const c = Math.cos(t), sn = Math.sin(t), e = 2 / towerN(y), w = towerW(y) + grow;
+  return [TW[0] + w * Math.sign(c) * Math.abs(c) ** e, y, TW[1] + w * Math.sign(sn) * Math.abs(sn) ** e];
 }
-for (const [a, b] of [[0, 3], [3, 6], [6, 9], [9, 12]]) s11.step(g => { towerBand(g, a, b); if (!a) box(g, 0.9, 1.6, 0.06, M.black, TW[0], 0.8, TW[1] + 1.74); });
-s11.step(g => {
-  add(g, new THREE.CylinderGeometry(1.0, 1.45, 0.9, 20), M.white, TW[0], 12.45, TW[1]);
-  const ys = [12, 12.6, 13.2, 13.7, 14.05, 14.3];
-  for (let k = 0; k < 16; k++) {
-    const a = k / 16 * Math.PI * 2;
-    for (let j = 0; j < ys.length - 1; j++) {
-      const r0 = towerR(ys[j]) + 0.02, r1 = j === ys.length - 2 ? 0 : towerR(ys[j + 1]) + 0.02;
-      rod(g, [TW[0] + Math.cos(a) * r0, ys[j], TW[1] + Math.sin(a) * r0], [TW[0] + Math.cos(a) * r1, ys[j + 1], TW[1] + Math.sin(a) * r1], 0.025, M.black, 4);
-    }
+function towerShell(y0, y1, uRep, vH, grow = 0) {
+  const nU = 112, rows = Math.max(2, Math.ceil((y1 - y0) / 0.25) + 1), pos = [], uv = [], idx = [];
+  for (let j = 0; j < rows; j++) {
+    const y = y0 + (y1 - y0) * j / (rows - 1);
+    const row = []; for (let i = 0; i <= nU; i++) row.push(towerPt(i / nU * Math.PI * 2, y, grow));
+    const cum = [0]; for (let i = 1; i <= nU; i++) cum.push(cum[i - 1] + Math.hypot(row[i][0] - row[i - 1][0], row[i][2] - row[i - 1][2]));
+    row.forEach((pt, i) => { pos.push(...pt); uv.push(cum[i] / cum[nU] * uRep, y / vH); }); // fins evenly spaced along the outline
   }
-  for (const y of [12.6, 13.4]) { const r = add(g, new THREE.TorusGeometry(towerR(y) + 0.02, 0.02, 4, 24), M.black, TW[0], y, TW[1]); r.rotation.x = Math.PI / 2; }
+  for (let j = 0; j < rows - 1; j++) for (let i = 0; i < nU; i++) { const a = j * (nU + 1) + i, b = a + nU + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+function tileTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+}
+// facade: pale glass between white vertical sunshades, a thin line at every floor
+const facadeTex = tileTex(32, 64, (g, w, h) => { g.fillStyle = '#b9b9b9'; g.fillRect(0, 0, w, h); g.fillStyle = '#d6d6d6'; g.fillRect(0, 0, w, h * 0.45); g.fillStyle = '#fafafa'; g.fillRect(0, 0, 9, h); g.fillRect(0, h - 5, w, 5); });
+// crown: the same fins with nothing behind them
+const crownTex = tileTex(32, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#fafafa'; g.fillRect(0, 0, 10, h); g.fillRect(0, h - 6, w, 6); });
+const M_facade = toon(0xffffff, { map: facadeTex });
+const M_crown = toon(0xffffff, { map: crownTex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide });
+const FINS = 56;
+const lobby = () => towerShell(0, 0.95, FINS / 2, 0.95);
+s11.step(g => {
+  add(g, lobby(), M.light).receiveShadow = false;
+  add(g, towerShell(0.95, 4, FINS, 0.32), M_facade).receiveShadow = false;
+  add(g, towerShell(0.93, 0.99, 1, 1, 0.03), M.white);
+  box(g, 0.9, 0.8, 0.06, M.black, TW[0], 0.4, TW[1] + 1.71);
+});
+for (const [a, b] of [[4, 8], [8, 12], [12, TOP]]) s11.step(g => { add(g, towerShell(a, b, FINS, 0.32), M_facade).receiveShadow = false; });
+s11.step(g => {
+  const roof = new THREE.Shape();
+  for (let i = 0; i <= 64; i++) { const [x, , z] = towerPt(i / 64 * Math.PI * 2, TOP); i ? roof.lineTo(x - TW[0], -(z - TW[1])) : roof.moveTo(x - TW[0], -(z - TW[1])); }
+  const r = add(g, new THREE.ShapeGeometry(roof), M.light, TW[0], TOP + 0.01, TW[1]); r.rotation.x = -Math.PI / 2;
+  const cr = add(g, towerShell(TOP, CROWN, FINS, 0.85), M_crown); cr.castShadow = false; cr.receiveShadow = false;
+  add(g, towerShell(CROWN - 0.06, CROWN, 1, 1, 0.02), M.white);
 });
 const morphStep = s11.steps.length;
 s11.step(() => {}); // the scaffold folds away once the tower stands
@@ -1108,9 +1140,9 @@ function frame(now) {
   let si = 0; while (si < N - 1 && XS[si + 1] <= cx) si++;
   const sf = clamp((cx - XS[si]) / (XS[si + 1] - XS[si])), kc = (KS[si] * (1 - smooth(0.2, 0.8, sf)) + KS[si + 1] * smooth(0.2, 0.8, sf)) / 1;
   const near = new THREE.Vector3(cx + 1.2 * kc, (mobile ? 7 : 4.6) * kc, (mobile ? 22 : 14) * kc);
-  const far = mobile ? new THREE.Vector3(XS[N] + 2.6, 4.5, 37) : new THREE.Vector3(XS[N] - 3.0, 4.5, 25);
+  const far = mobile ? new THREE.Vector3(XS[N] + 2.6, 5.0, 44) : new THREE.Vector3(XS[N] - 3.6, 5.0, 31);
   const camPos = near.lerp(far, camF);
-  const camLook = new THREE.Vector3(cx + (mobile ? 2.4 : 2.8) * kc, 1.3 * kc * kc, -2.5 * kc).lerp(mobile ? new THREE.Vector3(XS[N] + 2.6, 8.6, -5.3) : new THREE.Vector3(XS[N] - 1.2, 5.6, -5.3), camF);
+  const camLook = new THREE.Vector3(cx + (mobile ? 2.4 : 2.8) * kc, 1.3 * kc * kc, -2.5 * kc).lerp(mobile ? new THREE.Vector3(XS[N] + 2.6, 10.2, -5.3) : new THREE.Vector3(XS[N] - 1.4, 7.0, -5.3), camF);
   if (detF > 0.001 && (detail || lastDetail != null)) {
     const di = detail ? detail.i : lastDetail;
     const D = DETAILS[di], F = V(di, D.focus), k = D.dist;
