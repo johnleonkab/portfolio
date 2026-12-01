@@ -1085,7 +1085,7 @@ function frame(now) {
   const near = new THREE.Vector3(cx + 2.2 * kc, (mobile ? 9.5 : 6.2) * kc, (mobile ? 30 : 19.5) * kc);
   const far = mobile ? new THREE.Vector3(250, 125, 10) : new THREE.Vector3(205, 90, 155);
   const camPos = near.lerp(far, camF);
-  const camLook = new THREE.Vector3(cx + (mobile ? 4.0 : 4.6) * kc, (mobile ? 2.2 : 2.7) * kc, -3.8 * kc).lerp(mobile ? new THREE.Vector3(140, 0, -5) : new THREE.Vector3(96, 0, -5), camF);
+  const camLook = new THREE.Vector3(cx + (mobile ? 4.0 : 4.6) * kc, (mobile ? 2.2 : 2.7) * kc * kc, -3.8 * kc).lerp(mobile ? new THREE.Vector3(140, 0, -5) : new THREE.Vector3(96, 0, -5), camF);
   if (detF > 0.001 && (detail || lastDetail != null)) {
     const di = detail ? detail.i : lastDetail;
     const D = DETAILS[di], F = V(di, D.focus), k = D.dist;
