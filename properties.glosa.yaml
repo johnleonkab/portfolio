@@ -16,6 +16,3 @@ required:
   - Nombre
   - Apellidos
 additionalProperties: false
-x-glosa:
-  exclude:
-    - notas.md
