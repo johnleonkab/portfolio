@@ -1,0 +1,8 @@
+# Formato de las propiedades de los documentos .md de esta carpeta (Glosa).
+# Properties format for the .md documents in this folder (Glosa). JSON Schema:
+# every document has exactly these properties; README.md and x-glosa.exclude are left out.
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+properties: {}
+required: []
+additionalProperties: false
