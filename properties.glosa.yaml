@@ -3,6 +3,19 @@
 # every document has exactly these properties; README.md and x-glosa.exclude are left out.
 $schema: https://json-schema.org/draft/2020-12/schema
 type: object
-properties: {}
-required: []
+properties:
+  Nombre:
+    type:
+      - number
+      - "null"
+  Apellidos:
+    type:
+      - string
+      - "null"
+required:
+  - Nombre
+  - Apellidos
 additionalProperties: false
+x-glosa:
+  exclude:
+    - notas.md
