@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>John Leon · The road</title>
+  <meta name="description" content="John Leon's story in 3D: every stop on the road is something he built.">
+  <meta name="theme-color" content="#f6f5f1">
+  <link rel="preload" href="../assets/fonts/libre-caslon-display-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="road.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="hud">
+    <a href="../" class="logo"><span class="back-arrow" aria-hidden="true">←</span> John Leon <span class="sub">Home</span></a>
+    <span class="where"><span id="count">00 / 11</span> <span id="place" class="grey">Start</span></span>
+  </header>
+  <div class="belt" id="belt" aria-label="Tools collected" role="group"></div>
+  <div class="progress" id="progress"></div>
+
+  <main class="panels" id="panels"></main>
+  <div class="track" aria-hidden="true"></div>
+
+  <script type="module" src="scene.js"></script>
+</body>
+</html>

@@ -1,5 +1,9 @@
 import * as THREE from 'three';
 
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+try { await Promise.race([Promise.all(['600 40px "Geist"', '400 40px "Libre Caslon Display"', '500 20px "Geist Mono"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+
 // ---------- story data ----------
 // look: beard + hair John has once he has finished this stop
 const ICON = {
@@ -43,7 +47,7 @@ const STOPS = [
     result: '→ Starting from zero, somewhere new', tool: 'lantern', toolName: 'Lantern', toolWhy: 'for 3 AM in the library', look: ['beard', 'short'] },
   { x: 112, place: 'CoverManager', meta: '2024 – now · CoverManager', title: 'Strip it, weld it, wire it',
     body: 'Boom Tickets came in through CoverExperiences, which was losing €100k a month. I audited billing, support, product and tech, found the work that repeated in each, and rebuilt every team around the process and tooling that absorbs it.',
-    result: '→ EBITDA positive, €1.4M ARR', tool: 'torch', toolName: 'Welding torch', toolWhy: 'for rebuilding what already runs', look: ['goatee', 'short'] },
+    result: '→ €1M+ ARR in year one, EBITDA positive', tool: 'torch', toolName: 'Welding torch', toolWhy: 'for rebuilding what already runs', look: ['goatee', 'short'] },
   { x: 128, place: 'Services → products', meta: 'Turning services into products', title: 'Systems that run without me',
     body: "Chickens taught me routines. The garden taught me that watering by hand doesn't scale. Same at work: spot what repeats in custom client work and turn it into product and process.",
     result: '→ Billing 15 h/week to 2.5 h · CoverAI 5,000+ restaurants · 30,000 restaurants on my products', tool: 'wrench', toolName: 'Wrench', toolWhy: 'fix what repeats once, for good', look: ['clean', 'short'] },
@@ -78,11 +82,11 @@ const DETAILS = {
   8: { verb: 'Go into the cabin', at: [2.1, 0, -3.6], path: [[2.1, 0, -1.4], [2.1, 0, -2.2]], room: 'cabin', focus: [3.2, 1.6, -4], dist: 1,
     title: 'A year in Germany',
     paras: ['A new country, a new language and nobody I knew. I learned German and kept building, more than once until 3 AM in a local library.', 'It taught me to start from zero somewhere new.'],
-    photo: ['../building.jpeg', '3:22 AM, a library in Germany'],
+    photo: ['../library.jpg', 'Late night, a library in Germany'],
     list: ['Spanish and English, native', 'French, professional', 'German and Arabic, conversational'] },
   9: { verb: 'Get in the van', at: [3.35, 0.5, -3.0], path: [[3.35, 0, -1.2], [3.35, 0, -1.9]], room: 'van', focus: [3.4, 1.3, -3], dist: 1,
     title: 'Under the hood at CoverManager',
-    paras: ['CoverExperiences was losing €100k a month after the merger. A lot of the value was in service work: setups, billing and support, done slightly differently for every client.', 'I audited billing, support, product and tech, found the work that repeated in each, and rebuilt every team around the process and tooling that absorbs it. EBITDA positive, €1.4M ARR.'],
+    paras: ['CoverExperiences was losing €100k a month after the merger. A lot of the value was in service work: setups, billing and support, done slightly differently for every client.', 'I audited billing, support, product and tech, found the work that repeated in each, and rebuilt every team around the process and tooling that absorbs it. €1M+ ARR in year one, EBITDA positive.'],
     list: ['Billing at PremiumGuest: 15 h/week to 2.5 h in 2 months', 'Plug-and-play module: one product, two parent platforms', 'Data platform on BigQuery behind 30,000+ restaurants', 'GTM for a restaurant data platform: 20% monthly retention, all organic'],
     lessons: [['My first weld held for about a day.', 'I learned welding on the camper build. The first joints looked fine and cracked on the first bumpy road.', 'Ground it out, redid it, and learned to test things on the bumpy road before calling them done.']] },
   10: { verb: 'Walk into the coop run', at: [1.9, 0, -2.4], focus: [3.9, 0.8, -3.6], dist: 1,
@@ -105,10 +109,10 @@ const svg = k => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" str
 const panelsEl = document.getElementById('panels');
 panelsEl.innerHTML = STOPS.map((s, i) => s.hero ? `
   <article class="card hero" data-i="0"><div>
-    <p class="meta">John Leon · Builder · Matrícula de Honor in high school</p>
-    <h1>I make products that take companies <span class="hl">from zero to a hundred.</span></h1>
-    <p>Every stop on this road is something I built. Each one left me a tool I still carry.</p>
-    <p class="hint">Scroll to walk ↓</p>
+    <p class="meta">John Leon</p>
+    <h1>I build products that take companies from zero to a hundred.</h1>
+    <p>This is the long way through my story: every stop on this road is something I built, and each one left me a tool I still carry.</p>
+    <p class="hint">Scroll to walk. Scroll fast to skip ahead.</p>
   </div></article>` : `
   <article class="card" data-i="${i}">
     <div class="icon">${svg(s.tool || s.icon)}</div>
@@ -118,8 +122,8 @@ panelsEl.innerHTML = STOPS.map((s, i) => s.hero ? `
       <p>${s.body}</p>
       ${s.result ? `<p class="result">${s.result}</p>` : ''}
       ${s.tool ? `<p class="tool">+ Tool: <b>${s.toolName}</b> · ${s.toolWhy}</p>` : ''}
-      ${DETAILS[i] ? `<button class="enter" data-i="${i}">↳ ${DETAILS[i].verb}</button>` : ''}
-      ${s.links ? `<div class="links"><a href="mailto:johnnicolasleon@gmail.com">Email</a><a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/">LinkedIn</a><a href="https://github.com/johnleonkab">GitHub</a></div>` : ''}
+      ${DETAILS[i] ? `<button class="enter" data-i="${i}">${DETAILS[i].verb}</button>` : ''}
+      ${s.links ? `<div class="links"><a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/" rel="me">LinkedIn</a><a href="https://x.com/johnnleon02" rel="me">X</a><a href="https://github.com/johnleonkab" rel="me">GitHub</a></div>` : ''}
     </div>
   </article>`).join('');
 const beltEl = document.getElementById('belt');
@@ -139,7 +143,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0a0a0a);
+scene.background = new THREE.Color(0xf6f5f1);
 const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 600);
 
 // Flat, stepped shading: three hard tones, no smooth falloff.
@@ -155,9 +159,9 @@ const M = {
   stubble: toon(0x9a9a9a),
   beard: toon(0x4d4d4d),
   black: toon(0x1c1c1c),
-  accent: toon(0xff3b1f),
-  glow: new THREE.MeshBasicMaterial({ color: 0xff3b1f }),
-  ground: toon(0xe6e6e6),
+  accent: toon(0xd6402a),
+  glow: new THREE.MeshBasicMaterial({ color: 0xd6402a }),
+  ground: toon(0xfdfcf9),
 };
 
 scene.add(new THREE.AmbientLight(0xffffff, 0.9));
@@ -194,14 +198,14 @@ function prism(p, w, h, d, mat, x, y, z) {
   g.translate(0, 0, -d / 2);
   return add(p, g, mat, x, y, z);
 }
-function label(p, text, w, h, x, y, z, { bg = '#0a0a0a', fg = '#fafafa' } = {}) {
+function label(p, text, w, h, x, y, z, { bg = '#fdfcf9', fg = '#1b1a17' } = {}) {
   const c = document.createElement('canvas');
   c.width = 512; c.height = Math.round(512 * h / w);
   const g = c.getContext('2d');
   g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height);
   g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
   let size = c.height * 0.66;
-  const font = () => `800 ${size}px Archivo, system-ui, sans-serif`;
+  const font = () => `600 ${size}px "Geist", system-ui, sans-serif`;
   g.font = font();
   while (g.measureText(text).width > c.width * 0.86) { size *= 0.92; g.font = font(); }
   g.fillText(text, c.width / 2, c.height / 2 + size * 0.04);
@@ -662,8 +666,8 @@ for (const k in ICON) {
   const c = document.createElement('canvas'); c.width = c.height = 128;
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; toolTex[k] = t;
   const img = new Image();
-  img.onload = () => { const g = c.getContext('2d'); g.fillStyle = '#0a0a0a'; g.fillRect(0, 0, 128, 128); g.strokeStyle = '#fafafa'; g.lineWidth = 6; g.strokeRect(3, 3, 122, 122); g.drawImage(img, 20, 20, 88, 88); t.needsUpdate = true; };
-  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(k).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" ').replace('currentColor', '#ff3b1f'));
+  img.onload = () => { const g = c.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 128, 128); g.strokeStyle = '#1b1a17'; g.lineWidth = 6; g.strokeRect(3, 3, 122, 122); g.drawImage(img, 20, 20, 88, 88); t.needsUpdate = true; };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(k).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" ').replace('currentColor', '#d6402a'));
 }
 const flyers = [];
 const toastEl = document.createElement('div');
@@ -718,23 +722,25 @@ addEventListener('scroll', () => { if (lockY != null && Math.abs(scrollY - lockY
 addEventListener('wheel', e => { if (busyScroll() && !e.target.closest('.drawer')) e.preventDefault(); }, { passive: false });
 addEventListener('touchmove', e => { if (busyScroll() && !e.target.closest('.drawer')) e.preventDefault(); }, { passive: false });
 function updateLock() {
-  const busy = hold || detail || flyers.length;
+  // only stepping into a build holds the page still; the road itself never does
+  const busy = detail;
   if (busy && lockY == null) {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const i = hold ? STOPS.indexOf(hold) : -1;
-    lockY = i >= 0 ? Math.min(scrollY, Math.round(max * (i + 0.15) / N)) : scrollY;
-    scrollTo(0, lockY);
+    lockY = scrollY;
   } else if (!busy && lockY != null) lockY = null;
 }
 
 // ---------- step inside ----------
 const drawer = document.createElement('aside');
 drawer.className = 'drawer';
+drawer.setAttribute('role', 'dialog');
+drawer.setAttribute('aria-modal', 'false');
+drawer.setAttribute('aria-label', 'Inside the build');
+drawer.tabIndex = -1;
 document.body.appendChild(drawer);
 const fadeEl = document.createElement('div');
 fadeEl.className = 'fade';
 document.body.appendChild(fadeEl);
-const LINKS = '<div class="links"><a href="mailto:johnnicolasleon@gmail.com">Email</a><a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/">LinkedIn</a><a href="https://github.com/johnleonkab">GitHub</a></div>';
+const LINKS = '<div class="links"><a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/" rel="me">LinkedIn</a><a href="https://x.com/johnnleon02" rel="me">X</a><a href="https://github.com/johnleonkab" rel="me">GitHub</a></div>';
 const V = (i, v) => new THREE.Vector3(XS[i] + v[0] * KS[i], v[1] * KS[i], v[2] * KS[i]);
 
 // ----- interiors: John in third person, facing a wall of pictures -----
@@ -748,13 +754,13 @@ const ITEMS = {
     { big: 'ADS', title: 'Still live, still monetized', body: 'Neovinci runs on ads and still pays for itself today.' },
   ],
   cabin: [
-    { img: '../building.jpeg', title: '3:22 AM, a library in Germany', body: 'More than once I kept building until 3 AM in a local library.' },
+    { img: '../library.jpg', title: 'Late night, a library in Germany', body: 'More than once I kept building until 3 AM in a local library.' },
     { big: 'DE', title: 'Learned German', body: 'Spanish and English native, French professional, German and Arabic conversational. Lived in the US, Spain and Germany.' },
-    { img: '../oktoberfest.png', title: 'Germany', body: 'A new country, a new language and nobody I knew when I arrived.' },
+    { img: '../oktoberfest.jpg', title: 'Germany', body: 'A new country, a new language and nobody I knew when I arrived.' },
     { big: '0', title: 'Start from zero', body: 'Germany taught me to start from zero somewhere new.' },
   ],
   van: [
-    { big: '€1.4M', title: 'CoverExperiences turnaround', body: 'Losing €100k a month after the merger. I audited billing, support, product and tech and rebuilt every team around the process and tooling that absorbs the repeated work. EBITDA positive, €1.4M ARR.' },
+    { big: '€1M+', title: 'CoverExperiences turnaround', body: 'Losing €100k a month after the merger. I audited billing, support, product and tech and rebuilt every team around the process and tooling that absorbs the repeated work. €1M+ ARR in year one, EBITDA positive.' },
     { big: '2.5h', title: 'Billing at PremiumGuest', body: 'Billing was a manual job every week. I turned it into a defined process and then automated it: 15 h/week down to 2.5 h, in 2 months.' },
     { big: '1→2', title: 'Plug-and-play module', body: "A company's software needed custom integration work for each platform. I refactored it into one module that plugs into two parent platforms." },
     { big: '30K', title: 'Data platform', body: "CoverManager's data infrastructure on BigQuery, the layer behind reporting for 30,000+ restaurants." },
@@ -782,15 +788,15 @@ function greyCanvas(src, w, h, grey, cb) {
 function cardCanvas(big, title, inverted) {
   const c = document.createElement('canvas'); c.width = c.height = 512;
   const g = c.getContext('2d');
-  g.fillStyle = inverted ? '#fafafa' : '#0a0a0a'; g.fillRect(0, 0, 512, 512);
-  g.fillStyle = inverted ? '#0a0a0a' : '#fafafa'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = inverted ? '#1b1a17' : '#fdfcf9'; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = inverted ? '#f6f5f1' : '#1b1a17'; g.textAlign = 'center'; g.textBaseline = 'middle';
   let size = 190;
-  g.font = `800 ${size}px Archivo, system-ui, sans-serif`;
-  while (g.measureText(big).width > 430) { size *= 0.92; g.font = `800 ${size}px Archivo, system-ui, sans-serif`; }
+  g.font = `400 ${size}px "Libre Caslon Display", Georgia, serif`;
+  while (g.measureText(big).width > 430) { size *= 0.92; g.font = `400 ${size}px "Libre Caslon Display", Georgia, serif`; }
   g.fillText(big, 256, 230);
-  g.fillStyle = '#ff3b1f'; g.fillRect(56, 360, 80, 10);
-  g.fillStyle = inverted ? '#333' : '#8a8a8a'; g.textAlign = 'left';
-  g.font = '600 26px "JetBrains Mono", ui-monospace, monospace';
+  g.fillStyle = '#d6402a'; g.fillRect(56, 360, 64, 4);
+  g.fillStyle = inverted ? '#b9b5ad' : '#66635c'; g.textAlign = 'left';
+  g.font = '500 22px "Geist Mono", ui-monospace, monospace';
   const words = title.toUpperCase().split(' '); let line = '', y = 410;
   for (const w of words) { if (g.measureText(line + w).width > 400) { g.fillText(line, 56, y); line = ''; y += 34; } line += w + ' '; }
   g.fillText(line, 56, y);
@@ -877,14 +883,15 @@ function drawerGeneral(i) {
   const d = DETAILS[i];
   drawer.innerHTML = `<button class="back">← Back to the road</button>
     <p class="meta">${String(i).padStart(2, '0')} · ${STOPS[i].meta}</p><h2>${d.title}</h2>
-    ${d.room ? '<p class="hint">Point at a picture on the wall and click it.</p>' : ''}
+    ${d.room ? '<p class="hint">Pick a picture on the wall, or use the list below.</p>' : ''}
     ${d.photo ? `<figure><img src="${d.photo[0]}" alt="${d.photo[1]}"><figcaption>${d.photo[1]}</figcaption></figure>` : ''}
     ${d.paras.map(p => `<p>${p}</p>`).join('')}
     ${d.list ? `<ul>${d.list.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}
     ${(d.lessons || []).map(([h, b, f]) => `<div class="lesson"><h3>${h}</h3><p><span>Broke</span>${b}</p><p><span>Fixed</span>${f}</p></div>`).join('')}
+    ${d.room ? `<ul class="items">${ITEMS[d.room].map((it, k) => `<li><button class="item" data-k="${k}">${it.title}</button></li>`).join('')}</ul>` : ''}
     ${d.links ? LINKS : ''}`;
   drawer.querySelector('.back').onclick = closeDetail;
-  greyify();
+  drawer.querySelectorAll('.item').forEach(b => { b.onclick = () => select(+b.dataset.k); });
   drawer.scrollTop = 0;
 }
 function drawerItem(i, k) {
@@ -892,11 +899,10 @@ function drawerItem(i, k) {
   drawer.innerHTML = `<button class="back">← Back to the road</button>
     <button class="all">↑ All of ${STOPS[i].place}</button>
     <p class="meta">${String(i).padStart(2, '0')} · ${STOPS[i].meta}</p><h2>${it.title}</h2>
-    ${it.img ? `<figure><img src="${it.img}" alt="${it.title}"><figcaption>${it.title}</figcaption></figure>` : `<p class="big">${it.big}</p>`}
+    ${it.img ? `<figure><img src="${it.img}" alt="${it.title}"><figcaption>${it.title}</figcaption></figure>` : `<p class="big">${esc(it.big)}</p>`}
     <p>${it.body}</p>`;
   drawer.querySelector('.back').onclick = closeDetail;
   drawer.querySelector('.all').onclick = () => select(-1);
-  greyify();
   drawer.scrollTop = 0;
 }
 function select(k) {
@@ -920,10 +926,13 @@ function openDetail(i) {
   document.documentElement.style.overflow = 'hidden';
   drawerGeneral(i);
   drawer.classList.add('open');
+  detail.opener = document.activeElement;
+  requestAnimationFrame(() => { const b = drawer.querySelector('.back'); (b || drawer).focus({ preventScroll: true }); });
 }
 function closeDetail() {
   if (!detail || detail.phase === 'out' || detail.phase === 'fade-out') return;
   drawer.classList.remove('open');
+  if (detail.opener && detail.opener.isConnected) detail.opener.focus({ preventScroll: true });
   if (detail.phase === 'room' || detail.phase === 'fade-in') { detail.phase = 'fade-out'; detail.ft = 0; fadeEl.classList.add('on'); return; }
   startWalkOut();
 }
@@ -956,7 +965,12 @@ document.addEventListener('click', e => {
   if (b) openDetail(+b.dataset.i);
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
-addEventListener('wheel', () => { if (detail && (detail.phase === 'inside' || detail.phase === 'room') && !drawer.matches(':hover')) closeDetail(); }, { passive: true });
+let wheelOut = 0, wheelT = 0;
+addEventListener('wheel', e => {
+  if (!detail || !(detail.phase === 'inside' || detail.phase === 'room') || drawer.matches(':hover')) return;
+  const now = performance.now(); if (now - wheelT > 400) wheelOut = 0; wheelT = now;
+  wheelOut += Math.abs(e.deltaY); if (wheelOut > 600) { wheelOut = 0; closeDetail(); }
+}, { passive: true });
 
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 function setRay(e) { const r = canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); }
@@ -1013,7 +1027,9 @@ function frame(now) {
   let building = false;
   if (hold) {
     const s = hold;
-    s.t += dt;
+    // scrolled well past this stop (or reduced motion): finish it fast instead of holding the page
+    const ahead = REDUCED || Math.abs(targetX() - s.x) > 1.2;
+    s.t += dt * (ahead ? 10 : 1);
     const n = s.site ? s.site.steps.length : 0;
     const workDur = s.site ? n / BUILD_RATE + 0.2 : 0.6;
     if (s.site) {
@@ -1185,7 +1201,7 @@ function frame(now) {
   XS.forEach((x, i) => { if (Math.abs(cx - x) < Math.abs(cx - XS[k])) k = i; });
   const near3 = Math.abs(cx - XS[k]) < 3 ? k : -1;
   const on = detail ? -1 : near3;
-  if (on !== shown) { cards.forEach(c => c.classList.toggle('on', +c.dataset.i === on)); shown = on; }
+  if (on !== shown) { cards.forEach(c => { const me = +c.dataset.i === on; c.classList.toggle('on', me); c.inert = !me; }); shown = on; }
   active = near3;
   countEl.textContent = String(k).padStart(2, '0') + ' / ' + N;
   placeEl.textContent = STOPS[k].place;

@@ -7,20 +7,18 @@ related_targets: []
 
 # Surface brief: home (index.html)
 
-Scope: the main portfolio page. Mode: Persuade. Audience: founders in SF arriving from LinkedIn or X, often on a phone. Job: believe John takes products from zero to a hundred, then message him. Proof: €1M+ ARR in year one (negative EBITDA to profitable), 30,000 restaurants, 22% conversion, billing 15 h/week to 2.5 h, CoverAI 5,000+ restaurants. Constraints: static HTML/CSS/JS, no build; 3D road at /poc stays an optional link. Open: product screenshots, story write-ups and more photos arrive later; leave visible slots.
+Scope: the main portfolio page. Mode: Persuade. Audience: founders in SF arriving from LinkedIn or X, often on a phone. Job: understand who John is and what he has done, then reach him if it fits. Tone: a confident introduction, never a job application; nothing on the page asks for work. Proof: €1M+ ARR in year one (negative EBITDA to profitable), 30,000 restaurants, 22% conversion, billing 15 h/week to 2.5 h, CoverAI 5,000+ restaurants. Constraints: static HTML/CSS, no build; 3D road at /road is part of the portfolio, reached from the nav pill and a tile, styled in the same system. Open: product screenshots and story write-ups arrive later. The user rejected the work-order and letter designs and gave two references: rodrigo-romero.rodrigoromerozamorano.workers.dev (editorial timeline) and gulipad.com (portrait with floating app tiles).
 
 ## Direction contract
 
-THESIS: Every job John took is a closed work order: problem reported, work done, hours before and after, stamped CLOSED. The page refuses the dark neo-brutalist dev portfolio and the hero-metric row; proof lives in filled-in form fields.
+THESIS: A calm personal homepage: a portrait ringed by floating link tiles, his name in a display serif, one italic line on what he does, then his story as a dated timeline and the work as quiet folds. Confident, never asking for work.
 
-OWN-WORLD: A pad of three-part carbon work orders on a canary-yellow copy ply. Ground is canary stock; the top ply is white form paper printed in one ink, a deep press blue, with ruled fields, boxed labels, perforated tear lines and binder punch holes. Pink and yellow plies peek offset beneath each ticket. Filled-in values are typed in Courier Prime as if on a typewriter; printed form text is Sofia Sans and Sofia Sans Extra Condensed caps. Red is rubber-stamp ink and numbering-machine digits only. Photos are stapled to tickets.
+OWN-WORLD: Warm off-white paper (#f6f5f1), near-black ink, one scarlet (#d6402a) for labels' underline, era names, the road pill and hover. Libre Caslon Display for names and headings, Libre Caslon Text italic for the voice, Geist for body, Geist Mono uppercase for labels and nav. White rounded tiles with soft shadows and coloured hover glows. The 3D road uses the same paper, ink, scarlet and type.
 
-STORY: A founder sees the open job ("take a company from zero to a hundred"), the technician's record in typed numbers, and two stamp buttons to message John. Scrolling, they read closed tickets newest first (CoverManager, Boom Tickets, Neovinci), a repair log of things broken and fixed, side jobs off the clock, then ticket No. 100, open, with the same two actions.
+STORY: A founder sees the face, the name and the line, and the LinkedIn / X tiles. Below, About opens with the thesis and walks the timeline (Neovinci, Boom Tickets, Germany, CoverManager with €1M+ ARR and 30,000 restaurants). Work, lessons, life and toolbox sit in folds. Contact ends on "Say hi on LinkedIn". The road is the long way through the same story.
 
-FIRST VIEWPORT: One full work order at page width on the canary ground, plies offset behind it. Header band: "WORK ORDER" in condensed caps left, red "No. 100" right. Field JOB holds the H1, typed large. Fields below: TECHNICIAN John Leon with profile photo stapled top right; RESULTS ON FILE with three typed figures; and an action row with two red stamp buttons, LinkedIn and X, inside the form. Small printed line links "Walk the road (3D)".
+FIRST VIEWPORT: Nav (mono links + scarlet "Walk the road" pill), the orbit of tiles around the grayscale portrait, "John Leon", the italic tagline, and LinkedIn / X / GitHub.
 
-FORM: Printed carbon work-order pad, ordered-list position 1 of 7 (my top grounded pick, chosen by the user over the assigned seed-packet direction at position 5). seed:a78a31516d408ef6
+FORM: seed: none (pinned) "I'll give you inspo: rodrigo-romero.rodrigoromerozamorano.workers.dev, www.gulipad.com"
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
-
-Signature interaction: the CLOSED stamp lands on each ticket once as it scrolls in (thump: scale and rotation settle, ink at full on contact). Reduced motion: stamps are already there.
