@@ -60,7 +60,7 @@ const STOPS = [
 const DETAILS = {
   1: { verb: 'Step inside the tipi', at: [3, 0, -3.0], path: [[3, 0, -1.3], [3, 0, -2.0]], room: 'tipi', focus: [3.8, 1.4, -3], dist: 0.9,
     title: 'Inside Neovinci',
-    paras: ["At 18 there wasn't a decent place to find university entrance exam material, so I built one.", 'I taught myself full stack to do it. Once it worked, I left my physics degree to go all in. It runs on ads and still pays for itself today.'],
+    paras: ["At 18 there wasn't a decent place to find university entrance exam material, so I built one.", 'That became <a href="https://neovinci.es" target="_blank" rel="noopener">Neovinci</a>. I taught myself full stack to do it. Once it worked, I left my physics degree to go all in. It runs on ads and still pays for itself today.'],
     list: ['Started at 18, in 2020', 'Self-taught full stack', 'Monetized with ads, still live'] },
   2: { verb: 'Get behind the bench', at: [3.6, 0, -4.3], path: [[6.2, 0, -1.6], [6.2, 0, -4.3]], focus: [3.6, 1.2, -3], dist: 0.8,
     title: 'At the workbench',
@@ -77,7 +77,7 @@ const DETAILS = {
     list: ['Validated in southern Spain and Portugal', 'A month in Porto with my co-founder', 'Impulse III accelerator, espacio_RES', 'Winner, EIA and Santander X Explorer', 'Merged into CoverManager'] },
   6: { verb: 'Climb the podium', at: [3.3, 0.95, -2.85], path: [[1.4, 0, -1.6], [1.4, 0, -2.85], [2.5, 0.6, -2.85]], focus: [3.6, 1.3, -3], dist: 0.8,
     title: 'On the podium',
-    paras: ['European Innovation Academy 2023: first place among 100+ startups.', 'The same year, winner of Santander X Explorer among entrepreneurs from 12 countries, and a Telefónica Hackathon finalist.'],
+    paras: ['<a href="https://www.inacademy.eu/" target="_blank" rel="noopener">European Innovation Academy</a> 2023: first place among 100+ startups.', 'The same year, winner of <a href="https://explorerbyx.org/" target="_blank" rel="noopener">Santander X Explorer</a> among entrepreneurs from 12 countries, and a Telefónica Hackathon finalist.'],
     photo: ['../winners.jpeg', 'EIA 2023, winner among 100+ startups'] },
   8: { verb: 'Go into the cabin', at: [2.1, 0, -3.6], path: [[2.1, 0, -1.4], [2.1, 0, -2.2]], room: 'cabin', focus: [3.2, 1.6, -4], dist: 1,
     title: 'A year in Germany',
