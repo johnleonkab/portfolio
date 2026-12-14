@@ -13,20 +13,25 @@
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="main.js" defer></script>
 </head>
 <body>
-  <header class="bar">
-    <nav aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#lessons">Lessons</a>
-      <a href="#beyond">Beyond</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="pill" href="road/">Walk the road <span aria-hidden="true">→</span></a>
-  </header>
+  <!-- the dock: navigation, links and a 0→100 meter that follows the scroll -->
+  <nav class="dock" aria-label="Site">
+    <a class="meter" href="#top" aria-label="Back to top"><span id="meter">0</span></a>
+    <a class="di" href="#story" data-tip="Story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c4 0 5-12 9-12s5 12 9 12"/></svg><span class="sr">Story</span></a>
+    <a class="di" href="#work" data-tip="Work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2"/></svg><span class="sr">Work</span></a>
+    <a class="di" href="#broken" data-tip="What I've broken"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l-2 6 2 10H6l2-10-2-6Z"/><path d="M10 4l2 5-3 4 3 7"/></svg><span class="sr">What I've broken</span></a>
+    <a class="di" href="#beyond" data-tip="Off the clock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 10 8l4 6 2-3 5 9Z"/><circle cx="17" cy="5" r="2"/></svg><span class="sr">Off the clock</span></a>
+    <span class="sep" aria-hidden="true"></span>
+    <a class="di" href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/" rel="me" data-tip="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.83v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11Z"/></svg><span class="sr">LinkedIn</span></a>
+    <a class="di" href="https://x.com/johnnleon02" rel="me" data-tip="X"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58l11.09 14.47Z"/></svg><span class="sr">X</span></a>
+    <a class="di road-i" href="road/" data-tip="Walk the road in 3D"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 20M12 3l8 17M12 3v17M7 20h10"/><path d="M2 22h20"/></svg><span class="sr">Walk the road in 3D</span></a>
+  </nav>
 
-  <main>
+  <main id="top">
+    <!-- 0 · hello -->
     <section class="hero" aria-labelledby="name">
       <div class="orbit">
         <img class="me" src="profile.jpg" width="600" height="800" alt="John Leon">
@@ -46,96 +51,108 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg>
         </a>
       </div>
-
       <h1 id="name">John Leon</h1>
-      <p class="tagline">I build products that take companies from zero to a hundred.</p>
-      <ul class="links">
-        <li><a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/" rel="me">LinkedIn</a></li>
-        <li><a href="https://x.com/johnnleon02" rel="me">X</a></li>
-        <li><a href="https://github.com/johnleonkab" rel="me">GitHub</a></li>
+      <p class="tagline">I build products that take companies from <em>zero</em> to <em>a hundred</em>.</p>
+      <p class="nudge" aria-hidden="true">Scroll. The dial below goes from 0 to 100.</p>
+    </section>
+
+    <!-- the thesis, read word by word -->
+    <section class="say" aria-label="What I do">
+      <div class="say-in">
+        <p class="words">I find the work a company repeats for every client and turn it into product and process, so it scales without scaling the team.</p>
+      </div>
+    </section>
+
+    <!-- the story, walked sideways along a road -->
+    <section id="story" class="story" aria-labelledby="story-h">
+      <div class="story-pin">
+        <h2 id="story-h" class="sh">The way <em>here</em></h2>
+        <ol class="track">
+          <li class="stop">
+            <span class="yr">2020</span>
+            <h3>Neovinci</h3>
+            <p>At 18 I built an exam-prep platform because there wasn't a decent one. Taught myself full stack to do it and left physics to go all in. It still runs on ads and still pays for itself.</p>
+          </li>
+          <li class="stop">
+            <img src="radio.jpeg" width="739" height="573" loading="lazy" alt="John on Canal Sur Radio talking about Boom Tickets">
+            <span class="yr">2022</span>
+            <h3>Boom Tickets</h3>
+            <p>Co-founded ticketing software for nightclubs while at the top of my mechanical engineering class. Built the first version myself and sold it club by club, including a month in Porto knocking on doors.</p>
+          </li>
+          <li class="stop">
+            <img src="winners.jpeg" width="1024" height="682" loading="lazy" alt="The Boom Tickets team on stage at the European Innovation Academy 2023">
+            <span class="yr">2023</span>
+            <h3>Two wins</h3>
+            <p><b>European Innovation Academy</b> among 100+ startups, <b>Santander X Explorer</b> among entrepreneurs from 12 countries. Accelerated by espacio_RES. Left the degree when Boom needed all of me.</p>
+          </li>
+          <li class="stop">
+            <img src="library.jpg" width="740" height="987" loading="lazy" alt="Late at night in a university library in Germany">
+            <span class="yr">DE</span>
+            <h3>A year in Germany</h3>
+            <p>Knew nobody. Learned German and kept building, more than once until 3 AM in a library.</p>
+          </li>
+          <li class="stop hot">
+            <span class="yr">2024</span>
+            <h3>CoverManager</h3>
+            <p>Boom merged into CoverManager through Experiences, which was losing €100k a month. I rebuilt billing, support, product and tech around what repeated. <b>€1M+ ARR in year one</b>, EBITDA positive. What I've built now serves <b>30,000 restaurants</b>.</p>
+          </li>
+          <li class="stop end">
+            <a href="road/" class="walk">
+              <span class="yr">3D</span>
+              <h3>Walk it instead</h3>
+              <p>The same story as a little road you can walk, one build per stop.</p>
+              <span class="go" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ol>
+        <div class="road" aria-hidden="true"><i class="walker"></i></div>
+      </div>
+    </section>
+
+    <!-- the work: a deck that stacks as you scroll -->
+    <section id="work" class="work" aria-labelledby="work-h">
+      <div class="head">
+        <h2 id="work-h" class="sh">Things that went <em>up</em></h2>
+        <p class="sub">Service work turned into product at CoverManager.</p>
+      </div>
+      <ul class="deck">
+        <li class="card" style="--tint:#fbe7e1"><p class="num" data-to="1" data-pre="€" data-suf="M+">€1M+</p><div><h3>Experiences turnaround</h3><p>From losing €100k a month to €1M+ ARR in year one, EBITDA positive. Audited billing, support, product and tech, and rebuilt every team around the process and tooling that absorbs the repeated work.</p></div></li>
+        <li class="card" style="--tint:#e6eefb"><p class="num" data-from="15" data-to="2.5" data-suf="h">2.5h</p><div><h3>Billing at PremiumGuest</h3><p>A manual job every week, turned into a process and then automated: from 15 hours a week to 2.5, in two months.</p></div></li>
+        <li class="card" style="--tint:#e8f3e6"><p class="num" data-to="5000" data-suf="+">5,000+</p><div><h3>CoverAI</h3><p>A data assistant now used by 5,000+ restaurants. First users within a month, then weekly discovery with them to decide what becomes product.</p></div></li>
+        <li class="card" style="--tint:#fbf1d9"><p class="num" data-to="22" data-suf="%">22%</p><div><h3>Experiences sales site</h3><p>The site that sells it, converting 22% of visitors.</p></div></li>
+        <li class="card" style="--tint:#eee8f8"><p class="num" data-from="12" data-to="1" data-suf=" module">1 module</p><div><h3>Plug-and-play module</h3><p>Custom integration work for every platform, refactored into one module that serves two parent platforms.</p></div></li>
+        <li class="card" style="--tint:#e3f2f1"><p class="num" data-to="30000">30,000</p><div><h3>Data platform</h3><p>CoverManager's data layer on BigQuery, behind reporting for 30,000 restaurants. Its go-to-market grew with no paid acquisition and 20% monthly retention.</p></div></li>
       </ul>
     </section>
 
-    <section id="about" class="block" aria-labelledby="about-h">
-      <h2 id="about-h" class="label">About</h2>
-      <p class="lead">I find the work a company repeats for every client and turn it into product and process, so it scales without scaling the team.</p>
-
-      <ol class="timeline">
-        <li class="era"><span>Starting out</span></li>
-        <li class="row">
-          <span class="when">2020 · 18</span>
-          <p>Built <b>Neovinci</b>, an exam-prep platform, because there wasn't a decent one. Taught myself full stack to do it and left physics to go all in. It still runs on ads and still pays for itself.</p>
-        </li>
-        <li class="era"><span>Boom Tickets</span></li>
-        <li class="row">
-          <span class="when">2022</span>
-          <p>Co-founded <b>Boom Tickets</b>, ticketing software for nightclubs, while at the top of my mechanical engineering class. Built the first version myself and sold it club by club, including a month in Porto knocking on doors.</p>
-        </li>
-        <li class="row">
-          <span class="when">2023</span>
-          <p>Won the <b>European Innovation Academy</b> among 100+ startups and <b>Santander X Explorer</b> among entrepreneurs from 12 countries. Accelerated by espacio_RES. Left the degree when Boom needed all of me.</p>
-        </li>
-        <li class="row">
-          <span class="when">Germany</span>
-          <p>A year where I knew nobody. Learned German and kept building, more than once until 3 AM in a local library.</p>
-        </li>
-        <li class="era"><span>CoverManager</span></li>
-        <li class="row">
-          <span class="when">2024 – now</span>
-          <p>Boom merged into CoverManager through Experiences, which was losing €100k a month. I rebuilt billing, support, product and tech around what repeated. <b>€1M+ ARR in year one</b>, EBITDA positive. Products I've built now serve <b>30,000 restaurants</b>.</p>
-        </li>
-      </ol>
-      <p class="aside">Every stop above is also a build on <a href="road/">the road</a>, if you'd rather walk it.</p>
-    </section>
-
-    <section class="block folds" aria-label="More">
-      <details id="work" class="fold" open>
-        <summary><span class="fold-t">Work</span><span class="fold-s">Turning service work into product at CoverManager.</span></summary>
-        <ul class="cases">
-          <li><h3>Experiences turnaround</h3><p>From losing €100k a month to <b>€1M+ ARR in year one</b>, EBITDA positive. Audited billing, support, product and tech, and rebuilt every team around the process and tooling that absorbs the repeated work.</p></li>
-          <li><h3>Billing at PremiumGuest</h3><p>A manual job every week, turned into a process and then automated: <b>15 hours a week to 2.5</b>, in two months.</p></li>
-          <li><h3>CoverAI</h3><p>A data assistant for restaurants. First users within a month, then weekly discovery with them to decide what becomes product. <b>5,000+ restaurants</b>.</p></li>
-          <li><h3>Experiences sales site</h3><p>The site that sells it: <b>22% conversion</b>.</p></li>
-          <li><h3>Plug-and-play module</h3><p>Custom integration work for every platform, refactored into <b>one module for two parent platforms</b>.</p></li>
-          <li><h3>Data platform</h3><p>CoverManager's data layer on BigQuery, behind reporting for <b>30,000 restaurants</b>. Its go-to-market grew with no paid acquisition and <b>20% monthly retention</b>.</p></li>
-        </ul>
-      </details>
-
-      <details id="lessons" class="fold">
-        <summary><span class="fold-t">What I've broken</span><span class="fold-s">Four things, and how I fixed them.</span></summary>
-        <ul class="lessons">
-          <li><h3>I built for months before I sold anything.</h3><p>Now I sell first. With Boom Tickets I went to the clubs myself and let their answers decide what got built.</p></li>
-          <li><h3>I tried to be the whole team.</h3><p>I became the bottleneck of my own company. Now the first thing I build is the process, so the work runs without me in the middle.</p></li>
-          <li><h3>I automated a mess.</h3><p>Software around a broken workflow only made the broken part faster. Process first, code second.</p></li>
-          <li><h3>My first weld held for about a day.</h3><p>It cracked on the first bumpy road. Now I test things on the bumpy road before calling them done.</p></li>
-        </ul>
-      </details>
-
-      <details id="beyond" class="fold">
-        <summary><span class="fold-t">Beyond work</span><span class="fold-s">Problems I can touch.</span></summary>
-        <p class="fold-p">I turned my car into a camper and learned to weld doing it. I kept chickens, and automated my vegetable garden because watering by hand doesn't scale. I travel with a backpack and as little plan as I can get away with. Spanish and English native, French professional, German and Arabic conversational; I've lived in the US, Spain and Germany.</p>
-        <div class="photos">
-          <figure><img src="winners.jpeg" width="1024" height="682" loading="lazy" alt="The Boom Tickets team on stage at the European Innovation Academy 2023"><figcaption>EIA 2023</figcaption></figure>
-          <figure><img src="radio.jpeg" width="739" height="573" loading="lazy" alt="John on Canal Sur Radio talking about Boom Tickets"><figcaption>Canal Sur Radio</figcaption></figure>
-          <figure><img src="linkedin.jpg" width="294" height="199" loading="lazy" alt="John teaching a class at his university"><figcaption>Teaching</figcaption></figure>
-          <figure><img src="work.jpeg" width="1200" height="1600" loading="lazy" alt="A firepit John built from scratch"><figcaption>A firepit I built</figcaption></figure>
-        </div>
-      </details>
-
-      <details class="fold">
-        <summary><span class="fold-t">Toolbox</span><span class="fold-s">What I build with.</span></summary>
-        <p class="fold-p mono">Python · JavaScript · PHP · SQL · R · BigQuery / GCP · Supabase · LLM integration · Linear</p>
-      </details>
-    </section>
-
-    <section id="contact" class="block" aria-labelledby="contact-h">
-      <h2 id="contact-h" class="label">Contact</h2>
-      <a class="big-link" href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/" rel="me">Say hi on LinkedIn</a>
-      <ul class="links">
-        <li><a href="https://x.com/johnnleon02" rel="me">X</a></li>
-        <li><a href="https://github.com/johnleonkab" rel="me">GitHub</a></li>
-        <li><a href="road/">Walk the road</a></li>
+    <!-- what broke: struck out as you pass -->
+    <section id="broken" class="broken" aria-labelledby="broken-h">
+      <h2 id="broken-h" class="sh">What I've <em>broken</em></h2>
+      <ul class="fixes">
+        <li><p class="was"><span>I built for months before I sold anything.</span></p><p class="now">Now I sell first. With Boom Tickets I went to the clubs myself and let their answers decide what got built.</p></li>
+        <li><p class="was"><span>I tried to be the whole team.</span></p><p class="now">I became the bottleneck of my own company. Now the first thing I build is the process, so the work runs without me in the middle.</p></li>
+        <li><p class="was"><span>I automated a mess.</span></p><p class="now">Software around a broken workflow only made the broken part faster. Process first, code second.</p></li>
+        <li><p class="was"><span>My first weld held for about a day.</span></p><p class="now">It cracked on the first bumpy road. Now I test things on the bumpy road before calling them done.</p></li>
       </ul>
+    </section>
+
+    <!-- off the clock: photos tossed on the table, straightened by scrolling -->
+    <section id="beyond" class="beyond" aria-labelledby="beyond-h">
+      <h2 id="beyond-h" class="sh">Off the <em>clock</em></h2>
+      <div class="table">
+        <figure class="pol" style="--r:-14deg; --x:60px; --y:40px"><img src="work.jpeg" width="1200" height="1600" loading="lazy" alt="A firepit John built from scratch"><figcaption>A firepit I welded</figcaption></figure>
+        <figure class="pol" style="--r:11deg; --x:-10px; --y:-30px"><img src="oktoberfest.jpg" width="900" height="637" loading="lazy" alt="John with friends at Oktoberfest"><figcaption>Oktoberfest</figcaption></figure>
+        <figure class="pol" style="--r:-7deg; --x:-60px; --y:50px"><img src="linkedin.jpg" width="294" height="199" loading="lazy" alt="John teaching a class at his university"><figcaption>Teaching a class</figcaption></figure>
+      </div>
+      <p class="prose">I turned my car into a camper and learned to weld doing it. I kept chickens, and automated my vegetable garden because watering by hand doesn't scale. I travel with a backpack and as little plan as I can get away with.</p>
+      <p class="prose small">Spanish and English native, French professional, German and Arabic conversational. Lived in the US, Spain and Germany. I build with Python, JavaScript, PHP, SQL, R, BigQuery, Supabase and LLMs.</p>
+    </section>
+
+    <!-- 100 · say hi -->
+    <section id="contact" class="hi" aria-labelledby="hi-h">
+      <p class="hundred" aria-hidden="true">100</p>
+      <h2 id="hi-h" class="hi-h"><a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/" rel="me">Say hi</a></h2>
+      <p class="hi-s">on <a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/" rel="me">LinkedIn</a>, <a href="https://x.com/johnnleon02" rel="me">X</a> or <a href="https://github.com/johnleonkab" rel="me">GitHub</a>.</p>
     </section>
   </main>
 
