@@ -26,9 +26,8 @@ Visitors come from LinkedIn and X, often on a phone, often between other tasks. 
 
 - Main site: a fast page that leads with proof and contact.
 - The 3D road from `poc/` stays as an optional extra the visitor can choose to walk, not the main path. Its critique (`.impeccable/critique/`) lists what to fix: no forced scroll, fewer stops, keyboard and reduced-motion support.
-- Primary action: contact John on LinkedIn or X.
+- Primary action: contact John on LinkedIn (https://www.linkedin.com/in/john-nicolas-leon-kabarity/) or X (https://x.com/johnnleon02).
 - Existing stack: plain HTML, CSS and JavaScript, no build step; the road uses a vendored Three.js.
-- Open: John's X profile URL.
 
 ## Brand Commitments
 
@@ -38,11 +37,11 @@ Visitors come from LinkedIn and X, often on a phone, often between other tasks. 
 
 ## Evidence on Hand
 
-Canonical numbers (confirmed): €1M+ ARR in year one at CoverManager Experiences, turning a negative-EBITDA business profitable. Other claims in the current site, to be confirmed before reuse: 30,000 restaurants using products he built; 22% conversion on the Experiences sales site; billing work cut from 15 hours a week to 2.5. "CoverAI 5,000+ restaurants" and "losing €100k a month" appear only in the POC and need confirming.
+Canonical numbers (confirmed): €1M+ ARR in year one at CoverManager Experiences, turning a negative-EBITDA business profitable. Also confirmed: 30,000 restaurants using products he built; 22% conversion on the Experiences sales site; billing work cut from 15 hours a week to 2.5; CoverAI on 5,000+ restaurants; CoverManager Experiences was losing €100k a month before the turnaround.
 
 Story: Neovinci (2020, at 18, still live on ads); top of class in mechanical engineering; Boom Tickets co-founded, sold in Porto, Impulse III accelerator, merged into CoverManager; a year in Germany; CoverManager 2024 to now. Awards: European Innovation Academy winner 2023, Santander X Explorer winner, Telefónica Hackathon finalist. Languages: Spanish, English, French, German, Arabic.
 
-Images (repo root): `profile.jpg` (portrait), `radio.jpeg` (Canal Sur Radio, Boom Tickets), `winners.jpeg` (EIA 2023), `linkedin.jpg` (teaching at university), `building.jpeg` (3:22 AM in a library in Germany), `work.jpeg` (firepit), `oktoberfest.png`. More content is coming from John. No testimonials, logos or case-study screens on hand yet: do not invent them.
+Images (repo root): `profile.jpg` (portrait), `radio.jpeg` (Canal Sur Radio, Boom Tickets), `winners.jpeg` (EIA 2023), `linkedin.jpg` (teaching at university), `building.jpeg` (3:22 AM in a library in Germany), `work.jpeg` (firepit), `oktoberfest.png`. More content (product screenshots, stories, links, photos) is coming from John later; leave clear slots for it. No testimonials, logos or case-study screens on hand yet: do not invent them.
 
 ## Product Principles
 

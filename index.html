@@ -4,182 +4,365 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>John Leon</title>
-  <meta name="description" content="John Leon. I make products that take companies from zero to a hundred.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <meta name="description" content="John Leon turns services into products. €1M+ ARR in year one, 30,000 restaurants on products he built. Open to work with founders in SF.">
+  <meta property="og:title" content="John Leon: work order No. 100">
+  <meta property="og:description" content="I take companies from zero to a hundred by turning services into products.">
+  <meta property="og:image" content="profile.jpg">
+  <meta name="theme-color" content="#f3dd6b">
+  <link rel="preload" href="assets/fonts/courier-prime-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sofia-sans-extra-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="stamp.js" defer></script>
 </head>
 <body>
-  <header class="nav">
-    <a href="#top" class="logo">JOHN LEON<span class="accent">_</span></a>
-    <nav>
-      <a href="#work">Story</a>
-      <a href="#stories">Stories</a>
-      <a href="#how">Broken</a>
+  <a class="skip" href="#tickets">Skip to closed tickets</a>
+
+  <header class="masthead">
+    <a href="#top" class="mark">John Leon <span>Work orders</span></a>
+    <nav aria-label="Sections">
+      <a href="#tickets">Tickets</a>
+      <a href="#repairs">Repair log</a>
       <a href="#off">Off the clock</a>
-      <a href="#contact">Contact</a>
+      <a href="poc/">The road <span class="tag">3D</span></a>
     </nav>
+    <div class="quick" aria-label="Message John">
+      <a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/" rel="me">LinkedIn</a>
+      <a href="https://x.com/johnnleon02" rel="me">X</a>
+    </div>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="hero-text">
-        <p class="label">Turning services into products</p>
-        <h1>I make products that take companies <span class="accent-block">from zero to a hundred.</span></h1>
-      </div>
-      <div class="portrait-wrap"><img class="portrait" src="profile.jpg" alt="John Leon"></div>
-    </section>
 
-    <section class="stats">
-      <div class="stat"><span class="num">€1M+ ARR</span><span class="cap">in year one, turning a negative-EBITDA business profitable</span></div>
-      <div class="stat"><span class="num">30,000</span><span class="cap">restaurants using products I've built</span></div>
-      <div class="stat"><span class="num">22%</span><span class="cap">conversion rate on the Experiences sales site</span></div>
-    </section>
+    <!-- Ticket 100: the open job. First viewport. -->
+    <article class="ticket ticket--open" aria-labelledby="job">
+      <div class="stub" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="sheet">
+        <div class="band">
+          <p class="form-title">Work order</p>
+          <p class="band-field"><span class="lbl">Customer</span><span class="typed">A founder in SF</span></p>
+          <p class="band-field"><span class="lbl">Status</span><span class="typed">Open</span></p>
+          <p class="no" aria-label="Ticket number 100">No.<b>100</b></p>
+        </div>
 
-    <section id="work" class="block">
-      <h2><span class="idx">01</span>My story</h2>
-      <div class="chapters">
-        <article class="chapter">
-          <div class="when"><span class="cn">01</span><span class="meta">2020 · Physics</span></div>
-          <div class="what">
-            <h3>Dropped out of physics for Neovinci</h3>
-            <p>At 18 I started building a platform for university entrance exam material, because there wasn't a decent one. I taught myself full stack to do it, then left my physics degree to go all in. It runs on ads and still pays for itself today.</p>
-            <p class="result">→ Still live, still monetized</p>
-          </div>
-        </article>
-        <article class="chapter">
-          <div class="when"><span class="cn">02</span><span class="meta">2022 – 2024 · Mechanical engineering</span></div>
-          <div class="what">
-            <h3>Top of the class, then dropped out for Boom Tickets</h3>
-            <p>Two years at the top of my mechanical engineering class. Meanwhile I co-founded Boom Tickets, ticketing software for nightclubs, built it from zero and sold it to clubs in Porto myself. When it needed all of me, I left the degree.</p>
-            <p class="result">→ Validated in southern Spain and Portugal, merged into CoverManager</p>
-          </div>
-        </article>
-        <article class="chapter">
-          <div class="when"><span class="cn">03</span><span class="meta">Germany</span></div>
-          <div class="what">
-            <h3>A year in Germany</h3>
-            <p>A new country, a new language and nobody I knew. I learned German and kept building, more than once until 3 AM in a local library. It taught me to start from zero somewhere new.</p>
-          </div>
-        </article>
-        <article class="chapter">
-          <div class="when"><span class="cn">04</span><span class="meta">2024 – now · CoverManager</span></div>
-          <div class="what">
-            <h3>Turning services into products at CoverManager</h3>
-            <p>Boom Tickets came in through CoverExperiences. A lot of the value there was in service work: setups, billing and support, done slightly differently for every client. My job became spotting what repeats and turning it into product and process, so the service scales without scaling the team.</p>
-            <div class="cases">
-              <div class="case">
-                <h4>CoverExperiences turnaround</h4>
-                <p>Losing €100k a month after the merger. I audited billing, support, product and tech, found the work that repeated in each, and rebuilt every team around the process and tooling that absorbs it.</p>
-                <p class="result">→ EBITDA positive, €1.4M ARR</p>
-              </div>
-              <div class="case">
-                <h4>Billing at PremiumGuest</h4>
-                <p>Billing was a manual job every week. I turned it into a defined process and then automated it.</p>
-                <p class="result">→ 15 h/week down to 2.5 h, in 2 months</p>
-              </div>
-              <div class="case">
-                <h4>Plug-and-play module</h4>
-                <p>A company's software needed custom integration work for each platform. I refactored it into one module that plugs into two parent platforms.</p>
-                <p class="result">→ One product, two platforms</p>
-              </div>
-              <div class="case">
-                <h4>CoverAI</h4>
-                <p>An AI data assistant for restaurants. First users within a month, then weekly discovery cycles with them to decide what becomes product.</p>
-                <p class="result">→ 5,000+ restaurants</p>
-              </div>
-              <div class="case">
-                <h4>GTM for a restaurant data platform</h4>
-                <p>Led go-to-market for a data platform for restaurants. Every user came in organically, with no paid acquisition.</p>
-                <p class="result">→ 20% monthly user retention</p>
-              </div>
-              <div class="case">
-                <h4>Data platform</h4>
-                <p>CoverManager's data infrastructure on BigQuery, the layer behind reporting across the company.</p>
-                <p class="result">→ 30,000+ restaurants</p>
-              </div>
+        <div class="field field--job">
+          <span class="lbl">Job requested</span>
+          <h1 id="job" class="typed">Take a company from zero to a hundred.</h1>
+        </div>
+
+        <div class="row row--hero">
+          <div class="hero-left">
+            <div class="field field--results">
+              <span class="lbl">Results on file</span>
+              <ol class="lines">
+                <li><span class="typed"><b>€1M+ ARR</b> in year one, taking a negative-EBITDA business to profitable</span></li>
+                <li><span class="typed"><b>30,000 restaurants</b> using products I've built</span></li>
+                <li><span class="typed"><b>22% conversion</b> on the Experiences sales site</span></li>
+              </ol>
+            </div>
+            <div class="field field--tech">
+              <span class="lbl">Technician</span>
+              <p class="typed">John Leon. I find the work a company repeats for every client and turn it into product and process, so it scales without scaling the team.</p>
             </div>
           </div>
-        </article>
+          <figure class="stapled">
+            <span class="staple" aria-hidden="true"></span>
+            <img src="profile.jpg" width="600" height="800" alt="Portrait of John Leon">
+          </figure>
+        </div>
+
+        <div class="field field--auth">
+          <span class="lbl">Authorize work</span>
+          <div class="actions">
+            <a class="stamp-btn" href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/" rel="me"><span class="wide">Message on </span>LinkedIn</a>
+            <a class="stamp-btn" href="https://x.com/johnnleon02" rel="me"><span class="wide">Message on </span>X</a>
+          </div>
+          <p class="fine">Rather see it than read it? <a href="poc/">Walk the road in 3D</a>.</p>
+        </div>
+      </div>
+    </article>
+
+    <section id="tickets" class="section" aria-labelledby="tickets-h">
+      <h2 id="tickets-h" class="section-h">Closed tickets</h2>
+      <p class="section-sub">Newest first. Five jobs, 2020 to now.</p>
+
+      <!-- Ticket 005: CoverManager -->
+      <article class="ticket" aria-labelledby="t5">
+        <div class="stub" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="sheet">
+          <span class="stamp" aria-hidden="true">Running</span>
+          <div class="band">
+            <p class="form-title">Work order</p>
+            <p class="band-field"><span class="lbl">Customer</span><span class="typed">CoverManager</span></p>
+            <p class="band-field"><span class="lbl">Date</span><span class="typed">2024 – now</span></p>
+            <p class="no" aria-label="Ticket number 5">No.<b>005</b></p>
+          </div>
+          <div class="field">
+            <span class="lbl">Job</span>
+            <h3 id="t5" class="typed job-title">Turn service work into product, so the service scales without scaling the team.</h3>
+          </div>
+          <div class="row row--2">
+            <div class="field">
+              <span class="lbl">Problem reported</span>
+              <p class="typed">Boom Tickets came in through CoverExperiences, which was losing €100k a month. Setups, billing and support were done slightly differently for every client.</p>
+            </div>
+            <div class="field">
+              <span class="lbl">Work done</span>
+              <p class="typed">Audited billing, support, product and tech. Found the work that repeated in each, and rebuilt every team around the process and tooling that absorbs it.</p>
+            </div>
+          </div>
+          <div class="field field--items">
+            <span class="lbl">Line items</span>
+            <div class="items" role="table" aria-label="CoverManager line items">
+              <div class="items-head" role="row"><span role="columnheader">Item</span><span role="columnheader">Before</span><span role="columnheader">After</span></div>
+              <div class="item" role="row"><span role="cell">Experiences turnaround</span><span role="cell" class="typed">−€100k a month</span><span role="cell" class="typed"><b>€1M+ ARR</b> in year one, EBITDA positive</span></div>
+              <div class="item" role="row"><span role="cell">Billing at PremiumGuest</span><span role="cell" class="typed">15 h a week, by hand</span><span role="cell" class="typed"><b>2.5 h a week</b>, in 2 months</span></div>
+              <div class="item" role="row"><span role="cell">Plug-and-play module</span><span role="cell" class="typed">Custom work per platform</span><span role="cell" class="typed"><b>One module</b>, two parent platforms</span></div>
+              <div class="item" role="row"><span role="cell">CoverAI, data assistant</span><span role="cell" class="typed">New product</span><span role="cell" class="typed"><b>5,000+ restaurants</b>; first users in a month</span></div>
+              <div class="item" role="row"><span role="cell">Data platform, BigQuery</span><span role="cell" class="typed">Scattered reporting</span><span role="cell" class="typed"><b>30,000 restaurants</b> reported on</span></div>
+              <div class="item" role="row"><span role="cell">Restaurant data GTM</span><span role="cell" class="typed">No paid acquisition</span><span role="cell" class="typed"><b>20% monthly retention</b>, all organic</span></div>
+              <div class="item" role="row"><span role="cell">Experiences sales site</span><span role="cell" class="typed">New site</span><span role="cell" class="typed"><b>22% conversion</b></span></div>
+            </div>
+          </div>
+          <!-- Attachments: product screenshots for CoverManager go here, as <figure class="stapled"> inside a .field--attach like ticket 003. -->
+        </div>
+      </article>
+
+      <!-- Ticket 004: Germany -->
+      <article class="ticket ticket--short" aria-labelledby="t4">
+        <div class="stub" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="sheet">
+          <span class="stamp" aria-hidden="true">Closed</span>
+          <div class="band">
+            <p class="form-title">Work order</p>
+            <p class="band-field"><span class="lbl">Customer</span><span class="typed">Myself</span></p>
+            <p class="band-field"><span class="lbl">Place</span><span class="typed">Germany</span></p>
+            <p class="no" aria-label="Ticket number 4">No.<b>004</b></p>
+          </div>
+          <div class="row">
+            <div>
+              <div class="field">
+                <span class="lbl">Job</span>
+                <h3 id="t4" class="typed job-title">Start from zero somewhere new.</h3>
+              </div>
+              <div class="field">
+                <span class="lbl">Work done</span>
+                <p class="typed">A new country, a new language and nobody I knew. I learned German and kept building, more than once until 3 AM in a local library.</p>
+              </div>
+            </div>
+            <figure class="stapled stapled--tall">
+              <span class="staple" aria-hidden="true"></span>
+              <img src="building.jpeg" width="946" height="2048" loading="lazy" alt="John coding at a library desk late at night">
+              <figcaption>3:22 AM, a library in Germany</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Ticket 003: Boom Tickets -->
+      <article class="ticket" aria-labelledby="t3">
+        <div class="stub" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="sheet">
+          <span class="stamp" aria-hidden="true">Closed</span>
+          <div class="band">
+            <p class="form-title">Work order</p>
+            <p class="band-field"><span class="lbl">Customer</span><span class="typed">Nightclubs</span></p>
+            <p class="band-field"><span class="lbl">Date</span><span class="typed">2022 – 2024</span></p>
+            <p class="no" aria-label="Ticket number 3">No.<b>003</b></p>
+          </div>
+          <div class="field">
+            <span class="lbl">Job</span>
+            <h3 id="t3" class="typed job-title">Boom Tickets: ticketing software for nightclubs, built from zero.</h3>
+          </div>
+          <div class="row row--2">
+            <div class="field">
+              <span class="lbl">Work done</span>
+              <p class="typed">Co-founded it and built the first version myself. Spent a month in Porto with my co-founder, selling club by club, and let their answers decide what got built next.</p>
+            </div>
+            <div class="field">
+              <span class="lbl">Result</span>
+              <p class="typed">Validated in southern Spain and Portugal. Accelerated by espacio_RES in Impulse III. Merged into CoverManager.</p>
+            </div>
+          </div>
+          <div class="field field--items">
+            <span class="lbl">Along the way</span>
+            <ul class="checks">
+              <li class="typed">Winner, European Innovation Academy 2023, among 100+ startups</li>
+              <li class="typed">Winner, Santander X Explorer, among entrepreneurs from 12 countries</li>
+              <li class="typed">Finalist, Telefónica Hackathon</li>
+            </ul>
+          </div>
+          <div class="field field--attach">
+            <span class="lbl">Attachments</span>
+            <div class="attach">
+              <figure class="stapled">
+                <span class="staple" aria-hidden="true"></span>
+                <img src="winners.jpeg" width="1024" height="682" loading="lazy" alt="The winning team on stage at the European Innovation Academy 2023">
+                <figcaption>EIA 2023, first among 100+ startups</figcaption>
+              </figure>
+              <figure class="stapled">
+                <span class="staple" aria-hidden="true"></span>
+                <img src="radio.jpeg" width="739" height="573" loading="lazy" alt="John speaking on Canal Sur Radio about Boom Tickets">
+                <figcaption>On Canal Sur Radio with Boom Tickets</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Ticket 002: Mechanical engineering -->
+      <article class="ticket ticket--short" aria-labelledby="t2">
+        <div class="stub" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="sheet">
+          <span class="stamp" aria-hidden="true">Closed</span>
+          <div class="band">
+            <p class="form-title">Work order</p>
+            <p class="band-field"><span class="lbl">Customer</span><span class="typed">University</span></p>
+            <p class="band-field"><span class="lbl">Date</span><span class="typed">2022 – 2024</span></p>
+            <p class="no" aria-label="Ticket number 2">No.<b>002</b></p>
+          </div>
+          <div class="row">
+            <div>
+              <div class="field">
+                <span class="lbl">Job</span>
+                <h3 id="t2" class="typed job-title">Mechanical engineering, top of the class.</h3>
+              </div>
+              <div class="field">
+                <span class="lbl">Work done</span>
+                <p class="typed">Two years at the top of my class, and taught at the university, with Boom Tickets growing on the side. When it needed all of me, I left the degree.</p>
+              </div>
+            </div>
+            <figure class="stapled">
+              <span class="staple" aria-hidden="true"></span>
+              <img src="linkedin.jpg" width="294" height="199" loading="lazy" alt="John teaching a class at his university">
+              <figcaption>Teaching at my university</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Ticket 001: Neovinci -->
+      <article class="ticket ticket--short" aria-labelledby="t1">
+        <div class="stub" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="sheet">
+          <span class="stamp" aria-hidden="true">Closed</span>
+          <div class="band">
+            <p class="form-title">Work order</p>
+            <p class="band-field"><span class="lbl">Customer</span><span class="typed">Students</span></p>
+            <p class="band-field"><span class="lbl">Date</span><span class="typed">2020</span></p>
+            <p class="no" aria-label="Ticket number 1">No.<b>001</b></p>
+          </div>
+          <div class="field">
+            <span class="lbl">Job</span>
+            <h3 id="t1" class="typed job-title">Neovinci: university entrance exam material, because there wasn't a decent place to find it.</h3>
+          </div>
+          <div class="row row--2">
+            <div class="field">
+              <span class="lbl">Work done</span>
+              <p class="typed">Started it at 18 and taught myself full stack to build it. Once it worked, I left my physics degree to go all in.</p>
+            </div>
+            <div class="field">
+              <span class="lbl">Result</span>
+              <p class="typed">Still live. Runs on ads and still pays for itself.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="repairs" class="section" aria-labelledby="repairs-h">
+      <h2 id="repairs-h" class="section-h">Repair log</h2>
+      <p class="section-sub">Things I've broken, and how I fixed them.</p>
+      <div class="log">
+        <div class="log-head" aria-hidden="true"><span>Broke</span><span>Fixed</span></div>
+        <ol class="log-rows">
+          <li>
+            <h3>I built for months before I sold anything.</h3>
+            <p class="broke"><span class="sr">Broke: </span>Early on I polished features nobody had asked for, because building felt like progress.</p>
+            <p class="fixed typed"><span class="sr">Fixed: </span>With Boom Tickets I went to clubs in Porto myself and let their answers decide what got built.</p>
+          </li>
+          <li>
+            <h3>I tried to be the whole team.</h3>
+            <p class="broke"><span class="sr">Broke: </span>Product, code, sales and support all went through me. I became the bottleneck of my own company.</p>
+            <p class="fixed typed"><span class="sr">Fixed: </span>Now the first thing I build is the process, so the work runs without me in the middle.</p>
+          </li>
+          <li>
+            <h3>I automated a mess.</h3>
+            <p class="broke"><span class="sr">Broke: </span>I once wrote software around a broken workflow. It just made the broken part faster.</p>
+            <p class="fixed typed"><span class="sr">Fixed: </span>Process first, code second. That order is why billing at PremiumGuest went from 15 hours a week to 2.5.</p>
+          </li>
+          <li>
+            <h3>My first weld held for about a day.</h3>
+            <p class="broke"><span class="sr">Broke: </span>I learned welding on the camper build. The first joints looked fine and cracked on the first bumpy road.</p>
+            <p class="fixed typed"><span class="sr">Fixed: </span>Ground it out, redid it, and learned to test things on the bumpy road before calling them done.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section id="stories" class="block">
-      <h2><span class="idx">02</span>Stories</h2>
-      <p class="lede">The longer version of a few things on this page.</p>
-      <div class="stories">
-        <article class="story"><p class="meta">CoverExperiences</p><h3>How I found product-market fit for the Experiences ticketing platform</h3><p class="soon">Coming soon</p></article>
-        <article class="story"><p class="meta">Thesis</p><h3>Spotting what repeats: how I decide what becomes product</h3><p class="soon">Coming soon</p></article>
-        <article class="story"><p class="meta">PremiumGuest</p><h3>Turning a 15-hour weekly billing job into a 2.5-hour process</h3><p class="soon">Coming soon</p></article>
-        <article class="story"><p class="meta">Plug-and-play</p><h3>One module, two platforms: making custom work reusable</h3><p class="soon">Coming soon</p></article>
-        <article class="story"><p class="meta">CoverAI</p><h3>Weekly discovery: how CoverAI got real users in a month</h3><p class="soon">Coming soon</p></article>
-        <article class="story"><p class="meta">Boom Tickets</p><h3>Knocking on club doors in Porto</h3><p class="soon">Coming soon</p></article>
+    <section id="off" class="section" aria-labelledby="off-h">
+      <h2 id="off-h" class="section-h">Off the clock</h2>
+      <p class="section-sub">Same instinct, different materials. I like problems I can touch.</p>
+      <div class="off">
+        <ul class="side-jobs">
+          <li><b>Camper.</b> Turned my car into a camper, welds included, and take it out whenever I can.</li>
+          <li><b>Garden.</b> Automated my vegetable garden, because watering by hand doesn't scale.</li>
+          <li><b>Chickens.</b> Kept chickens. They taught me more about routines than any productivity book.</li>
+          <li><b>Backpacking.</b> I travel with a backpack and as little plan as I can get away with.</li>
+          <li><b>Welding.</b> Some things can't be fixed with code.</li>
+        </ul>
+        <figure class="stapled stapled--tall off-photo">
+          <span class="staple" aria-hidden="true"></span>
+          <img src="work.jpeg" width="1200" height="1600" loading="lazy" alt="A firepit John built from scratch">
+          <figcaption>Firepit, built from scratch</figcaption>
+        </figure>
+        <dl class="card">
+          <p class="card-title">Technician card</p>
+          <div><dt>Languages</dt><dd>Spanish, English (native) · French (professional) · German, Arabic (conversational)</dd></div>
+          <div><dt>Lived in</dt><dd>The US, Spain and Germany</dd></div>
+          <div><dt>Toolbox</dt><dd>Python · JavaScript · PHP · SQL · R · BigQuery / GCP · Supabase · LLM integration · Linear</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section id="how" class="block">
-      <h2><span class="idx">03</span>Things I've broken (and fixed)</h2>
-      <ol class="broken">
-        <li>
-          <h3>I built for months before I sold anything.</h3>
-          <div class="bf"><p><span class="meta">Broke</span>Early on I polished features nobody had asked for, because building felt like progress.</p><p><span class="meta">Fixed</span>With Boom Tickets I went to clubs in Porto myself and let their answers decide what got built.</p></div>
-        </li>
-        <li>
-          <h3>I tried to be the whole team.</h3>
-          <div class="bf"><p><span class="meta">Broke</span>Product, code, sales and support all went through me. I became the bottleneck of my own company.</p><p><span class="meta">Fixed</span>Now the first thing I build is the process, so the work runs without me in the middle.</p></div>
-        </li>
-        <li>
-          <h3>I automated a mess.</h3>
-          <div class="bf"><p><span class="meta">Broke</span>I once wrote software around a broken workflow. It just made the broken part faster.</p><p><span class="meta">Fixed</span>Process first, code second. That order is why billing at PremiumGuest went from 15 hours a week to 2.5.</p></div>
-        </li>
-        <li>
-          <h3>My first weld held for about a day.</h3>
-          <div class="bf"><p><span class="meta">Broke</span>I learned welding on the camper build. The first joints looked fine and cracked on the first bumpy road.</p><p><span class="meta">Fixed</span>Ground it out, redid it, and learned to test things on the bumpy road before calling them done.</p></div>
-        </li>
-      </ol>
+    <section class="section section--road" aria-labelledby="road-h">
+      <a class="field-job" href="poc/">
+        <span class="lbl">Field job</span>
+        <span id="road-h" class="field-job-title">Walk the road</span>
+        <span class="field-job-text">The same story in 3D: a tipi, a workbench, a tower, and the tools I picked up on the way. Best on a laptop.</span>
+        <span class="field-job-go">Start walking</span>
+      </a>
     </section>
 
-    <section id="off" class="block">
-      <h2><span class="idx">04</span>Off the clock</h2>
-      <p class="lede">Same instinct, different materials. I like problems I can touch.</p>
-      <ul class="hobbies">
-        <li><span class="meta">Backpacking</span><p>I travel with a backpack and as little plan as I can get away with.</p></li>
-        <li><span class="meta">Camper</span><p>Turned my car into a camper and take it camping whenever I can.</p></li>
-        <li><span class="meta">Chickens</span><p>Kept chickens. They taught me more about routines than any productivity book.</p></li>
-        <li><span class="meta">Garden</span><p>Then automated my vegetable garden, because watering by hand doesn't scale.</p></li>
-        <li><span class="meta">Welding</span><p>Learned to weld. Some things can't be fixed with code.</p></li>
-      </ul>
-      <!-- Travel photos: drop travel-1.jpg ... travel-4.jpg in the repo root and they show up. Missing ones hide themselves. -->
-      <div class="gallery travel">
-        <figure><img src="travel-1.jpg" alt="Backpacking" onerror="this.parentElement.remove()"><figcaption>On the road</figcaption></figure>
-        <figure><img src="travel-2.jpg" alt="Backpacking" onerror="this.parentElement.remove()"><figcaption>On the road</figcaption></figure>
-        <figure><img src="travel-3.jpg" alt="Backpacking" onerror="this.parentElement.remove()"><figcaption>On the road</figcaption></figure>
-        <figure><img src="travel-4.jpg" alt="Camping" onerror="this.parentElement.remove()"><figcaption>Camping</figcaption></figure>
-      </div>
-      <div class="gallery">
-        <figure><img src="work.jpeg" alt="Firepit built from scratch"><figcaption>Firepit, built from scratch</figcaption></figure>
-        <figure><img src="building.jpeg" alt="Coding at a library in Germany"><figcaption>3:22 AM, a library in Germany</figcaption></figure>
-        <figure><img src="winners.jpeg" alt="European Innovation Academy 2023"><figcaption>EIA 2023, winner among 100+ startups</figcaption></figure>
-        <figure><img src="linkedin.jpg" alt="Teaching at university"><figcaption>Teaching at my university</figcaption></figure>
-      </div>
-      <div class="facts">
-        <div><p class="meta">Recognition</p><p>European Innovation Academy winner (2023) · Santander Explorer Spain winner · Telefónica Hackathon finalist</p></div>
-        <div><p class="meta">Languages</p><p>Spanish, English (native) · French (professional) · German, Arabic (conversational). Lived in the US, Spain and Germany.</p></div>
-        <div><p class="meta">Toolbox</p><p>Python · JavaScript · PHP · SQL · R · BigQuery / GCP · Supabase · LLM integration · Linear</p></div>
-      </div>
-    </section>
-
-    <section id="contact" class="block contact">
-      <h2><span class="idx">05</span>Say hi</h2>
-      <div class="links">
-        <a href="mailto:johnnicolasleon@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/">LinkedIn</a>
-        <a href="https://github.com/johnleonkab">GitHub</a>
-      </div>
+    <!-- Close: ticket 100 again, compact -->
+    <section class="close" aria-labelledby="close-h">
+      <article class="ticket ticket--close">
+        <div class="stub" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="sheet">
+          <div class="band">
+            <p class="form-title">Work order</p>
+            <p class="band-field"><span class="lbl">Status</span><span class="typed">Still open</span></p>
+            <p class="no" aria-label="Ticket number 100">No.<b>100</b></p>
+          </div>
+          <div class="field">
+            <span class="lbl">Job requested</span>
+            <h2 id="close-h" class="typed job-title job-title--big">Got something that needs building?</h2>
+          </div>
+          <div class="field field--auth">
+            <span class="lbl">Authorize work</span>
+            <div class="actions">
+              <a class="stamp-btn" href="https://www.linkedin.com/in/john-nicolas-leon-kabarity/" rel="me"><span class="wide">Message on </span>LinkedIn</a>
+              <a class="stamp-btn" href="https://x.com/johnnleon02" rel="me"><span class="wide">Message on </span>X</a>
+            </div>
+            <p class="fine">Code lives on <a href="https://github.com/johnleonkab" rel="me">GitHub</a>.</p>
+          </div>
+        </div>
+      </article>
     </section>
   </main>
 
-  <footer><p>© 2026 John Leon</p></footer>
+  <footer class="foot">
+    <p>Form JL-100 · White copy: you · Pink copy: me · Yellow copy: file</p>
+    <p>© 2026 John Leon</p>
+  </footer>
 </body>
 </html>
