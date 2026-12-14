@@ -1,0 +1,16 @@
+# Files in the repo that must not be published as part of the site
+.git
+.claude
+.impeccable
+node_modules
+.wrangler
+*.md
+*.yaml
+wrangler.jsonc
+package.json
+package-lock.json
+.gitignore
+.assetsignore
+# sources of the published crops
+building.jpeg
+oktoberfest.png

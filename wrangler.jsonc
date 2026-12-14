@@ -1,0 +1,12 @@
+// Cloudflare Worker that serves the portfolio as static assets (no server code).
+// Deploy: npm install && npx wrangler login && npm run deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "john-leon",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
