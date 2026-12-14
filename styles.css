@@ -95,6 +95,7 @@ a:hover { text-decoration-color: var(--ink); }
 .stop:hover img { filter: none; }
 .yr { font-family: var(--display); font-size: 56px; line-height: .9; letter-spacing: -.02em; }
 .stop h3 { font-size: 17px; font-weight: 600; }
+.stop a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .stop p { color: var(--ink-2); text-wrap: pretty; }
 .stop.hot { background: var(--ink); color: var(--paper); }
 .stop.hot .yr { color: var(--accent); }
