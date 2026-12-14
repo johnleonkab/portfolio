@@ -114,3 +114,20 @@
   document.fonts?.ready.then(() => { layout(); frame(); });
   addEventListener('load', () => { layout(); frame(); });
 })();
+
+// stories: any [data-tale] opens its <dialog>; Esc, the × and a click outside close it
+(() => {
+  let opener = null;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-tale]');
+    if (b) {
+      const d = document.getElementById(b.dataset.tale);
+      if (d && d.showModal) { opener = b; d.showModal(); }
+      return;
+    }
+    const d = e.target.closest('dialog.tale');
+    if (e.target.closest('.tale-x') || (d && e.target === d && !inside(d, e))) d?.close();
+  });
+  const inside = (d, e) => { const r = d.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
+  document.querySelectorAll('dialog.tale').forEach(d => d.addEventListener('close', () => { opener?.focus({ preventScroll: true }); opener = null; }));
+})();
