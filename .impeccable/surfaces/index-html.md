@@ -11,7 +11,7 @@ Scope: the main portfolio page. Mode: Persuade. Audience: founders in SF arrivin
 
 ## Direction contract
 
-THESIS: A calm personal homepage: a portrait ringed by floating link tiles, his name in a display serif, one italic line on what he does, then his story as a dated timeline and the work as quiet folds. Confident, never asking for work.
+THESIS: "Zero to a hundred", acted out by the scroll: a dock dial counts 0→100, tiles scatter, the thesis inks in, the story walks sideways, the work stacks, mistakes get struck out, photos straighten. Distinct from the reference timeline; confident, never asking for work.
 
 OWN-WORLD: Warm off-white paper (#f6f5f1), near-black ink, one scarlet (#d6402a) for labels' underline, era names, the road pill and hover. Libre Caslon Display for names and headings, Libre Caslon Text italic for the voice, Geist for body, Geist Mono uppercase for labels and nav. White rounded tiles with soft shadows and coloured hover glows. The 3D road uses the same paper, ink, scarlet and type.
 
