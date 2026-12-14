@@ -1,14 +1,9 @@
-# John Leon, portfolio
+# John Leon · portfolio
 
-Personal site: plain HTML, CSS and a few lines of JavaScript. No build step.
+Static site, no build step. Open `index.html` or serve the folder (`python3 -m http.server`).
 
-- `index.html`: all content. Each job is a work order (`<article class="ticket">`); the newest goes at the top of "Closed tickets" with the next number.
-- `styles.css`: the design system (a pad of carbon work orders: canary ground, press-blue print, typed entries in Courier Prime, red only for stamps and numbering). See `DESIGN.md`.
-- `stamp.js`: stamps each ticket CLOSED once as it scrolls in. Skipped when reduced motion is on.
-- `assets/fonts/`: self-hosted Sofia Sans, Sofia Sans Extra Condensed and Courier Prime.
-- `poc/`: the 3D "walk the road" version, linked from the site as an optional extra.
-- Images live in the repo root. To attach a photo to a ticket, add a `<figure class="stapled">` inside its sheet.
-
-Run locally with `python3 -m http.server` and open http://localhost:8000.
-
-Design context for the Impeccable skill: `PRODUCT.md`, `DESIGN.md`, `.impeccable/surfaces/`.
+- `index.html`: all homepage content. The story is the timeline in About (`.era` for a chapter, `.row` for a dated fact); work, lessons, life and toolbox are `<details>` folds.
+- `styles.css`: the design system (warm paper, near-black ink, one scarlet; Libre Caslon for names and voice, Geist for body, Geist Mono for labels). See `DESIGN.md`.
+- `assets/fonts/`: self-hosted woff2 plus `fonts.css`, shared by the homepage and the road.
+- `road/`: the 3D "walk the road" version of the story (Three.js, vendored). Stops, copy and detail rooms live at the top of `road/scene.js`; styles in `road/road.css`.
+- Photos sit at the root (`profile.jpg`, `library.jpg`, `oktoberfest.jpg`, ...).

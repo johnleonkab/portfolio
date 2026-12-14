@@ -25,7 +25,7 @@ Visitors come from LinkedIn and X, often on a phone, often between other tasks. 
 ## Capabilities and Constraints
 
 - Main site: a fast page that leads with proof and contact.
-- The 3D road from `poc/` stays as an optional extra the visitor can choose to walk, not the main path. Its critique (`.impeccable/critique/`) lists what to fix: no forced scroll, fewer stops, keyboard and reduced-motion support.
+- The 3D road lives at `road/` and is part of the portfolio: same paper, ink, scarlet and type as the homepage, reached from the nav pill and a tile. It is the long way through the story, never the only way to the content.
 - Primary action: contact John on LinkedIn (https://www.linkedin.com/in/john-nicolas-leon-kabarity/) or X (https://x.com/johnnleon02).
 - Existing stack: plain HTML, CSS and JavaScript, no build step; the road uses a vendored Three.js.
 
